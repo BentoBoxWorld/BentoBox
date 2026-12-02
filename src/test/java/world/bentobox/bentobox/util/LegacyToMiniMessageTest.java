@@ -278,6 +278,56 @@ class LegacyToMiniMessageTest extends CommonTestSetup {
     }
 
     /**
+     * A color code that follows a mid-text {@code &r} is not at a boundary either. The
+     * round-trip of {@code "[biome]<reset><yellow> in"} emits {@code "River§r§e in"}; the
+     * space after {@code §e} is content and must survive (it was being eaten, giving
+     * "Frozen Riverin Boxed").
+     */
+    @Test
+    void testColorAfterMidTextResetKeepsContentSpace() {
+        String mm = "<yellow>You have unlocked <reset><white><bold>Frozen River<reset><yellow> in <reset>Boxed<reset><yellow>!";
+        String legacy = Util.componentToLegacy(Util.parseMiniMessage(mm));
+        String plain = PlainTextComponentSerializer.plainText()
+                .serialize(Util.parseMiniMessageOrLegacy(legacy));
+        assertEquals("You have unlocked Frozen River in Boxed!", plain);
+    }
+
+    /**
+     * Same as above, directly on a legacy string.
+     */
+    @Test
+    void testLegacyColorAfterMidTextResetKeepsSpace() {
+        String mm = Util.legacyToMiniMessage("&fRiver&r&e in");
+        String plain = PlainTextComponentSerializer.plainText().serialize(Util.parseMiniMessage(mm));
+        assertEquals("River in", plain);
+    }
+
+    /**
+     * The legacy locale hack still applies to a run of codes at a boundary,
+     * e.g. {@code "&c&l Text"} and {@code "Hello &f&l World"}.
+     */
+    @Test
+    void testLegacyLocaleHackStillStripsAfterCodeRunAtBoundary() {
+        String plain = PlainTextComponentSerializer.plainText()
+                .serialize(Util.parseMiniMessage(Util.legacyToMiniMessage("&c&l Text")));
+        assertEquals("Text", plain);
+        plain = PlainTextComponentSerializer.plainText()
+                .serialize(Util.parseMiniMessage(Util.legacyToMiniMessage("Hello &f&l World")));
+        assertEquals("Hello World", plain);
+    }
+
+    /**
+     * Same as {@link #testLegacyColorAfterMidTextResetKeepsSpace()} through
+     * {@code replaceLegacyCodesInline}.
+     */
+    @Test
+    void testReplaceLegacyCodesInlineColorAfterMidTextResetKeepsSpace() {
+        String result = Util.replaceLegacyCodesInline("<white>River&r&e in");
+        String plain = PlainTextComponentSerializer.plainText().serialize(Util.parseMiniMessage(result));
+        assertEquals("River in", plain);
+    }
+
+    /**
      * Same scenario exercised through {@code replaceLegacyCodesInline} (the mixed-content
      * path used when MiniMessage templates contain legacy-coded variable substitutions).
      */
