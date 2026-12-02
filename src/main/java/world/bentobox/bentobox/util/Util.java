@@ -1135,9 +1135,12 @@ public class Util {
         StringBuilder result = new StringBuilder();
         List<String> openTags = new ArrayList<>();
         int i = 0;
-        // Tracks whether the previous character emitted was part of a legacy code we just
-        // consumed. Used for the boundary check on the legacy-space-stripping hack.
-        boolean justConsumedCode = false;
+        // Tracks whether the previous characters were a legacy code that was itself at a
+        // boundary. Used for the boundary check on the legacy-space-stripping hack: a run of
+        // codes such as "&c&l Text" stays at the boundary, but a code that follows a mid-text
+        // code (e.g. "River&r&e in", emitted by the round-trip for "River<reset><yellow> in")
+        // does not, so the content space after it survives.
+        boolean prevCodeAtBoundary = false;
         while (i < text.length()) {
             if (i + 1 < text.length() && text.charAt(i) == '&') {
                 char code = Character.toLowerCase(text.charAt(i + 1));
@@ -1149,14 +1152,14 @@ public class Util {
                     // §e1§7 of §e4" — the §7 is preceded by "1") must NOT strip the
                     // following space, because that space is content, not the locale hack.
                     // See https://github.com/BentoBoxWorld/AOneBlock/issues/495.
-                    boolean atBoundary = i == 0 || justConsumedCode
+                    boolean atBoundary = i == 0 || prevCodeAtBoundary
                             || Character.isWhitespace(text.charAt(i - 1));
                     i += 2;
                     // &r is a format terminator; any following space is always intentional.
                     if (!RESET.equals(mmTag) && atBoundary && i < text.length() && text.charAt(i) == ' ') {
                         i++;
                     }
-                    justConsumedCode = true;
+                    prevCodeAtBoundary = atBoundary;
                     if (RESET.equals(mmTag)) {
                         // Close all open tags
                         for (int j = openTags.size() - 1; j >= 0; j--) {
@@ -1206,7 +1209,7 @@ public class Util {
                 if (end != -1) {
                     // Same boundary check as named &X codes — hex was originally &#RRGGBB
                     // in the source string, so use the same rule for its space-strip.
-                    boolean atBoundaryHex = i == 0 || justConsumedCode
+                    boolean atBoundaryHex = i == 0 || prevCodeAtBoundary
                             || Character.isWhitespace(text.charAt(i - 1));
                     String colorTag = text.substring(i + 1, end);
                     // Close previous color tags, preserving decoration nesting
@@ -1237,12 +1240,12 @@ public class Util {
                     if (atBoundaryHex && i < text.length() && text.charAt(i) == ' ') {
                         i++;
                     }
-                    justConsumedCode = true;
+                    prevCodeAtBoundary = atBoundaryHex;
                     continue;
                 }
             }
             result.append(text.charAt(i));
-            justConsumedCode = false;
+            prevCodeAtBoundary = false;
             i++;
         }
         // Close any remaining open tags
@@ -1291,13 +1294,13 @@ public class Util {
         sb = new StringBuilder();
         int i = 0;
         // See legacyToMiniMessage for the rationale behind the boundary check.
-        boolean justConsumedCode = false;
+        boolean prevCodeAtBoundary = false;
         while (i < text.length()) {
             if (i + 1 < text.length() && text.charAt(i) == '&') {
                 char code = Character.toLowerCase(text.charAt(i + 1));
                 String mmTag = LEGACY_TO_MM_MAP.get(code);
                 if (mmTag != null) {
-                    boolean atBoundary = i == 0 || justConsumedCode
+                    boolean atBoundary = i == 0 || prevCodeAtBoundary
                             || Character.isWhitespace(text.charAt(i - 1));
                     sb.append("<").append(mmTag).append(">");
                     i += 2;
@@ -1306,12 +1309,12 @@ public class Util {
                     if (!RESET.equals(mmTag) && atBoundary && i < text.length() && text.charAt(i) == ' ') {
                         i++;
                     }
-                    justConsumedCode = true;
+                    prevCodeAtBoundary = atBoundary;
                     continue;
                 }
             }
             sb.append(text.charAt(i));
-            justConsumedCode = false;
+            prevCodeAtBoundary = false;
             i++;
         }
         return sb.toString();
