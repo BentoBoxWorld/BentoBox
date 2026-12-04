@@ -71,7 +71,7 @@ There are also plenty of community-made Addons you can try and use for your serv
 [File bugs on GitHub](https://github.com/BentoBoxWorld/BentoBox/issues). Confused? Ask on Discord. Note: we are **not** a company, so please be kind with your requests.
 
 ### Developers
-* [Jenkins](https://ci.codemc.org/job/BentoBoxWorld/job/BentoBox/) (**untested and mostly unstable builds**)
+* [Jenkins](https://ci.codemc.io/job/BentoBoxWorld/job/BentoBox/) (**untested and mostly unstable builds**)
 * [Javadocs](https://bentoboxworld.github.io/BentoBox/)
 
 ## What about contributing?
@@ -112,18 +112,18 @@ stand behind your code, at least until it is accepted. See the [AI policy](https
 
 ## API
 
-BentoBox uses Maven, and its Maven repository is kindly provided by [CodeMC](https://codemc.org).
+BentoBox uses Maven, and its Maven repository is kindly provided by [CodeMC](https://codemc.io).
 
 ### Maven
 ```xml
 <repositories>
   <repository>
     <id>codemc-snapshots</id>
-    <url>https://repo.codemc.org/repository/maven-snapshots</url>
+    <url>https://repo.codemc.io/repository/maven-snapshots</url>
   </repository>
   <repository>
     <id>codemc-repo</id>
-    <url>https://repo.codemc.org/repository/maven-public/</url>
+    <url>https://repo.codemc.io/repository/maven-public/</url>
   </repository>
 </repositories>
 
@@ -140,7 +140,7 @@ BentoBox uses Maven, and its Maven repository is kindly provided by [CodeMC](htt
 ### Gradle
 ```groovy
 repositories {
-  maven { url "https://repo.codemc.org/repository/maven-public/" }
+  maven { url "https://repo.codemc.io/repository/maven-public/" }
 }
 
 dependencies {
