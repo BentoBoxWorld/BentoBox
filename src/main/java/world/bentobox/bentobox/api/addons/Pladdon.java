@@ -46,6 +46,11 @@ public abstract class Pladdon extends JavaPlugin {
     private static final String ADDONS_FOLDER = "BentoBox" + File.separator + "addons";
 
     /**
+     * Folder in the plugins directory where Paper (before 26.1) keeps remapped copies of plugin jars.
+     */
+    private static final String PAPER_REMAPPED = ".paper-remapped";
+
+    /**
      * Ticks to wait after a player joins before telling them about a misplaced addon, so the message
      * is not lost among the other join messages.
      */
@@ -91,7 +96,8 @@ public abstract class Pladdon extends JavaPlugin {
      */
     @Override
     public void onLoad() {
-        if (isInAddonsFolder(getJarFile())) {
+        File source = sourceJar(getJarFile());
+        if (source == null || isInAddonsFolder(source)) {
             return;
         }
         misplaced = true;
@@ -161,7 +167,10 @@ public abstract class Pladdon extends JavaPlugin {
      * @return what happened
      */
     MoveResult relocate() {
-        File jar = getJarFile();
+        File jar = sourceJar(getJarFile());
+        if (jar == null || !jar.isFile()) {
+            return MoveResult.FAILED;
+        }
         File pluginsFolder = jar.getParentFile();
         if (pluginsFolder == null) {
             return MoveResult.FAILED;
@@ -193,10 +202,50 @@ public abstract class Pladdon extends JavaPlugin {
     }
 
     /**
+     * Finds the jar the admin installed, which is not always the one the server loaded.
+     * <p>
+     * Paper before 26.1 remaps plugin jars and loads the copy, so {@link #getFile()} points into
+     * {@code plugins/.paper-remapped} rather than at the jar the admin installed:
+     * <ul>
+     *     <li>{@code .paper-remapped/<name>.jar} is a copy of {@code plugins/<name>.jar}, with the same name.</li>
+     *     <li>{@code .paper-remapped/unknown-origin/} and {@code .paper-remapped/extra-plugins/} hold copies of
+     *     jars loaded from somewhere other than the plugins folder, which includes BentoBox loading a
+     *     Pladdon from its own addons folder. Their names carry a timestamp, so the original cannot be found.</li>
+     * </ul>
+     *
+     * @param jar the jar file the server reports
+     * @return the jar the admin installed, or {@code null} if it was not loaded from the plugins folder and
+     * its location is unknown
+     */
+    static File sourceJar(File jar) {
+        File parent = jar.getParentFile();
+        if (parent == null) {
+            return jar;
+        }
+        if (parent.getName().equals(PAPER_REMAPPED)) {
+            File pluginsFolder = parent.getParentFile();
+            return pluginsFolder == null ? jar : new File(pluginsFolder, jar.getName());
+        }
+        File grandparent = parent.getParentFile();
+        if (grandparent != null && grandparent.getName().equals(PAPER_REMAPPED)) {
+            return null;
+        }
+        return jar;
+    }
+
+    /**
+     * @return the name of the jar the admin installed
+     */
+    private String sourceName() {
+        File source = sourceJar(getJarFile());
+        return (source == null ? getJarFile() : source).getName();
+    }
+
+    /**
      * Logs a boxed warning explaining where this jar belongs and what to do next.
      */
     private void logMisplaced() {
-        String name = getJarFile().getName();
+        String name = sourceName();
         String bar = "*".repeat(70);
         getLogger().severe(bar);
         getLogger().severe(name + " is a BentoBox addon, not a standalone plugin.");
@@ -244,7 +293,7 @@ public abstract class Pladdon extends JavaPlugin {
             }
             Bukkit.getScheduler().runTaskLater(Pladdon.this, () -> {
                 if (player.isOnline()) {
-                    User.getInstance(player).sendMessage(getMisplacedMessageKey(), "[name]", getJarFile().getName());
+                    User.getInstance(player).sendMessage(getMisplacedMessageKey(), "[name]", sourceName());
                 }
             }, JOIN_MESSAGE_DELAY);
         }
