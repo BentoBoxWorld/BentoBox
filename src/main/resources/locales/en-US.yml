@@ -719,9 +719,7 @@ commands:
       you-cannot-make-team: '<red>Team members cannot make [prefix_Islands] in the same world
         as their team [prefix_island].</red>'
       pasting:
-        estimated-time: '<green>Estimated time: </green><aqua>[number] </aqua><green>seconds.</green>'
-        blocks: '<green>Building it block by block: </green><aqua>[number] </aqua><green>blocks in all...</green>'
-        entities: '<green>Filling it with entities: </green><aqua>[number] </aqua><green>entities in all...</green>'
+        progress: '<green>Building: </green><aqua>[number]%</aqua>'
         dimension-done: '<green>[prefix_Island] in [world] is constructed.</green>'
         done: '<green>Done! Your [prefix_island] is ready and waiting for you!</green>'
       pick: '<dark_green>Pick [prefix_an-island]</dark_green>'

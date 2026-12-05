@@ -34,6 +34,7 @@ import org.mockito.MockedStatic;
 import org.mockito.Mockito;
 
 import world.bentobox.bentobox.CommonTestSetup;
+import world.bentobox.bentobox.api.user.User;
 import world.bentobox.bentobox.blueprints.dataobjects.BlueprintBlock;
 import world.bentobox.bentobox.blueprints.dataobjects.BlueprintEntity;
 import world.bentobox.bentobox.nms.PasteHandler;
@@ -193,11 +194,27 @@ class BlueprintPasterTest extends CommonTestSetup {
     }
 
     @Test
-    void testPasteWithIslandOwnerSendsEstimatedTime() {
-        // island has owner uuid → User backed by mockPlayer → messages flow via spigot
-        bp.paste();
-        checkSpigotMessage("commands.island.create.pasting.estimated-time", 1);
-        checkSpigotMessage("commands.island.create.pasting.blocks", 1);
+    void testPasteShowsOwnerProgressInActionBarNotChat() {
+        // island has owner uuid → User backed by mockPlayer
+        Runnable task = startPaste(bp);
+        task.run(); // CHUNK_LOAD → BLOCKS
+        task.run(); // BLOCKS: progress is shown
+        verify(mockPlayer, Mockito.atLeastOnce()).sendActionBar(any(net.kyori.adventure.text.Component.class));
+        // Chat is not used for status
+        checkSpigotMessage("commands.island.create.pasting.estimated-time", 0);
+        checkSpigotMessage("commands.island.create.pasting.blocks", 0);
+        checkSpigotMessage("commands.island.create.pasting.progress", 0);
+    }
+
+    @Test
+    void testClipboardPasteShowsProgressToWatcher() {
+        // clipboard paste: island==null → no owner, so only someone named sees progress
+        User watcher = mock(User.class);
+        Runnable task = startPaste(bp2.withProgress(watcher));
+        task.run(); // CHUNK_LOAD → BLOCKS
+        task.run(); // BLOCKS: progress is shown
+        verify(watcher, Mockito.atLeastOnce()).sendActionBar(eq("commands.island.create.pasting.progress"),
+                eq("[number]"), Mockito.anyString());
     }
 
     @Test
@@ -344,16 +361,17 @@ class BlueprintPasterTest extends CommonTestSetup {
     }
 
     @Test
-    void testPasteWithEntitiesSendsEntitiesMessage() {
+    void testPasteWithEntitiesSendsNoEntitiesMessage() {
         BlueprintEntity mockEntity = mock(BlueprintEntity.class);
         when(blueprint.getEntities()).thenReturn(Map.of(new Vector(0, 0, 0), List.of(mockEntity)));
 
         Runnable task = startPaste(bp);
         task.run(); // CHUNK_LOAD → BLOCKS
         task.run(); // BLOCKS (empty) → ATTACHMENTS
-        task.run(); // ATTACHMENTS (empty) → ENTITIES + sends "entities" message
+        task.run(); // ATTACHMENTS (empty) → ENTITIES
 
-        checkSpigotMessage("commands.island.create.pasting.entities", 1);
+        checkSpigotMessage("commands.island.create.pasting.entities", 0);
+        verify(mockPlayer, Mockito.atLeastOnce()).sendActionBar(any(net.kyori.adventure.text.Component.class));
     }
 
     @Test
@@ -399,8 +417,6 @@ class BlueprintPasterTest extends CommonTestSetup {
         assertEquals(4, pasted.size());
         assertEquals(3, pasted.values().stream().filter(b -> b == fill).count());
         assertEquals(1, pasted.values().stream().filter(b -> b == stone).count());
-        // Estimated block count includes the fill
-        checkSpigotMessage("commands.island.create.pasting.blocks", 1);
     }
 
     @Test
@@ -480,12 +496,4 @@ class BlueprintPasterTest extends CommonTestSetup {
         verify(mockPaster, Mockito.times(1)).pasteBlocks(any(), any(), any());
     }
 
-    @Test
-    void testNoEstimatedTimeWithBudget() {
-        // With a time budget the paste time can't be predicted, so only the block count is shown
-        plugin.getSettings().setPasteTimeBudget(10);
-        bp.paste();
-        checkSpigotMessage("commands.island.create.pasting.estimated-time", 0);
-        checkSpigotMessage("commands.island.create.pasting.blocks", 1);
-    }
 }

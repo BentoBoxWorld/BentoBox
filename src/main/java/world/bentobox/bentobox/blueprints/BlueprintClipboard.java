@@ -223,14 +223,13 @@ public class BlueprintClipboard {
     }
 
     /**
-     * Tells the user each time another 10% of the copy is done
+     * Shows the user how far the copy has got, in the action bar, each time the percentage changes
      */
     private void reportProgress(User user, int total) {
         int percent = total == 0 ? 100 : (int) (index * 100L / total);
-        int tens = percent / 10 * 10;
-        if (tens > lastPercentage && tens > 0) {
-            user.sendMessage("commands.admin.blueprint.copied-percent", TextVariables.NUMBER, String.valueOf(tens));
-            lastPercentage = tens;
+        if (percent > lastPercentage && percent > 0) {
+            user.sendActionBar("commands.admin.blueprint.copied-percent", TextVariables.NUMBER, String.valueOf(percent));
+            lastPercentage = percent;
         }
     }
 
