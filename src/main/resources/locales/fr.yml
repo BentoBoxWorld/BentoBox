@@ -15,43 +15,43 @@ general:
     game-mode-selection:
       title: '<green>Choisis ton jeu</green>'
   did-you-mean:
-    suggestion: '<gray>Vouliez-vous dire </gray><yellow>[command]</yellow><gray> ? Cliquez ici ou tapez </gray><green>yes</green><gray> pour l’exécuter.</gray>[run_command: [command]][hover: Cliquez pour exécuter [command]]'
-    header: '<gray>Vouliez-vous dire l’un de ceux-ci ? Cliquez pour exécuter :</gray>'
-    option: '<yellow>  [command]</yellow>[run_command: [command]][hover: Cliquez pour exécuter [command]]'
+    suggestion: '<gray>Tu voulais dire </gray><yellow>[command]</yellow><gray> ? Clique ici ou tape </gray><green>yes</green><gray> pour l’exécuter.</gray>[run_command: [command]][hover: Clique pour exécuter [command]]'
+    header: '<gray>Tu voulais dire l’un de ceux-ci ? Clique pour exécuter :</gray>'
+    option: '<yellow>  [command]</yellow>[run_command: [command]][hover: Clique pour exécuter [command]]'
   success: '<green>Succès !</green>'
   invalid: Invalide
   misplaced-addon:
-    moved: '<red>[name] est un addon BentoBox et se trouvait dans le dossier plugins. Il a été déplacé dans plugins/BentoBox/addons. Redémarrez le serveur pour le charger.</red>'
-    move-failed: '<red>[name] est un addon BentoBox et doit être placé dans plugins/BentoBox/addons, pas dans le dossier plugins. Déplacez-le et redémarrez le serveur.</red>'
-    duplicate: '<red>[name] est à la fois dans le dossier plugins et dans plugins/BentoBox/addons. Supprimez celui du dossier plugins et redémarrez le serveur.</red>'
+    moved: '<red>[name] est un addon BentoBox et se trouvait dans le dossier plugins. Il a été déplacé dans plugins/BentoBox/addons. Redémarre le serveur pour le charger.</red>'
+    move-failed: '<red>[name] est un addon BentoBox et doit être placé dans plugins/BentoBox/addons, pas dans le dossier plugins. Déplace-le et redémarre le serveur.</red>'
+    duplicate: '<red>[name] est à la fois dans le dossier plugins et dans plugins/BentoBox/addons. Supprime celui du dossier plugins et redémarre le serveur.</red>'
   beta: >-
-    <light_purple><bold>Cette commande est en version bêta. Assurez-vous d'avoir des</bold></light_purple>
+    <light_purple><bold>Cette commande est en version bêta. Assure-toi d'avoir des</bold></light_purple>
     sauvegardes!
   errors:
     command-cancelled: '<red>Commande annulée.</red>'
-    no-permission: '<red>Vous n''êtes pas autorisé à exécuter cette commande (</red><gray>[permission]</gray><red>).</red>'
-    insufficient-rank: "<red>Votre rang n'est pas assez élevé pour faire ça\_! (</red><gray>[rank]</gray><red>)</red>"
+    no-permission: '<red>Tu n''es pas autorisé à exécuter cette commande (</red><gray>[permission]</gray><red>).</red>'
+    insufficient-rank: "<red>Ton rang n'est pas assez élevé pour faire ça\_! (</red><gray>[rank]</gray><red>)</red>"
     use-in-game: '<red>Cette commande est uniquement disponible dans le jeu.</red>'
     use-in-console: '<red>Cette commande n''est disponible que dans la console.</red>'
-    no-team: '<red>Vous n''avez pas d''équipe !</red>'
-    no-island: '<red>Vous n''avez pas d''île !</red>'
+    no-team: '<red>Tu n''as pas d''équipe !</red>'
+    no-island: '<red>Tu n''as pas d''île !</red>'
     player-has-island: '<red>Ce joueur a déjà une île !</red>'
     player-has-no-island: '<red>Ce joueur n''a pas d''île !</red>'
-    already-have-island: '<red>Vous avez déjà une île !</red>'
-    no-safe-location-found: '<red>Impossible de trouver un endroit sûr pour vous téléporter sur l''île.</red>'
-    not-owner: '<red>Vous n''êtes pas le propriétaire de l''île!</red>'
+    already-have-island: '<red>Tu as déjà une île !</red>'
+    no-safe-location-found: '<red>Impossible de trouver un endroit sûr pour te téléporter sur l''île.</red>'
+    not-owner: '<red>Tu n''es pas le propriétaire de l''île!</red>'
     player-is-not-owner: '<aqua>[name] </aqua><red>n''est pas le propriétaire d''une île.</red>'
-    not-in-team: '<red>Ce joueur n''est pas dans votre équipe !</red>'
+    not-in-team: '<red>Ce joueur n''est pas dans ton équipe !</red>'
     offline-player: '<red>Ce joueur est hors ligne ou n''existe pas.</red>'
     unknown-player: '<red>[name] est un joueur inconnu !</red>'
-    general: '<red>Cette commande n''est pas encore prête - contactez l''administrateur.</red>'
-    unknown-command: '<red>Commande inconnue. Faites </red><aqua>/[label] help </aqua><red>pour obtenir de l''aide.</red>'
-    wrong-world: '<red>Vous n''êtes pas dans le bon monde pour faire ça !</red>'
+    general: '<red>Cette commande n''est pas encore prête - contacte l''administrateur.</red>'
+    unknown-command: '<red>Commande inconnue. Fais </red><aqua>/[label] help </aqua><red>pour obtenir de l''aide.</red>'
+    wrong-world: '<red>Tu n''es pas dans le bon monde pour faire ça !</red>'
     you-must-wait: >-
-      <red>Vous devez attendre [number] secondes avant de pouvoir à nouveau</red>
+      <red>Tu dois attendre [number] secondes avant de pouvoir à nouveau</red>
       utiliser cette commande.
     must-be-positive-number: '<red>[number] n''est pas un nombre positif valide.</red>'
-    not-on-island: "<red>Vous n'êtes pas sur l'île\_!</red>"
+    not-on-island: "<red>Tu n'es pas sur l'île\_!</red>"
     slow-down: '<red>Ralentis. Clique plus lentement.</red>'
   worlds:
     overworld: Monde supérieur
@@ -108,40 +108,40 @@ commands:
     purge:
       parameters: '[jours]'
       description: supprime les îles inactives depuis plus de [jours] jours
-      days-one-or-more: Veuillez spécifier une durée de plus d'un jour.
+      days-one-or-more: Spécifie une durée de plus d'un jour.
       purgable-islands: '[number] îles inactives peuvent être supprimées.'
       too-many: >-
         <aqua>Ceci est beaucoup et pourrait prendre énormément de temps à</aqua>
-        supprimer.  
+        supprimer.
 
-        <aqua>Envisagez d'utiliser le plugin Regionerator pour supprimer des chunks</aqua>
-        du monde  
+        <aqua>Envisage d'utiliser le plugin Regionerator pour supprimer des chunks</aqua>
+        du monde
 
         <aqua>et de définir keep-previous-island-on-reset: true dans le config.yml</aqua>
-        de BentoBox.  
+        de BentoBox.
 
-        <aqua>Ensuite, exécutez un purge.</aqua>
-      purge-in-progress: '<red>Purge en cours. Utilisez </red><aqua>/[label] stop purge </aqua><red>pour annuler.</red>'
+        <aqua>Ensuite, exécute un purge.</aqua>
+      purge-in-progress: '<red>Purge en cours. Utilise </red><aqua>/[label] stop purge </aqua><red>pour annuler.</red>'
       scanning: >-
         <green>Analyse des îles dans la base de données. Cela peut prendre un</green>
-        certain temps en fonction du nombre que vous avez...
-      scanning-in-progress: '<red>Analyse en cours, veuillez patienter</red>'
+        certain temps en fonction du nombre que tu as...
+      scanning-in-progress: '<red>Analyse en cours, patiente</red>'
       none-found: '<red>Aucune île trouvée à purger.</red>'
       total-islands: >-
-        <green>Vous avez [number] îles dans votre base de données dans tous les</green>
+        <green>Tu as [number] îles dans ta base de données dans tous les</green>
         mondes.
       number-error: '<red>L''argument doit être un nombre de jours</red>'
-      confirm: '<light_purple>Tapez </light_purple><aqua>/[label] purge confirmez </aqua><light_purple>pour commencer la purge</light_purple>'
+      confirm: '<light_purple>Tape </light_purple><aqua>/[label] purge confirm </aqua><light_purple>pour commencer la purge</light_purple>'
       completed: '<green>Purge complétée.</green>'
       see-console-for-status: >-
-        La purge a commencé. Consultez la console pour le suivi ou utilisez
+        La purge a commencé. Consulte la console pour le suivi ou utilise
         <aqua>/[label] purge status</aqua><green>.</green>
       no-purge-in-progress: '<red>Il n''y a actuellement aucune purge en cours.</red>'
       regions:
         parameters: '[days]'
         description: purge îles en supprimant les anciens fichiers régionaux
-        confirm: '<light_purple>Type </light_purple><aqua>/[label] purge regions confirm </aqua><light_purple>pour commencer la purge</light_purple>'
-      failed: '<red>Purge terminée avec des erreurs. Certains fichiers de région n''ont pas pu être supprimés. Consultez le journal du serveur.</red>'
+        confirm: '<light_purple>Tape </light_purple><aqua>/[label] purge regions confirm </aqua><light_purple>pour commencer la purge</light_purple>'
+      failed: '<red>Purge terminée avec des erreurs. Certains fichiers de région n''ont pas pu être supprimés. Consulte le journal du serveur.</red>'
       age-regions:
         parameters: '[days]'
         description: 'debug/test: réécrire les horodatages des fichiers de région pour qu''ils soient purgables'
@@ -149,11 +149,11 @@ commands:
       deleted:
         parameters: ''
         description: 'purger les fichiers de région pour tout [prefix_island] déjà marqué comme supprimé'
-        confirm: '<light_purple>Tapez </light_purple><aqua>/[label] purge deleted confirm </aqua><light_purple>pour supprimer les fichiers de région</light_purple>'
+        confirm: '<light_purple>Tape </light_purple><aqua>/[label] purge deleted confirm </aqua><light_purple>pour supprimer les fichiers de région</light_purple>'
         deferred: '<green>Fichiers de région supprimés. Les entrées de la base de données des îles seront supprimées au prochain redémarrage du serveur.</green>'
       protect:
         description: activer/désactiver la protection de l'île contre la purge
-        move-to-island: '<red>Déplacez-vous d''abord sur une île.</red>'
+        move-to-island: '<red>Déplace-toi d''abord sur une île.</red>'
         protecting: '<green>L''île est désormais protégée de la purge.</green>'
         unprotecting: '<green>L''île n''est plus protégée de la purge.</green>'
       stop:
@@ -163,7 +163,7 @@ commands:
         description: supprimer les îles sans propriétaire
         unowned-islands: '<green>Trouvé </green><aqua>[number] </aqua><green>îles sans propriétaire.</green>'
         parameters: ''
-        flagged: '<green>Marqué </green><aqua>[number] </aqua><green>[prefix_island](s) comme supprimable(s). Exécutez </green><aqua>/[label] purge deleted</aqua><green> pour supprimer les fichiers de région.</green>'
+        flagged: '<green>Marqué </green><aqua>[number] </aqua><green>[prefix_island](s) comme supprimable(s). Exécute </green><aqua>/[label] purge deleted</aqua><green> pour supprimer les fichiers de région.</green>'
       status:
         description: affiche l'état de la purge
         status: >-
@@ -175,13 +175,13 @@ commands:
         parameters: <propriétaire> <joueur>
         description: ajouter un joueur à l'équipe du propriétaire
         name-not-owner: '<red>[name] n''est pas le propriétaire.</red>'
-        name-has-island: '<red>[name] a une île. Désinscrivez-vous ou supprimez-les d''abord!</red>'
+        name-has-island: '<red>[name] a une île. Désinscris-toi ou supprime-les d''abord!</red>'
         success: '<aqua>[name] </aqua><green>a été ajouté à l''île de </green><aqua>[owner] </aqua><green>.</green>'
       disband:
         parameters: <propriétaire>
         description: dissoudre l'équipe du propriétaire
-        use-disband-owner: '<red>Pas propriétaire! Utilisez dissoudre [owner].</red>'
-        disbanded: '<red>Admin a dissous votre équipe!</red>'
+        use-disband-owner: '<red>Pas propriétaire! Utilise dissoudre [owner].</red>'
+        disbanded: '<red>Admin a dissous ton équipe!</red>'
         success: 'L''équipe de <aqua>[name] </aqua><green>a été dissoute.</green>'
       disbandall:
         description: retire tous les membres et sous-propriétaires de chaque [prefix_island] dans ce monde
@@ -203,29 +203,29 @@ commands:
       kick:
         parameters: <joueur>
         description: Kicker le joueur de son équipe
-        cannot-kick-owner: '<red>Vous ne pouvez pas exclure le propriétaire. Utilisez </red><yellow>setowner</yellow><red> pour transférer la propriété, ou </red><yellow>disband</yellow><red> pour dissoudre l''équipe.</red>'
+        cannot-kick-owner: '<red>Tu ne peux pas exclure le propriétaire. Utilise </red><yellow>setowner</yellow><red> pour transférer la propriété, ou </red><yellow>disband</yellow><red> pour dissoudre l''équipe.</red>'
         not-in-team: '<red>Ce joueur ne fait pas partie d''une équipe.</red>'
-        admin-kicked: '<red>L''administrateur vous a kické de l''équipe.</red>'
+        admin-kicked: '<red>L''administrateur t''a kické de l''équipe.</red>'
         success: '<aqua>[name] </aqua><green>a été kické de l''île de </green><aqua>[owner] </aqua><green>.</green>'
       setowner:
-        specify-island: '<red>Placez-vous sur l’[prefix_island] et exécutez ceci en jeu, ou indiquez le propriétaire actuel de l’île : </red><yellow>setowner <player> <island owner></yellow>'
+        specify-island: '<red>Place-toi sur l’[prefix_island] et exécute ceci en jeu, ou indique le propriétaire actuel de l’île : </red><yellow>setowner <player> <island owner></yellow>'
         parameters: <joueur>
-        description: transférer la propriété de l'île au joueur
+        description: transférer la propriété de l’île au joueur
         already-owner: '<red>[name] est déjà propriétaire de cette île!</red>'
-        must-be-on-island: '<red>Vous devez être sur l’[prefix_island] pour définir le propriétaire.</red>'
+        must-be-on-island: '<red>Tu dois être sur l’[prefix_island] pour définir le propriétaire.</red>'
         confirmation: >-
-          <green>Êtes-vous sûr de vouloir définir [name] comme propriétaire de</green>
+          <green>Tu es sûr de vouloir définir [name] comme propriétaire de</green>
           [prefix_island] à [xyz]?
         success: '<aqua>[name] </aqua><green>est maintenant le propriétaire de cette île.</green>'
         errors:
-          at-max: '<red>[name] possède déjà [number] [prefix_islands] - le maximum autorisé par les paramètres ou les permissions est [max]. Ajustez sa permission pour en autoriser davantage.</red>'
+          at-max: '<red>[name] possède déjà [number] [prefix_islands] - le maximum autorisé par les paramètres ou les permissions est [max]. Ajuste sa permission pour en autoriser davantage.</red>'
         extra-islands: >-
           <red>Avertissement : ce joueur possède maintenant [number] îles. C'est</red>
           plus que ce qui est autorisé par les paramètres ou les permissions :
           [max].
       maxsize:
         parameters: <joueur> <taille>
-        description: Définir la taille max d'équipe pour l'[prefix_island] d'un joueur (0 pour revenir au défaut du monde)
+        description: Définis la taille max d'équipe pour l'[prefix_island] d'un joueur (0 pour revenir au défaut du monde)
         success: '<green>Taille max d''équipe de </green><aqua>[name]</aqua><green> sur [prefix_island] définie à </green><aqua>[number]</aqua><green>.</green>'
         reset: '<green>Taille max d''équipe de </green><aqua>[name]</aqua><green> sur [prefix_island] réinitialisée au défaut du monde (</green><aqua>[number]</aqua><green>).</green>'
     range:
@@ -239,7 +239,7 @@ commands:
       display:
         already-off: '<red>Les indicateurs sont déjà éteints</red>'
         already-on: '<red>Les indicateurs sont déjà allumés</red>'
-        description: afficher/masquer les indicateurs de portée de l''île
+        description: affiche/cache les indicateurs de portée de l''île
         hiding: '<dark_green>Masquer les indicateurs de rayon de la zone de protection</dark_green>'
         hint: >-
           <red>Les icônes de la barrière rouge </red><white>indiquent la limite du rayon de</white>
@@ -253,7 +253,7 @@ commands:
         showing: '<dark_green>Affichage des indicateurs de rayon de la zone de protection</dark_green>'
       set:
         parameters: <player> <range>
-        description: définit la distance du rayon de la zone de protection de l'île
+        description: définis la distance du rayon de la zone de protection de l'île
         success: >-
           <green>Le rayon de la zone de protection de l'île a été défini à </green><aqua></aqua>
           [number] <green>blocs.</green>
@@ -290,26 +290,26 @@ commands:
         none: '<red>Aucune île n''a de rayon bonus avec l''id </red><aqua>[id]</aqua><red>!</red>'
         warning: '<gold>Ceci supprimera le rayon bonus </gold><aqua>[id]</aqua><gold> de </gold><aqua>[number]</aqua><gold> île(s).</gold>'
         success: '<green>Rayon bonus </green><aqua>[id]</aqua><green> supprimé de </green><aqua>[number]</aqua><green> île(s).</green>'
-        confirm: '<gold>Relancez la commande avec </gold><aqua>confirm</aqua><gold> pour continuer.</gold>'
-        in-progress: '<red>Une purge des rayons bonus est déjà en cours. Veuillez patienter.</red>'
-        failed: '<red>Échec de l''analyse des îles. Consultez la console.</red>'
+        confirm: '<gold>Relance la commande avec </gold><aqua>confirm</aqua><gold> pour continuer.</gold>'
+        in-progress: '<red>Une purge des rayons bonus est déjà en cours. Patiente.</red>'
+        failed: '<red>Échec de l''analyse des îles. Consulte la console.</red>'
     register:
       parameters: <joueur>
-      description: enregistrer le joueur sur une île sans propriétaire où vous êtes
+      description: enregistre le joueur sur une île sans propriétaire où tu es
       registered-island: '<aqua>[name] </aqua><green>possède maintenant l''île aux coordonnées [xyz].</green>'
       reserved-island: '<green>l''île à [xyz] est réservée pour le joueur </green><aqua>[name] </aqua><green>.</green>'
       already-owned: '<red>Cette île appartient déjà à un autre joueur!</red>'
-      no-island-here: '<red>Il n''y a pas d''île ici. Confirmez pour en faire une.</red>'
+      no-island-here: '<red>Il n''y a pas d''île ici. Confirme pour en faire une.</red>'
       in-deletion: '<gold>Cette île est en attente de suppression. L''enregistrer annulera
-        la suppression. Entrez à nouveau la commande pour confirmer.</gold>'
+        la suppression. Entre à nouveau la commande pour confirmer.</gold>'
       cannot-make-island: >-
         <red>Une île ne peut pas être placée ici, désolé. Voir la console pour les</red>
         erreurs possibles.
       island-is-spawn: >-
-        <gold>L'île est un spawn. Êtes-vous sûr? Entrez à nouveau la commande pour</gold>
+        <gold>L'île est un spawn. Tu es sûr? Entre à nouveau la commande pour</gold>
         confirmer.
     undelete:
-      description: supprime le statut de suppression en attente de [prefix_island] sans propriétaire sur laquelle vous êtes
+      description: supprime le statut de suppression en attente de [prefix_island] sans propriétaire sur laquelle tu es
       not-in-deletion: '<red>Cette [prefix_island] n''est pas en attente de suppression.</red>'
       undeleted-island: '<green>Statut de suppression retiré de [prefix_island] à [xyz]. Elle est maintenant sans propriétaire.</green>'
     unregister:
@@ -320,14 +320,14 @@ commands:
       unregistered-island: '<aqua>[name] </aqua><green>a été supprimé de l''île à [xyz].</green>'
       errors:
         unknown-island-location: '<red>Emplacement [prefix_island] inconnu</red>'
-        specify-island-location: '<red>Spécifiez l''emplacement de [prefix_island] au format x,y,z</red>'
-        player-has-more-than-one-island: '<red>Le joueur a plus d''un [prefix_island]. Veuillez spécifier lequel.</red>'
+        specify-island-location: '<red>Spécifie l''emplacement de [prefix_island] au format x,y,z</red>'
+        player-has-more-than-one-island: '<red>Le joueur a plus d''un [prefix_island]. Spécifie lequel.</red>'
     info:
       parameters: <joueur> [nom de l'île]
       description: >-
-        obtenir des informations sur l'endroit où vous êtes ou sur l'île du
+        obtiens des informations sur l'endroit où tu es ou sur l'île du
         joueur
-      no-island: '<red>Vous n''êtes pas sur une île en ce moment...</red>'
+      no-island: '<red>Tu n''es pas sur une île en ce moment...</red>'
       title: '========== Informations sur l''île ============'
       island-uuid: 'UUID : [uuid]'
       island-name: 'Nom : [name]'
@@ -372,7 +372,7 @@ commands:
         changer l'île du joueur pour la première île disponible dans la
         Corbeille
       out-of-range: >-
-        <red>Le nombre doit être compris entre 1 et [number]. Utilisez <bold>[label]</bold></red>
+        <red>Le nombre doit être compris entre 1 et [number]. Utilise <bold>[label]</bold></red>
         trash [player] <red>pour voir les numéros d'îles</red>
       cannot-switch: '<red>L''opération a échoué. Voir le journal de la console pour l''erreur.</red>'
       success: '<green>l''île du joueur a bien été inversée avec celle spécifiée.</green>'
@@ -386,10 +386,10 @@ commands:
       title: '<light_purple>=========== Îles dans la corbeille ===========</light_purple>'
       count: '<bold><light_purple>île numéro [number] :</light_purple></bold>'
       use-switch: >-
-        <green>Utilisez <bold>[label] switchto <player> <number> </bold></green><green>pour basculer le</green>
+        <green>Utilise <bold>[label] switchto <player> <number> </bold></green><green>pour basculer le</green>
         joueur sur l'île dans la Corbeille
       use-emptytrash: >-
-        <green>Utilisez <bold>[label] emptytrash [player] </bold></green><green>pour supprimer</green>
+        <green>Utilise <bold>[label] emptytrash [player] </bold></green><green>pour supprimer</green>
         définitivement les éléments de la corbeille
     emptytrash:
       parameters: <joueur>
@@ -417,8 +417,8 @@ commands:
       parameters: <joueur> [joueur à téléporter]
       description: se téléporter sur l'île d'un joueur
       manual: >-
-        <red>Aucun Warp sûr trouvé! Téléportez-vous manuellement près de </red><aqua></aqua>
-        [location] <red>et vérifiez le warp en question</red>
+        <red>Aucun Warp sûr trouvé! Téléporte-toi manuellement près de </red><aqua></aqua>
+        [location] <red>et vérifie le warp en question</red>
     tpuser:
       parameters: <téléportation du joueur> <[prefix_island]'s joueur> [l'île du joueur]
       description: téléporter un joueur vers l'[prefix_island] d'un autre joueur
@@ -429,36 +429,36 @@ commands:
     setrank:
       parameters: <joueur> <rang> [propriétaire de l’[prefix_island] | x,y,z]
       description: 'promouvoir ou rétrograder un joueur à un rang sur l’[prefix_island] de son équipe, ou sur l’[prefix_island] désignée par son propriétaire ou son centre x,y,z'
-      unknown-rank: '<red>Rang inconnu [rank]. Choisissez parmi : </red><yellow>[ranks]</yellow>'
+      unknown-rank: '<red>Rang inconnu [rank]. Choisis parmi : </red><yellow>[ranks]</yellow>'
       not-possible: '<red>Le classement doit être supérieur à celui du visiteur.</red>'
-      cannot-set-owner: '<red>Vous ne pouvez pas définir ni changer le rang du propriétaire. Utilisez </red><yellow>setowner</yellow><red> pour transférer la propriété.</red>'
+      cannot-set-owner: '<red>Tu ne peux pas définir ni changer le rang du propriétaire. Utilise </red><yellow>setowner</yellow><red> pour transférer la propriété.</red>'
       already-rank: '<red>[name] est déjà [rank] sur cette [prefix_island].</red>'
       rank-set: '<green>Rang défini de </green><aqua>[from] </aqua><green>à </green><aqua>[to] </aqua><green>sur l''île de </green><aqua>[name]</aqua><green>.</green>'
-      admin-changed-rank: '<gold>Un administrateur a défini votre rang sur l’[prefix_island] de </gold><aqua>[name]</aqua><gold> à </gold><aqua>[rank]</aqua><gold>.</gold>'
+      admin-changed-rank: '<gold>Un administrateur a défini ton rang sur l’[prefix_island] de </gold><aqua>[name]</aqua><gold> à </gold><aqua>[rank]</aqua><gold>.</gold>'
     setprotectionlocation:
       parameters: '[coordonnées x y z]'
       description: >-
-        définir l'emplacement actuel ou les coordonnées [x y z] comme centre de
+        définis l'emplacement actuel ou les coordonnées [x y z] comme centre de
         la zone de protection de l'île
       island: '<red>Cela affectera l''île de [xyz] appartenant à « [name] ».</red>'
-      confirmation: "<red>Êtes-vous sûr de vouloir définir [xyz] comme centre de protection\_?</red>"
-      success: '<green>Définissez avec succès [xyz] comme centre de protection.</green>'
+      confirmation: "<red>Tu es sûr de vouloir définir [xyz] comme centre de protection\_?</red>"
+      success: '<green>Défini avec succès [xyz] comme centre de protection.</green>'
       fail: '<red>Échec de la définition de [xyz] comme centre de protection.</red>'
       island-location-changed: '<green>[user] a changé le centre de protection de l''île en [xyz].</green>'
-      xyz-error: "<red>Spécifiez trois coordonnées entières\_: par exemple, 100\_120\_100</red>"
+      xyz-error: "<red>Spécifie trois coordonnées entières\_: par exemple, 100\_120\_100</red>"
     setspawn:
       description: définir une île comme spawn pour ce mode de jeu
       already-spawn: '<red>Cette île est déjà un spawn!</red>'
       no-island-here: '<red>Il n''y a pas d''île ici.</red>'
       confirmation: >-
-        <red>Êtes-vous sûr de vouloir faire de cette île le spawn de ce mode de</red>
+        <red>Es-tu sûr de vouloir faire de cette île le spawn de ce mode de</red>
         jeu?
       success: '<green>Cette île est le spawn de ce mode de jeu.</green>'
     setspawnpoint:
       description: définir l'emplacement actuel comme spawn pour cette île
       no-island-here: '<red>Il n''y a pas d''île ici.</red>'
       confirmation: >-
-        <red>Voulez-vous vraiment définir cet emplacement comme point d'apparition</red>
+        <red>Veux-tu vraiment définir cet emplacement comme point d'apparition</red>
         pour cette île?
       success: '<green>Point de spawn de l''île défini avec succès.</green>'
       island-spawnpoint-changed: '<green>[user] a modifié le point de spawn de l''île.</green>'
@@ -470,7 +470,7 @@ commands:
       parameters: <load/copy/paste/pos1/pos2/save>
       description: manipuler des blueprints
       bedrock-required: '<red>Au moins un bloc de Bedrock doit être dans le Blueprint!</red>'
-      copy-first: '<red>Copiez d''abord!</red>'
+      copy-first: '<red>Copie d''abord!</red>'
       file-exists: '<red>Le fichier existe déjà, écraser?</red>'
       no-such-file: '<red>Aucun fichier de ce type!</red>'
       could-not-load: '<red>Impossible de charger ce fichier!</red>'
@@ -480,13 +480,13 @@ commands:
       set-pos1: '<green>Position 1 définie sur [vector]</green>'
       set-pos2: '<green>Position 2 définie sur [vector]</green>'
       set-different-pos: >-
-        <red>Définissez un emplacement différent - cette position est déjà</red>
+        <red>Définis un emplacement différent - cette position est déjà</red>
         définie!
-      need-pos1-pos2: '<red>Réglez d''abord les positions pos1 et pos2!</red>'
+      need-pos1-pos2: '<red>Règle d''abord les positions pos1 et pos2!</red>'
       copying: '<aqua>Copie en cours...</aqua>'
       copied-blocks: '<aqua>Copie de [number] blocs dans le presse-papiers</aqua>'
-      look-at-a-block: '<red>Regardez un bloc dans les 20 blocs pour le définir</red>'
-      mid-copy: '<red>Copie en cours. Veuillez attendre la fin de la copie.</red>'
+      look-at-a-block: '<red>Regarde un bloc dans les 20 blocs pour le définir</red>'
+      mid-copy: '<red>Copie en cours. Attends la fin de la copie.</red>'
       copied-percent: '<gold>Copié à [number]%</gold>'
       copy:
         parameters: '[air]'
@@ -494,19 +494,19 @@ commands:
           copier le presse-papiers réglé par pos1 et pos2 et éventuellement les
           blocs d'air
       sink:
-        description: définissez ce plan pour couler au fond de l'océan lorsqu'il est collé
+        description: définis ce plan pour couler au fond de l'océan lorsqu'il est collé
         status: '<green>Un plan sera [status] </green><green>lorsqu''il sera collé</green>'
         sink: '<red>descendre</red>'
         not-sink: '<aqua>ne pas descendre</aqua>'
         no-clipboard: >-
-          <red>Il n'y a pas de plan dans le presse-papiers. Chargez ou copiez</red>
+          <red>Il n'y a pas de plan dans le presse-papiers. Charge ou copie</red>
           quelque chose.
       delete:
         parameters: <nom>
         description: supprimer le blueprint
         no-blueprint: '<aqua>[name] </aqua><red>n''existe pas.</red>'
         confirmation: |
-          <red>Êtes-vous sûr de vouloir supprimer ce blueprint ?</red>
+          <red>Es-tu sûr de vouloir supprimer ce blueprint ?</red>
           <red>Une fois effacé, il n'y a aucun moyen de le récupérer.</red>
         success: '<green>Blueprint supprimé avec succès </green><aqua>[name]</aqua><green>.</green>'
       load:
@@ -517,9 +517,9 @@ commands:
         no-blueprints: '<red>Aucun blueprint dans le dossier des blueprints!</red>'
         available-blueprints: '<green>Ces blueprints sont disponibles pour le chargement:</green>'
       origin:
-        description: régler l'origine du blueprint sur votre position
+        description: règle l'origine du blueprint sur ta position
       paste:
-        description: coller le contenu du presse-papier où vous êtes
+        description: colle le contenu du presse-papier où tu es
         pasting: '<green>Collage des blocs en cours...</green>'
       pos1:
         description: choisir le premier coin du cuboïde à copier
@@ -532,16 +532,16 @@ commands:
         parameters: <plan nom> <nouveau nom>
         description: renommer un blueprint
         success: '<green>Blueprint </green><aqua>[old] </aqua><green>a été renommé avec succès en </green><aqua>[name]</aqua><green>.</green>'
-        pick-different-name: '<red>Veuillez préciser un nom différent de celui du Blueprint actuel.</red>'
+        pick-different-name: '<red>Précise un nom différent de celui du Blueprint actuel.</red>'
       management:
         back: Retour
-        instruction: Cliquez sur le plan puis cliquez ici
+        instruction: Clique sur le plan puis clique ici
         title: Gestion des Bundles de Blueprint
-        edit: Cliquez pour éditer
-        rename: Cliquez-droit de la souris pour renommer
-        edit-description: Cliquez pour modifier la description
+        edit: Clique pour éditer
+        rename: Clique droit pour renommer
+        edit-description: Clique pour modifier la description
         world-name-syntax: '[name] monde'
-        world-instructions: Placez le Blueprint à droite pour valider
+        world-instructions: Place le Blueprint à droite pour valider
         trash: Corbeille
         no-trash: Impossible de mettre dans la corbeille
         trash-instructions: Clic droit pour supprimer
@@ -551,10 +551,10 @@ commands:
         preview: 'Aperçu pour les joueurs'
         preview-allowed: |-
           <green>Les joueurs peuvent voir ce bundle</green>
-          <gray>Cliquez pour le masquer</gray>
+          <gray>Clique pour le masquer</gray>
         preview-hidden: |-
           <red>Les joueurs ne peuvent pas voir ce bundle</red>
-          <gray>Cliquez pour l'autoriser</gray>
+          <gray>Clique pour l'autoriser</gray>
         perm-required: Obligatoire
         no-perm-required: Impossible de définir la permanente pour le bundle par défaut
         perm-not-required: Non obligatoire
@@ -564,15 +564,15 @@ commands:
           Clic gauche pour sélectionner
           puis ajouter au bundle
           Clic droit pour renommer
-        select-first: Sélectionnez d'abord un blueprint
+        select-first: Sélectionne d'abord un blueprint
         new-bundle: Créer un bundle
-        new-bundle-instructions: Cliquez pour créer un nouveau bundle
+        new-bundle-instructions: Clique pour créer un nouveau bundle
         name:
-          title: 'Entrez un nom'
+          title: 'Entre un nom'
           quit: quitter
-          prompt: Entrez un nom, ou "quitter" pour quitter
+          prompt: Entre un nom, ou "quitter" pour quitter
           too-long: '<red>Le nom est trop long.</red>'
-          pick-a-unique-name: Veuillez choisir un nom plus unique
+          pick-a-unique-name: Choisis un nom plus unique
           stripped-char-in-unique-name: >-
             <red>Certains caractères ont été supprimés car ils ne sont pas</red>
             autorisés. <green>Le nouvel identifiant sera </green><aqua>[name]</aqua><green>.</green>
@@ -582,7 +582,7 @@ commands:
           title: 'Description de [name]'
           quit: quitter
           instructions: >-
-            Saisissez une description sur plusieurs lignes pour [name] et
+            Saisis une description sur plusieurs lignes pour [name] et
             "quitter" sur une ligne pour finir.
           default-color: ''
           success: Succès
@@ -606,22 +606,22 @@ commands:
         cost-amount: 'Coût : [cost]'
         next-page: '<white>Page suivante</white>'
         previous-page: '<white>Page précédente</white>'
-        edit-commands: Cliquez pour modifier les commandes
+        edit-commands: Clique pour modifier les commandes
         no-commands: Aucune commande définie
         commands:
           title: 'Commandes de [name]'
           help: |
             <white>Commandes exécutées lorsque ce bundle est collé, une par ligne.</white>
             <white>Prend en charge les variables <green>[player]</green> et <green>[owner]</green>.</white>
-            <white>Préfixez avec <green>[SUDO]</green> pour exécuter en tant que joueur.</white>
+            <white>Préfixe avec <green>[SUDO]</green> pour exécuter en tant que joueur.</white>
           quit: quitter
           clear: effacer
           instructions: |
-            <white>Entrez les commandes à exécuter lors du collage du plan [name].</white>
+            <white>Entre les commandes à exécuter lors du collage du plan [name].</white>
             <white>Prend en charge les variables <green>[player]</green> et <green>[owner]</green>.</white>
-            <white>Préfixez avec <green>[SUDO]</green> pour exécuter en tant que joueur.</white>
-            <white>Tapez 'effacer' pour supprimer toutes les commandes de cette session.</white>
-            <white>Tapez 'quitter' sur une ligne seule pour terminer.</white>
+            <white>Préfixe avec <green>[SUDO]</green> pour exécuter en tant que joueur.</white>
+            <white>Tape 'effacer' pour supprimer toutes les commandes de cette session.</white>
+            <white>Tape 'quitter' sur une ligne seule pour terminer.</white>
           default-color: ''
           success: Succès !
           cancelling: Annulation
@@ -637,7 +637,7 @@ commands:
       description: Gérer les paramètres du monde
     delete:
       parameters: '[joueur]'
-      description: 'supprimer l''île d''un joueur, ou l''île sur laquelle vous vous trouvez si aucun joueur n''est indiqué'
+      description: 'supprimer l''île d''un joueur, ou l''île sur laquelle tu te trouves si aucun joueur n''est indiqué'
       cannot-delete-owner: >-
         <red>Tous les membres de l'île doivent être expulsés avant de la</red>
         supprimer.
@@ -699,7 +699,7 @@ commands:
       addon-reloaded: '[prefix_bentobox] <aqua>[name] </aqua><dark_green>rechargé.</dark_green>'
       warning: >-
         [prefix_bentobox] <red>Attention : le rechargement peut provoquer une</red>
-        instabilité. Si vous rencontrez des erreurs par la suite, redémarrez le
+        instabilité. Si tu rencontres des erreurs par la suite, redémarre le
         serveur.
       unknown-addon: '[prefix_bentobox] <red>Addon inconnu !</red>'
       locales:
@@ -720,7 +720,7 @@ commands:
     locale:
       description: effectue l'analyse des fichiers de traduction
       see-console: >-
-        [prefix_bentobox] <green>Vérifiez la console pour voir les résultats de</green>
+        [prefix_bentobox] <green>Vérifie la console pour voir les résultats de</green>
         l'analyse.
 
         [prefix_bentobox] <green>Les résultats sont trop larges pour être lus depuis</green>
@@ -747,7 +747,7 @@ commands:
       list: '<green>Les rangs enregistrés sont les suivants :</green>'
   confirmation:
     confirm: >-
-      <red>Entrez à nouveau la commande dans </red><aqua>[seconds] secondes </aqua><red>pour</red>
+      <red>Entre à nouveau la commande dans </red><aqua>[seconds] secondes </aqua><red>pour</red>
       confirmer.
     previous-request-cancelled: '<gold>La demande de confirmation est annulée.</gold>'
     request-cancelled: '<red>Délai de confirmation dépassé - </red><aqua>demande annulée.</aqua>'
@@ -758,27 +758,27 @@ commands:
       cancel: '<red>Annuler</red>'
   delay:
     previous-command-cancelled: '<red>Commande annulée</red>'
-    stand-still: '<gold>Ne bougez pas ! Téléportation dans [seconds] secondes.</gold>'
-    moved-so-command-cancelled: '<red>Vous avez bougé. Téléportation annulée.</red>'
+    stand-still: '<gold>Ne bouge pas ! Téléportation dans [seconds] secondes.</gold>'
+    moved-so-command-cancelled: '<red>Tu as bougé. Téléportation annulée.</red>'
   island:
     about:
       description: affiche des informations sur cet addon
     go:
       parameters: '[numéro de l''home]'
-      description: vous téléporter sur votre île
-      teleport: '<green>Téléportation vers votre île.</green>'
-      in-progress: '<green>Téléportation en cours, veuillez patienter...</green>'
-      teleported: '<green>Téléportation vers votre home </green><yellow>#[number]</yellow><green>.</green>'
+      description: te téléporter sur ton île
+      teleport: '<green>Téléportation vers ton île.</green>'
+      in-progress: '<green>Téléportation en cours, patiente...</green>'
+      teleported: '<green>Téléportation vers ton home </green><yellow>#[number]</yellow><green>.</green>'
       failure: >-
-        <red>La téléportation a échoué pour une raison quelconque. Veuillez</red>
-        réessayer plus tard.
+        <red>La téléportation a échoué pour une raison quelconque. Réessaie</red>
+        plus tard.
       unknown-home: '<red>Nom de maison inconnu!</red>'
       picker:
-        title: '<green>Où veux-tu aller ?</green>'
+        title: '<green>Où veux-tu aller?</green>'
     help:
       description: commande principale pour l'île
     spawn:
-      description: vous téléporter au spawn
+      description: te téléporter au spawn
       teleporting: '<green>Téléportation vers le spawn.</green>'
       no-spawn: '<red>Il n''y a pas de spawn dans ce mode de jeu.</red>'
     create:
@@ -786,20 +786,20 @@ commands:
       parameters: <plan>
       too-many-islands: >-
         <red>Il y a trop d'îles dans ce monde : il n'y a pas assez de place pour</red>
-        que la vôtre soit créée.
-      cannot-create-island: '<red>Une place n''a pas pu être trouvée à temps, veuillez réessayer...</red>'
+        que la tienne soit créée.
+      cannot-create-island: '<red>Une place n''a pas pu être trouvée à temps, réessaie...</red>'
       unable-create-island: >-
-        <red>Votre île n'a pas pu être générée, veuillez contacter un</red>
+        <red>Ton île n'a pas pu être générée, contacte un</red>
         administrateur.
       preview:
-        showing: '<green>Voici </green><white>[name]</white><green>. Volez autour. Vous serez ramené dans [number] secondes.</green>'
+        showing: '<green>Voici </green><white>[name]</white><green>. Vole autour. Tu seras ramené dans [number] secondes.</green>'
         choose: '<green><bold>[Choisir celui-ci]</bold></green>'
         back: '<yellow><bold>[Retour à la liste]</bold></yellow>'
         ended: '<gray>Aperçu terminé.</gray>'
         nothing: '<red>Il n''y a rien à afficher.</red>'
-      creating-island: '<green>Trouver un endroit pour votre île ...</green>'
-      you-cannot-make: "<red>Vous ne pouvez plus créer d'îles\_!</red>"
-      max-uses: '<red>Vous ne pouvez plus créer ce type de [prefix_island]!</red>'
+      creating-island: '<green>Trouver un endroit pour ton île ...</green>'
+      you-cannot-make: "<red>Tu ne peux plus créer d'îles\_!</red>"
+      max-uses: '<red>Tu ne peux plus créer ce type de [prefix_island]!</red>'
       you-cannot-make-team: >-
         <red>Les membres de l'équipe ne peuvent pas créer d'îles dans le même</red>
         monde que leur équipe [prefix_island].
@@ -808,24 +808,24 @@ commands:
         blocks: '<green>Construire bloc par bloc: </green><aqua>[number] </aqua><green>blocs en tout ...</green>'
         entities: '<green>Remplissage avec des entités : </green><aqua>[number] </aqua><green>entités en tout ...</green>'
         dimension-done: '<green>L''île dans [world] est construite.</green>'
-        done: '<green>C''est fait! Votre île est prête et vous attend!</green>'
-      pick: '<dark_green>Choisissez une île</dark_green>'
-      cannot-afford: '<red>Vous ne pouvez pas vous le permettre ! Coût : [cost]</red>'
+        done: '<green>C''est fait! Ton île est prête et t''attend!</green>'
+      pick: '<dark_green>Choisis une île</dark_green>'
+      cannot-afford: '<red>Tu ne peux pas te le permettre ! Coût : [cost]</red>'
       unknown-blueprint: '<red>Ce blueprint n''existe pas.</red>'
       on-first-login: >-
-        <aqua>Bienvenue ! Nous commencerons à préparer votre île dans quelques</aqua>
+        <aqua>Bienvenue ! Nous commencerons à préparer ton île dans quelques</aqua>
         secondes.
-      you-can-teleport-to-your-island: '<green>Vous pouvez vous téléporter sur votre île quand vous le désirez.</green>'
+      you-can-teleport-to-your-island: '<green>Tu peux te téléporter sur ton île quand tu le désires.</green>'
     deletehome:
       description: supprimer un domicile
       parameters: '[nom de la maison]'
     homes:
-      description: listez vos maisons
+      description: liste tes maisons
     info:
-      description: afficher des informations sur votre île ou celle du joueur
+      description: affiche des informations sur ton île ou celle du joueur
       parameters: <joueur>
     near:
-      description: montrer le nom des îles voisines autour de vous
+      description: montre le nom des îles voisines autour de toi
       parameters: ''
       the-following-islands: '<green>Les îles suivantes sont à proximité :</green>'
       syntax: '<gold>[direction] : </gold><green>[name]</green>'
@@ -833,55 +833,55 @@ commands:
       south: Sud
       east: Est
       west: Ouest
-      no-neighbors: '<red>Il n''y a pas d''îles autour de la vôtre.</red>'
+      no-neighbors: '<red>Il n''y a pas d''îles autour de la tienne.</red>'
     reset:
-      description: réinitialisez votre île
+      description: réinitialise ton île
       parameters: <plan>
-      none-left: '<red>Il ne vous reste plus de réinitialisations.</red>'
-      resets-left: '<red>Il vous reste </red><aqua>[number] </aqua><red>resets restants</red>'
+      none-left: '<red>Tu n''as plus de réinitialisations.</red>'
+      resets-left: '<red>Il te reste </red><aqua>[number] </aqua><red>réinitialisations</red>'
       confirmation: >-
-        <red>Êtes-vous sûr de vouloir faire cela?</red>
+        <red>Es-tu sûr de vouloir faire cela?</red>
 
-        <red>Tous les membres de l'île seront expulsés de l'île, vous devrez les</red>
+        <red>Tous les membres de l'île seront expulsés de l'île, tu devras les</red>
         réinviter par la suite.
 
-        <red>Il n'y a pas de retour possible: une fois votre île actuelle</red>
+        <red>Il n'y a pas de retour possible: une fois ton île actuelle</red>
         supprimée, il n'y aura <bold>aucun </bold><red>moyen de la récupérer plus tard.</red>
       kicked-from-island: >-
-        <red>Vous êtes exclu de votre île en [gamemode] car le propriétaire la</red>
+        <red>Tu es exclu de ton île en [gamemode] car le propriétaire la</red>
         réinitialise.
     sethome:
-      description: définir votre home
-      must-be-on-your-island: '<red>Vous devez être sur votre île pour placer un home.</red>'
-      too-many-homes: '<red>Impossible de définir - votre île compte au maximum [number] maisons.</red>'
-      home-set: '<gold>Votre home a été placé à votre position actuelle.</gold>'
+      description: définir ton home
+      must-be-on-your-island: '<red>Tu dois être sur ton île pour placer un home.</red>'
+      too-many-homes: '<red>Impossible de définir - ton île compte au maximum [number] maisons.</red>'
+      home-set: '<gold>Ton home a été placé à ta position actuelle.</gold>'
       homes-are: "Les maisons <gold>de l'île sont\_:</gold>"
       home-list-syntax: '<gold>[name]</gold>'
-      click-to-teleport: '<green>Cliquez pour vous téléporter !</green>'
+      click-to-teleport: '<green>Clique pour te téléporter !</green>'
       nether:
-        not-allowed: '<red>Vous n''êtes pas autorisé sur placer votre home dans le Nether.</red>'
-        confirmation: '<red>Êtes-vous sûr de vouloir placer votre home dans le Nether ?</red>'
+        not-allowed: '<red>Tu n''es pas autorisé à placer ton home dans le Nether.</red>'
+        confirmation: '<red>Tu es sûr de vouloir placer ton home dans le Nether ?</red>'
       the-end:
-        not-allowed: '<red>Vous n''êtes pas autorisé à placer votre home dans l''End.</red>'
-        confirmation: '<red>Êtes-vous sûr de vouloir placer votre home dans l''End ?</red>'
+        not-allowed: '<red>Tu n''es pas autorisé à placer ton home dans l''End.</red>'
+        confirmation: '<red>Tu es sûr de vouloir placer ton home dans l''End ?</red>'
       parameters: '[numéro de l''home]'
     setname:
-      description: donnez un nom à votre île
+      description: donne un nom à ton île
       name-too-short: '<red>Trop court. La taille minimale est de [number] caractères.</red>'
       name-too-long: '<red>Trop long. La taille maximale est de [number] caractères.</red>'
       name-already-exists: '<red>Il y a déjà une île avec ce nom dans ce mode de jeu.</red>'
       parameters: <nom>
-      success: '<green>Le nom de votre île est désormais </green><aqua>[name]</aqua><green>.</green>'
+      success: '<green>Le nom de ton île est désormais </green><aqua>[name]</aqua><green>.</green>'
     renamehome:
       description: renommer un domicile
       parameters: '[nom de la maison]'
-      enter-new-name: '<gold>Entrez le nouveau nom</gold>'
-      already-exists: '<red>Ce nom existe déjà, essayez un autre nom.</red>'
+      enter-new-name: '<gold>Entre le nouveau nom</gold>'
+      already-exists: '<red>Ce nom existe déjà, essaie un autre nom.</red>'
     resetname:
-      description: réinitialiser le nom de votre île
-      success: '<green>Le nom de votre île a été réinitialisé.</green>'
+      description: réinitialiser le nom de ton île
+      success: '<green>Le nom de ton île a été réinitialisé.</green>'
     team:
-      description: gérer votre équipe
+      description: gérer ton équipe
       errors:
         teams-disabled: '<red>Les équipes sont désactivées dans ce monde. Utilise trust ou coop à la place.</red>'
       gui:
@@ -893,13 +893,13 @@ commands:
             description: L'état de l'équipe
           rank-filter:
             name: Filtre de Rang
-            description: '<green>Cliquez pour parcourir les rangs</green>'
+            description: '<green>Clique pour parcourir les rangs</green>'
           invitation: Invitation
           invite:
             name: Inviter le joueur
             description: |-
               <green>Les joueurs doivent être dans le</green>
-              <green>même monde que vous pour être</green>
+              <green>même monde que toi pour être</green>
               <green>affichés dans la liste.</green>
           member:
             # Name shown on a member's head in the team panel. Placeholders: [name], [display_name], [last_seen].
@@ -909,7 +909,7 @@ commands:
             # Suffix appended to an offline member's name. Placeholder: [last_seen]. Blank for online members.
             last-seen: ' <gray>([last_seen])</gray>'
         actions:
-          tip: '<aqua>Cliquez</aqua> <green>pour les actions</green>'
+          tip: '<aqua>Clique</aqua> <green>pour les actions</green>'
           kick: '<red>Expulser le joueur</red>'
           setowner: '<gold>Nommer propriétaire</gold>'
           leave: '<red>Quitter l''équipe</red>'
@@ -928,13 +928,13 @@ commands:
             kick: '<green>pour expulser le joueur</green>'
             leave: '<green>pour quitter l''équipe</green>'
           SHIFT_LEFT:
-            name: '<aqua>Cliquez gauche tout en maintenant Shift</aqua>'
+            name: '<aqua>Clique gauche tout en maintenant Shift</aqua>'
             accept: '<green>pour accepter</green>'
             setowner: |-
               <green>pour définir le propriétaire</green>
               <green>à ce joueur</green>
       info:
-        description: afficher des informations détaillées sur votre équipe
+        description: afficher des informations détaillées sur ton équipe
         member-layout:
           online: '<green><bold>o </bold></green><white>[name]</white>'
           offline: '<red><bold>o </bold></red><white>[name] </white><gray>([last_seen])</gray>'
@@ -952,44 +952,44 @@ commands:
           owner: '<gold>[rank] :</gold>'
           generic: '<gold>[rank] </gold><gray>(</gray><aqua>[number]</aqua><gray>) </gray><gold>:</gold>'
       coop:
-        description: coop un joueur sur votre île
+        description: coop un joueur sur ton île
         parameters: <joueur>
-        cannot-coop-yourself: '<red>Vous ne pouvez pas vous coop vous-même</red>'
-        already-has-rank: '<red>Ce joueur est membre de votre île.</red>'
-        you-are-a-coop-member: '<dark_green>Vous avez été coop par [name].</dark_green>'
-        success: '<green>Vous avez coop </green><aqua>[name]</aqua><green>.</green>'
-        name-has-invited-you: '<green>[name] vous a invité(e) à devenir coop sur son île.</green>'
+        cannot-coop-yourself: '<red>Tu ne peux pas te coop toi-même</red>'
+        already-has-rank: '<red>Ce joueur est membre de ton île.</red>'
+        you-are-a-coop-member: '<dark_green>Tu as été coop par [name].</dark_green>'
+        success: '<green>Tu as coop </green><aqua>[name]</aqua><green>.</green>'
+        name-has-invited-you: '<green>[name] t''a invité(e) à devenir coop sur son île.</green>'
       uncoop:
         description: retirer le coop du joueur
         parameters: <joueur>
-        cannot-uncoop-yourself: '<red>Vous ne pouvez pas vous retirer le coop.</red>'
-        cannot-uncoop-member: '<red>Vous ne pouvez pas retirer le coop à un membre de l''île.</red>'
+        cannot-uncoop-yourself: '<red>Tu ne peux pas te retirer le coop.</red>'
+        cannot-uncoop-member: '<red>Tu ne peux pas retirer le coop à un membre de l''île.</red>'
         player-not-cooped: '<red>Ce joueur n''est pas coop !</red>'
-        you-are-no-longer-a-coop-member: '<red>Vous n''êtes plus coop sur l''île de [name].</red>'
+        you-are-no-longer-a-coop-member: '<red>Tu n''es plus coop sur l''île de [name].</red>'
         all-members-logged-off: >-
-          <red>Tous les membres de l'île de [name] se sont déconnectés, vous</red>
-          n'êtes donc plus coop.
-        success: '<aqua>[name] </aqua><green>n''est plus coop sur votre île.</green>'
-        is-full: '<red>Vous ne pouvez ajouter personne d''autre dans votre coop.</red>'
+          <red>Tous les membres de l'île de [name] se sont déconnectés, tu</red>
+          n'es donc plus coop.
+        success: '<aqua>[name] </aqua><green>n''est plus coop sur ton île.</green>'
+        is-full: '<red>Tu ne peux ajouter personne d''autre dans ton coop.</red>'
       trust:
-        description: trust un joueur sur votre île
+        description: trust un joueur sur ton île
         parameters: <joueur>
-        trust-in-yourself: '<red>Croyez en vous !</red>'
-        name-has-invited-you: '<green>[name] vous a invité(e) à devenir trust sur son île.</green>'
+        trust-in-yourself: '<red>Crois en toi !</red>'
+        name-has-invited-you: '<green>[name] t''a invité(e) à devenir trust sur son île.</green>'
         player-already-trusted: '<red>Ce joueur est déjà trust !</red>'
-        you-are-trusted: '<aqua>[name] </aqua><dark_green>vous a trust sur son île.</dark_green>'
-        success: '<green>Vous avez trust </green><aqua>[name]</aqua><green>.</green>'
-        is-full: '<red>Vous ne pouvez Trust d''avantage de joueurs.</red>'
+        you-are-trusted: '<aqua>[name] </aqua><dark_green>t''a trust sur son île.</dark_green>'
+        success: '<green>Tu as trust </green><aqua>[name]</aqua><green>.</green>'
+        is-full: '<red>Tu ne peux pas trust davantage de joueurs.</red>'
       untrust:
         description: retirer le trust du joueur
         parameters: <joueur>
-        cannot-untrust-yourself: '<red>Vous ne pouvez pas vous retirer le trust.</red>'
-        cannot-untrust-member: '<red>Vous ne pouvez pas retirer le trust à un membre de l''île.</red>'
+        cannot-untrust-yourself: '<red>Tu ne peux pas te retirer le trust.</red>'
+        cannot-untrust-member: '<red>Tu ne peux pas retirer le trust à un membre de l''île.</red>'
         player-not-trusted: '<red>Ce joueur n''est pas trust !</red>'
-        you-are-no-longer-trusted: '<red>Vous n''êtes plus trust sur l''île de </red><aqua>[name]</aqua><green>.</green>'
-        success: '<aqua>[name] </aqua><green>n''est plus trust sur votre île.</green>'
+        you-are-no-longer-trusted: '<red>Tu n''es plus trust sur l''île de </red><aqua>[name]</aqua><green>.</green>'
+        success: '<aqua>[name] </aqua><green>n''est plus trust sur ton île.</green>'
       invite:
-        description: inviter un joueur à rejoindre votre île
+        description: inviter un joueur à rejoindre ton île
         invitation-sent: '<green>Invitation envoyée à </green><aqua>[name]</aqua><green>.</green>'
         dialog:
           title: '<green>Invitation d''équipe de [name]</green>'
@@ -997,35 +997,35 @@ commands:
           accept: '<green>Accepter</green>'
           decline: '<red>Refuser</red>'
         removing-invite: '<red>Suppression de l''invitation.</red>'
-        name-has-invited-you: '<aqua>[name] </aqua><green>vous a invité à rejoindre son île.</green>'
+        name-has-invited-you: '<aqua>[name] </aqua><green>t''a invité à rejoindre son île.</green>'
         to-accept-or-reject: >-
           <green>Faites </green><aqua>/[label] team accept </aqua><green>pour accepter ou </green><aqua>/[label] team</aqua>
           reject <green>pour refuser.</green>
-        you-will-lose-your-island: '<red>ATTENTION ! Vous perdrez votre île actuelle si vous acceptez !</red>'
+        you-will-lose-your-island: '<red>ATTENTION ! Tu perdras ton île actuelle si tu acceptes !</red>'
         gui:
           titles:
             team-invite-panel: Inviter des joueurs
           button:
             already-invited: '<red>Déjà invité</red>'
-            search: '<green>Recherchez un joueur</green>'
+            search: '<green>Recherche un joueur</green>'
             searching: |-
               <aqua>Recherche de</aqua>
               <red>[name]</red>
-          enter-name: '<green>Entrez le nom :</green>'
+          enter-name: '<green>Entre le nom :</green>'
           mode:
-            name: '<white>Cliquer sur un joueur</white>'
-            invite: '<green>L''invite dans votre équipe</green>'
+            name: '<white>Clique sur un joueur</white>'
+            invite: '<green>L''invite dans ton équipe</green>'
             coop: '<green>Le met en coopération</green>'
             trust: '<green>Lui fait confiance</green>'
-            change: '<gray>Cliquez pour changer</gray>'
+            change: '<gray>Clique pour changer</gray>'
           tips:
             LEFT:
               name: '<aqua>Clic Gauche</aqua>'
-              search: '<green>Entrez le nom du joueur</green>'
+              search: '<green>Entre le nom du joueur</green>'
               back: '<green>Retour</green>'
               invite: |-
                 <green>pour inviter un joueur</green>
-                <green>pour rejoindre votre équipe</green>
+                <green>pour rejoindre ton équipe</green>
             RIGHT:
               name: '<aqua>Clic Droit</aqua>'
               coop: '<green>pour coopérer avec le joueur [player]</green>'
@@ -1039,126 +1039,126 @@ commands:
               # Optional description line shown above the click tips. Placeholders: [name], [display_name].
               description: ""
         errors:
-          cannot-invite-self: '<red>Vous ne pouvez pas vous inviter vous-même !</red>'
+          cannot-invite-self: '<red>Tu ne peux pas t''inviter toi-même !</red>'
           cooldown: >-
-            <red>Vous ne pouvez pas inviter cette personne pendant encore [number]</red>
+            <red>Tu ne peux pas inviter cette personne pendant encore [number]</red>
             secondes.
-          island-is-full: '<red>Votre île est pleine, vous ne pouvez inviter personne d''autre.</red>'
-          none-invited-you: '<red>Personne ne vous a invité. :c</red>'
-          you-already-are-in-team: '<red>Vous faites déjà partie d''une équipe !</red>'
+          island-is-full: '<red>Ton île est pleine, tu ne peux inviter personne d''autre.</red>'
+          none-invited-you: '<red>Personne ne t''a invité. :c</red>'
+          you-already-are-in-team: '<red>Tu fais déjà partie d''une équipe !</red>'
           already-on-team: '<red>Ce joueur fait déjà partie d''une équipe !</red>'
           invalid-invite: '<red>Cette invitation n''est plus valide, désolé.</red>'
-          you-have-already-invited: '<red>Vous avez déjà invité ce joueur !</red>'
+          you-have-already-invited: '<red>Tu as déjà invité ce joueur !</red>'
         parameters: <player>
-        you-can-invite: '<green>Vous pouvez inviter [number] joueurs supplémentaires.</green>'
+        you-can-invite: '<green>Tu peux inviter [number] joueurs supplémentaires.</green>'
         accept:
           description: accepter une invitation
           you-joined-island: >-
-            <green>Vous avez rejoint une île ! Utilisez </green><aqua>/ [label] team </aqua><green>pour</green>
+            <green>Tu as rejoint une île ! Utilise </green><aqua>/ [label] team </aqua><green>pour</green>
             voir les autres membres.
-          name-joined-your-island: '<green>[name] a rejoint votre île !</green>'
+          name-joined-your-island: '<green>[name] a rejoint ton île !</green>'
           confirmation: |-
-            <red>Voulez-vous vraiment accepter cette invitation?</red>
-            <red><bold>Vous allez <underlined>PERDRE </underlined></bold></red><red><bold>votre île actuelle!</bold></red>
+            <red>Veux-tu vraiment accepter cette invitation?</red>
+            <red><bold>Tu vas <underlined>PERDRE </underlined></bold></red><red><bold>ton île actuelle!</bold></red>
         reject:
           description: refuser une invitation
-          you-rejected-invite: '<green>Vous avez rejeté l''invitation à rejoindre une île.</green>'
-          name-rejected-your-invite: '<red>[name] a rejeté votre invitation sur l''île!</red>'
+          you-rejected-invite: '<green>Tu as rejeté l''invitation à rejoindre une île.</green>'
+          name-rejected-your-invite: '<red>[name] a rejeté ton invitation sur l''île!</red>'
         cancel:
           description: annuler l'invitation en attente
           success: '<green>Invitation envoyée à </green><aqua>[name]</aqua><green> annulée.</green>'
-          no-invite: '<red>[name] n''a aucune invitation en attente pour votre île.</red>'
+          no-invite: '<red>[name] n''a aucune invitation en attente pour ton île.</red>'
       leave:
         cannot-leave: >-
-          <red>Les propriétaires ne peuvent pas partir! Devenez d'abord un membre</red>
-          ou limitez tous les membres.
-        description: quitter votre île
-        left-your-island: '<red>[name] </red><red>a quitté votre île</red>'
-        success: '<green>Vous avez quitté cette île.</green>'
+          <red>Les propriétaires ne peuvent pas partir! Deviens d'abord un membre</red>
+          ou limite tous les membres.
+        description: quitter ton île
+        left-your-island: '<red>[name] </red><red>a quitté ton île</red>'
+        success: '<green>Tu as quitté cette île.</green>'
       kick:
-        description: supprimer un membre de votre île
+        description: supprimer un membre de ton île
         parameters: <joueur>
-        player-kicked: '<red>[name] vous a expulsé de l''île en [gamemode] !</red>'
-        cannot-kick: '<red>Vous ne pouvez pas vous expulser vous-même !</red>'
-        cannot-kick-rank: '<red>Votre rang ne vous permet pas d''expulser [name] !</red>'
-        success: '<aqua>[name] </aqua><green>a été exclu de votre île.</green>'
+        player-kicked: '<red>[name] t''a expulsé de l''île en [gamemode] !</red>'
+        cannot-kick: '<red>Tu ne peux pas t''expulser toi-même !</red>'
+        cannot-kick-rank: '<red>Ton rang ne te permet pas d''expulser [name] !</red>'
+        success: '<aqua>[name] </aqua><green>a été exclu de ton île.</green>'
       demote:
-        description: rétrograder un joueur de votre île à un rang inférieur
+        description: rétrograder un joueur de ton île à un rang inférieur
         parameters: <joueur>
         errors:
-          cant-demote-yourself: '<red>Vous ne pouvez pas vous rétrograder!</red>'
-          cant-demote: "<red>Vous ne pouvez pas rétrograder des rangs supérieurs\_!</red>"
+          cant-demote-yourself: '<red>Tu ne peux pas te rétrograder!</red>'
+          cant-demote: "<red>Tu ne peux pas rétrograder des rangs supérieurs\_!</red>"
           must-be-member: '<red>Le joueur doit être membre de [prefix_an-island]!</red>'
         failure: '<red>Le joueur ne peut plus être rétrogradé!</red>'
         success: '<green>[name] rétrogradé à [rank]</green>'
       promote:
-        description: promouvoir un joueur de votre île à un rang supérieur
+        description: promouvoir un joueur de ton île à un rang supérieur
         parameters: <joueur>
         errors:
-          cant-promote-yourself: "<red>Vous ne pouvez pas vous promouvoir\_!</red>"
-          cant-promote: "<red>Vous ne pouvez pas promouvoir au-dessus de votre rang\_!</red>"
+          cant-promote-yourself: "<red>Tu ne peux pas te promouvoir\_!</red>"
+          cant-promote: "<red>Tu ne peux pas promouvoir au-dessus de ton rang\_!</red>"
           must-be-member: '<red>Le joueur doit être membre de [prefix_an-island]!</red>'
         failure: '<red>Le joueur ne peut plus être promu!</red>'
         success: '<green>[name] promu au [rank]</green>'
       setowner:
-        description: transférer la propriété de votre île à un membre
+        description: transférer la propriété de ton île à un membre
         errors:
           cant-transfer-to-yourself: >-
-            <red>Vous ne pouvez pas vous transférer la propriété! </red><gray>(<italic>Eh bien,</italic></gray>
-            en fait, vous pourriez ... Mais nous ne voulons pas de vous. Parce
+            <red>Tu ne peux pas te transférer la propriété! </red><gray>(<italic>Eh bien,</italic></gray>
+            en fait, tu pourrais ... Mais nous ne voulons pas de toi. Parce
             que c'est inutile. <gray>)</gray>
-          target-is-not-member: '<red>Ce joueur ne fait pas partie de votre équipe insulaire!</red>'
+          target-is-not-member: '<red>Ce joueur ne fait pas partie de ton équipe insulaire!</red>'
           at-max: "<red>Ce joueur a déjà le nombre maximum d'îles qui lui est autorisé\_!</red>"
         name-is-the-owner: '<green>[name] est maintenant le propriétaire de l''île!</green>'
         parameters: <joueur>
-        you-are-the-owner: '<green>Vous êtes maintenant le propriétaire de l''île!</green>'
+        you-are-the-owner: '<green>Tu es maintenant le propriétaire de l''île!</green>'
     ban:
-      description: bannir un joueur de votre île
+      description: bannir un joueur de ton île
       parameters: <joueur>
-      cannot-ban-yourself: '<red>Vous ne pouvez pas vous interdire!</red>'
+      cannot-ban-yourself: '<red>Tu ne peux pas t''interdire!</red>'
       cannot-ban: '<red>Ce joueur ne peut pas être banni.</red>'
-      cannot-ban-member: '<red>Expulsez d''abord le membre de l''équipe, puis bannissez.</red>'
+      cannot-ban-member: '<red>Expulse d''abord le membre de l''équipe, puis bannisse.</red>'
       cannot-ban-more-players: >-
-        <red>Vous avez atteint la limite d'interdiction, vous ne pouvez plus</red>
-        interdire d'autres joueurs de votre île.
+        <red>Tu as atteint la limite d'interdiction, tu ne peux plus</red>
+        interdire d'autres joueurs de ton île.
       player-already-banned: '<red>Le joueur est déjà banni.</red>'
-      player-banned: '<aqua>[name] </aqua><red>est désormais banni de votre île.</red>'
-      owner-banned-you: '<aqua>[name] </aqua><red>vous a banni de leur île!</red>'
-      you-are-banned: '<aqua>Vous êtes banni de cette île!</aqua>'
+      player-banned: '<aqua>[name] </aqua><red>est désormais banni de ton île.</red>'
+      owner-banned-you: '<aqua>[name] </aqua><red>t''a banni de leur île!</red>'
+      you-are-banned: '<aqua>Tu es banni de cette île!</aqua>'
     unban:
-      description: débannir un joueur de votre île
+      description: débannir un joueur de ton île
       parameters: <joueur>
-      cannot-unban-yourself: '<red>Vous ne pouvez pas vous débannir vous-même !</red>'
+      cannot-unban-yourself: '<red>Tu ne peux pas te débannir toi-même !</red>'
       player-not-banned: '<red>Ce joueur n''est pas banni.</red>'
-      player-unbanned: '<aqua>[name] </aqua><green>n''est plus banni de votre île.</green>'
-      you-are-unbanned: '<aqua>[name] </aqua><green>vous a débanni de son île !</green>'
+      player-unbanned: '<aqua>[name] </aqua><green>n''est plus banni de ton île.</green>'
+      you-are-unbanned: '<aqua>[name] </aqua><green>t''a débanni de son île !</green>'
     banlist:
       description: lister les joueurs bannis
       noone: '<green>Personne n''est banni de cette île.</green>'
       the-following: '<aqua>Les joueurs suivants sont bannis:</aqua>'
       names: '<red>[line]</red>'
-      you-can-ban: '<aqua>Vous pouvez bannir jusqu''à </aqua><yellow>[number] </yellow><aqua>joueurs supplémentaires.</aqua>'
+      you-can-ban: '<aqua>Tu peux bannir jusqu''à </aqua><yellow>[number] </yellow><aqua>joueurs supplémentaires.</aqua>'
     settings:
       description: ouvrir les paramètres de l'île
     language:
       description: sélectionner la langue
       parameters: '[langue]'
       not-available: '<red>Cette langue n''est pas disponible.</red>'
-      already-selected: '<red>Vous utilisez déjà ce langage.</red>'
+      already-selected: '<red>Tu utilises déjà ce langage.</red>'
     expel:
-      description: expulser un joueur de votre île
+      description: expulser un joueur de ton île
       parameters: <joueur>
-      cannot-expel-yourself: '<red>Vous ne pouvez pas vous expulser!</red>'
+      cannot-expel-yourself: '<red>Tu ne peux pas t''expulser!</red>'
       cannot-expel: '<red>Ce joueur ne peut pas être expulsé.</red>'
-      cannot-expel-member: '<red>Vous ne pouvez pas expulser un membre de l''équipe!</red>'
-      not-on-island: '<red>Ce joueur n''est pas sur votre île!</red>'
-      player-expelled-you: '<aqua>[name] </aqua><red>vous a expulsé de l''île!</red>'
-      success: '<green>Vous avez expulsé </green><aqua>[name] </aqua><green>de l''île.</green>'
+      cannot-expel-member: '<red>Tu ne peux pas expulser un membre de l''équipe!</red>'
+      not-on-island: '<red>Ce joueur n''est pas sur ton île!</red>'
+      player-expelled-you: '<aqua>[name] </aqua><red>t''a expulsé de l''île!</red>'
+      success: '<green>Tu as expulsé </green><aqua>[name] </aqua><green>de l''île.</green>'
     lock:
-      description: verrouiller ou déverrouiller votre [prefix_island]
-      locked: '<green>Votre [prefix_island] est maintenant verrouillée.</green>'
-      unlocked: '<green>Votre [prefix_island] est maintenant déverrouillée.</green>'
-      you-are-locked-out: '<red>Ce [prefix_island] est maintenant verrouillée. Vous avez été expulsé.e.</red>'
+      description: verrouiller ou déverrouiller ton [prefix_island]
+      locked: '<green>Ton [prefix_island] est maintenant verrouillée.</green>'
+      unlocked: '<green>Ton [prefix_island] est maintenant déverrouillée.</green>'
+      you-are-locked-out: '<red>Ce [prefix_island] est maintenant verrouillée. Tu as été expulsé.e.</red>'
 ranks:
   owner: Propriétaire
   sub-owner: Sous-propriétaire
@@ -1194,11 +1194,11 @@ protection:
     ANVIL:
       description: Autoriser l'utilisation des enclumes
       name: Enclumes
-      hint: vous ne pouvez pas utiliser les enclumes
+      hint: tu ne peux pas utiliser les enclumes
     ARMOR_STAND:
       description: Autoriser l'interaction avec les portes-armures
       name: Portes-armures
-      hint: vous ne pouvez pas interagir avec les portes-armures
+      hint: tu ne peux pas interagir avec les portes-armures
     AXOLOTL_SCOOPING:
       name: Axolotl ramassant
       description: Autoriser le ramassage de l'axolotl à l'aide d'un seau
@@ -1206,7 +1206,7 @@ protection:
     BEACON:
       description: Autoriser l'interaction avec les balises
       name: Balises
-      hint: vous ne pouvez pas interagir avec les balises
+      hint: tu ne peux pas interagir avec les balises
     BELL_RINGING:
       description: Changer d'interaction
       name: Permettre de sonner la cloche
@@ -1214,7 +1214,7 @@ protection:
     BED:
       description: Autoriser l'utilisation des lits
       name: Lits
-      hint: vous ne pouvez pas utiliser les lits
+      hint: tu ne peux pas utiliser les lits
     BED_ANCHOR_RESPAWN:
       name: Réapparition lit/ancre
       description: |-
@@ -1224,7 +1224,7 @@ protection:
     BOAT:
       name: Bateaux
       description: Autoriser l'interaction avec les bateaux
-      hint: vous ne pouvez pas interagir avec les bateaux
+      hint: tu ne peux pas interagir avec les bateaux
     BOOKSHELF:
       name: Bibliothèques
       description: |-
@@ -1234,7 +1234,7 @@ protection:
     BREAK_BLOCKS:
       description: Autoriser à casser des blocs
       name: Casser les blocs
-      hint: vous ne pouvez pas casser des blocs
+      hint: tu ne peux pas casser des blocs
     BREAK_SPAWNERS:
       description: est-ce que les joueurs peuvent détruire les spawners? Remplace le flag.
       name: Casser les Spawners
@@ -1248,7 +1248,7 @@ protection:
     BREEDING:
       description: Autoriser la reproduction des animaux
       name: Reproduction des animaux
-      hint: vous ne pouvez pas reproduire les animaux
+      hint: tu ne peux pas reproduire les animaux
     BREWING:
       description: Autoriser l'utilisation des alambics
       name: Alambics
@@ -1282,7 +1282,7 @@ protection:
 
         <gray>D'autres conteneurs sont gérés</gray>
         <gray>par des drapeaux dédiés.</gray>
-      hint: vous ne pouvez pas ouvrir les conteneurs
+      hint: tu ne peux pas ouvrir les conteneurs
     CHEST:
       name: Coffres et coffres de minecart
       description: |-
@@ -1344,11 +1344,11 @@ protection:
     DISPENSER:
       name: Distributeurs
       description: Autoriser l'interaction avec dispensers
-      hint: vous ne pouvez pas interagir avec les dispensers
+      hint: tu ne peux pas interagir avec les distributeurs
     DROPPER:
       name: Droppers
       description: Autoriser l'interaction avec les droppers
-      hint: vous ne pouvez pas interagir avec les droppers
+      hint: tu ne peux pas interagir avec les droppers
     ELYTRA:
       name: Élytres
       description: Autoriser l'utilisation des élytres
@@ -1356,7 +1356,7 @@ protection:
     HOPPER:
       name: Entonnoirs
       description: Autoriser l'interaction avec les entonnoirs
-      hint: vous ne pouvez pas interagir avec les entonnoirs
+      hint: tu ne peux pas interagir avec les entonnoirs
     CHEST_DAMAGE:
       description: Activer/désactiver les dégâts des coffres causés par les explosions
       name: Dégâts de Coffre
@@ -1422,7 +1422,7 @@ protection:
       hint: Piétinement des cultures désactivé
     DOOR:
       description: Bascule l'utilisation de la porte
-      name: Utilisez des portes
+      name: Utilise des portes
       hint: Interaction de porte désactivée
     DRAGON_EGG:
       name: Œuf de Dragon
@@ -1473,9 +1473,9 @@ protection:
       island: '[name]'
       name: Messages d'entrée/de sortie
       now-entering: '<green>Entrer maintenant </green><aqua>[name] </aqua><green>.</green>'
-      now-entering-your-island: '<green>Vous venez d''entrer sur votre île: </green><aqua>[name]</aqua>'
+      now-entering-your-island: '<green>Tu viens d''entrer sur ton île: </green><aqua>[name]</aqua>'
       now-leaving: '<green>Quittant maintenant </green><aqua>[name] </aqua><green>.</green>'
-      now-leaving-your-island: '<green>Vous venez de quitter votre île: </green><aqua>[name]</aqua>'
+      now-leaving-your-island: '<green>Tu viens de quitter ton île: </green><aqua>[name]</aqua>'
     EXPERIENCE_BOTTLE_THROWING:
       name: Lancer de bouteille d'expérience
       description: Basculer le lancer de bouteilles d'expérience.
@@ -1531,7 +1531,7 @@ protection:
     HARVEST:
       description: |-
         <green>Définir qui peut récolter les cultures.</green>
-        <green>N'oubliez pas d'autoriser le ramassage</green>
+        <green>N'oublie pas d'autoriser le ramassage</green>
         <green>d'objets aussi !</green>
       name: Récolte des cultures
       hint: Récolte désactivée
@@ -1624,13 +1624,13 @@ protection:
     LIQUIDS_FLOWING_OUT:
       name: Liquides s'écoulant en dehors des îles
       description: |-
-        <green>Basculez si les liquides peuvent s'écouler à l'extérieur</green>
+        <green>Bascule si les liquides peuvent s'écouler à l'extérieur</green>
         <green>de la gamme de protection de l'île.</green>
         <green>Le désactiver permet d'éviter la lave et l'eau</green>
         <green>de générer de la pierre entre</green>
         <green>deux îles.</green>
 
-        <red>Notez que les liquides continueront de couler verticalement.</red>
+        <red>Note que les liquides continueront de couler verticalement.</red>
         <red>Ils ne se répandront pas non plus horizontalement si</red>
         <red>ils sont placés à l'extérieur d'une île</red>
         <red>plage de protection.</red>
@@ -1681,7 +1681,7 @@ protection:
         <green>monstres) peuvent apparaître naturellement en dehors</green>
         <green>de la plage de protection d'une île.</green>
 
-        <red>Notez que cela n'empêche pas les créatures</red>
+        <red>Note que cela n'empêche pas les créatures</red>
         <red>pour se reproduire via un générateur de mob ou un spawn</red>
         <red>oeuf.</red>
     NOTE_BLOCK:
@@ -1701,14 +1701,14 @@ protection:
         <green>s'il y a d'autres blocs d'obsidienne</green>
         <green>dans un rayon de 2 blocs.</green>
       scooping: >-
-        <green>Retour de l'obsidienne en lave. Soyez plus prudent la prochaine fois</green>
+        <green>Retour de l'obsidienne en lave. Sois plus prudent la prochaine fois</green>
         !
-      cooldown: '<red>Vous devez attendre avant de ramasser un autre bloc d''obsidienne.</red>'
+      cooldown: '<red>Tu dois attendre avant de ramasser un autre bloc d''obsidienne.</red>'
       obsidian-nearby: >-
       lavaTip: |-
         <gold>Récupère cela avec un seau</gold>
-        <gold>comme de la lave à nouveau si vous en avez besoin !</gold>
-        <red>Il y a d'autres blocs d'obsidienne à proximité, vous ne pouvez pas</red>
+        <gold>comme de la lave à nouveau si tu en as besoin !</gold>
+        <red>Il y a d'autres blocs d'obsidienne à proximité, tu ne peux pas</red>
         transformer ce bloc en lave. ([radius])
     OFFLINE_GROWTH:
       description: |-
@@ -1734,12 +1734,12 @@ protection:
       name: Les animaux restent à la maison
     PISTON_PUSH:
       description: |-
-        <green>Activez cette option pour empêcher les</green>
+        <green>Active cette option pour empêcher les</green>
         <green>pistons de pousser des blocs hors de l'île</green>
       name: Protection contre la poussée des pistons
     PLACE_BLOCKS:
       description: Activer le placement
-      name: Placez des blocs
+      name: Place des blocs
       hint: Blocage du placement désactivé
     PODZOL:
       name: Production de podzol d'arbre
@@ -1898,7 +1898,7 @@ protection:
         <green>Empêcher les joueurs de se téléporter</green>
         <green>retour sur leur île en utilisant les commandes</green>
         <green>s'ils tombent.</green>
-      hint: '<red>Vous ne pouvez pas faire cela en tombant.</red>'
+      hint: '<red>Tu ne peux pas faire cela en tombant.</red>'
     VISITOR_KEEP_INVENTORY:
       name: Les visiteurs gardent l'inventaire au décès
       description: |-
@@ -1950,7 +1950,7 @@ protection:
         <green>entités en dehors des limites de l’île.</green>
       name: Dommages mondiaux au TNT
   locked: '<red>Cette île est verrouillée!</red>'
-  locked-island-bypass: '<gold>Cette [prefix_island] est verrouillée, mais vous avez la permission de la traverser.</gold>'
+  locked-island-bypass: '<gold>Cette [prefix_island] est verrouillée, mais tu as la permission de la traverser.</gold>'
   deletable-island-admin: '<red>[Admin] Cette [prefix_island] est marquée pour suppression et en attente de la purge de région.</red>'
   protected: '<red>Île protégée: [description]</red>'
   world-protected: '<red>Monde protégé: [description]</red>'
@@ -1968,14 +1968,14 @@ protection:
       expert:
         name: '<red>Paramètres experts</red>'
         description: '<green>Affiche tous les paramètres disponibles.</green>'
-      click-to-switch: '<yellow>Cliquez </yellow><green>pour aller vers le </green>[next]<green>.</green>'
+      click-to-switch: '<yellow>Clique </yellow><green>pour aller vers le </green>[next]<green>.</green>'
     reset-to-default:
       name: '<red>Rétablir les valeurs par défaut</red>'
       description: |-
         <green>Réinitialise </green><red><bold>TOUT </bold></red><green>les paramètres à leur</green>
         <green>valeur par défaut.</green>
       confirm: confirmer
-      instructions: '<green>Êtes-vous sûr ? Tapez </green><red>"confirmer" </red><green>pour tout réinitialiser.</green>'
+      instructions: '<green>Tu es sûr ? Tape </green><red>"confirmer" </red><green>pour tout réinitialiser.</green>'
     PROTECTION:
       title: '<gold>Protection</gold>'
       description: |-
@@ -2003,55 +2003,55 @@ protection:
       name-layout: '<green>[name]</green>'
       command-instructions:
         setname: |-
-          <green>Sélectionnez le rang qui peut</green>
+          <green>Sélectionne le rang qui peut</green>
           <green>définir le nom</green>
         ban: |-
-          <green>Sélectionnez le rang qui peut</green>
+          <green>Sélectionne le rang qui peut</green>
           <green>bannir des joueurs</green>
         unban: |-
-          <green>Sélectionnez le rang qui peut</green>
+          <green>Sélectionne le rang qui peut</green>
           <green>débannir les joueurs</green>
         expel: |-
-          <green>Sélectionnez le rang qui peut</green>
+          <green>Sélectionne le rang qui peut</green>
           <green>expulser les visiteurs</green>
         team-invite: |-
-          <green>Sélectionnez le rang qui peut</green>
+          <green>Sélectionne le rang qui peut</green>
           <green>inviter</green>
         team-kick: |-
-          <green>Sélectionnez le rang qui peut</green>
+          <green>Sélectionne le rang qui peut</green>
           <green>expulser</green>
         team-coop: |-
-          <green>Sélectionnez le rang qui peut</green>
+          <green>Sélectionne le rang qui peut</green>
           <green>coopérer</green>
         team-trust: |-
-          <green>Sélectionnez le rang qui peut</green>
+          <green>Sélectionne le rang qui peut</green>
           <green>faire confiance</green>
         team-uncoop: |-
-          <green>Sélectionnez le rang qui peut</green>
+          <green>Sélectionne le rang qui peut</green>
           <green>désassocier</green>
         team-untrust: |-
-          <green>Sélectionnez le rang qui peut</green>
+          <green>Sélectionne le rang qui peut</green>
           <green>retirer la confiance</green>
         team-promote: |-
-          <green>Sélectionnez le rang qui peut</green>
+          <green>Sélectionne le rang qui peut</green>
           <green>promouvoir le rang du joueur</green>
         team-demote: |-
-          <green>Sélectionnez le rang qui peut</green>
+          <green>Sélectionne le rang qui peut</green>
           <green>rétrograder le rang du joueur</green>
         sethome: |-
-          <green>Sélectionnez le rang qui peut</green>
+          <green>Sélectionne le rang qui peut</green>
           <green>définir des maisons</green>
         deletehome: |-
-          <green>Sélectionnez le rang qui peut</green>
+          <green>Sélectionne le rang qui peut</green>
           <green>supprimer des maisons</green>
         renamehome: |-
-          <green>Sélectionnez le rang qui peut</green>
+          <green>Sélectionne le rang qui peut</green>
           <green>renommer les maisons</green>
         setcount: |-
-          <green>Sélectionnez le rang qui peut</green>
+          <green>Sélectionne le rang qui peut</green>
           <green>changer la phase</green>
         border: |-
-          <green>Sélectionnez le grade qui peut</green>
+          <green>Sélectionne le grade qui peut</green>
           <green>utiliser la commande de bordure</green>
       description-layout: |-
         [description]
@@ -2082,7 +2082,7 @@ management:
     views:
       gamemodes:
         name: '<gold>Modes de jeu</gold>'
-        description: '<yellow>Cliquez </yellow><green>pour afficher les modes de jeu actuellement chargés</green>'
+        description: '<yellow>Clique </yellow><green>pour afficher les modes de jeu actuellement chargés</green>'
         blueprints:
           name: '<gold>Plans</gold>'
           description: '<green>Ouvre le menu Admin Blueprint.</green>'
@@ -2091,14 +2091,14 @@ management:
           description: '<green>Îles : </green><aqua>[islands]</aqua>'
       addons:
         name: '<gold>Addons</gold>'
-        description: '<yellow>Cliquez </yellow><green>pour afficher les addons actuellement chargés</green>'
+        description: '<yellow>Clique </yellow><green>pour afficher les addons actuellement chargés</green>'
       hooks:
         name: '<gold>Crochets</gold>'
-        description: '<yellow>Cliquez </yellow><green>pour afficher le Hook actuellement chargé</green>'
+        description: '<yellow>Clique </yellow><green>pour afficher le Hook actuellement chargé</green>'
     actions:
       reload:
         name: '<red>Recharger</red>'
-        description: '<yellow>Clicquez </yellow><red><bold>deux fois </bold></red><green>pour recharger BentoBox</green>'
+        description: '<yellow>Clique </yellow><red><bold>deux fois </bold></red><green>pour recharger BentoBox</green>'
     buttons:
       catalog:
         name: '<gold>Catalogue des Addons </gold>'
@@ -2108,7 +2108,7 @@ management:
         description: '<green>Ouvre les crédits de BentoBox</green>'
       empty-here:
         name: '<aqua>C''est vide ici...</aqua>'
-        description: '<green>Et si vous jetiez un œil à notre catalogue ?</green>'
+        description: '<green>Et si tu jetais un œil à notre catalogue ?</green>'
     information:
       state:
         name: '<gold>Compatibilité</gold>'
@@ -2160,12 +2160,12 @@ catalog:
       gamemodes:
         name: '<gold>Modes de jeu</gold>'
         description: |
-          <yellow>Cliquez sur </yellow><green>pour parcourir les</green>
+          <yellow>Clique sur </yellow><green>pour parcourir les</green>
           <green>Gamemodes officiels disponibles.</green>
       addons:
         name: '<gold>Addons</gold>'
         description: |-
-          <yellow>Cliquez </yellow><green>pour parcourir les</green>
+          <yellow>Clique </yellow><green>pour parcourir les</green>
           <green>addons officiels disponibles.</green>
     icon:
       description-template: |
@@ -2174,17 +2174,17 @@ catalog:
 
         <gray><italic>[description]</italic></gray>
 
-        <yellow>Cliquez sur </yellow><green>pour obtenir le lien vers la</green>
+        <yellow>Clique sur </yellow><green>pour obtenir le lien vers la</green>
         <green>dernière version.</green>
       already-installed: Déjà installé!
-      install-now: Installez maintenant!
+      install-now: Installe maintenant!
     empty-here:
       name: '<aqua>C''est vide ici...</aqua>'
       description: |
         <red>BentoBox n'a pas pu se connecter à son GitHub.</red>
 
-        <green>Autorisez BentoBox à se connecter à son GitHub dans</green>
-        <green>la configuration ou réessayez plus tard.</green>
+        <green>Autorise BentoBox à se connecter à son GitHub dans</green>
+        <green>la configuration ou réessaie plus tard.</green>
 enums:
   DamageCause:
     CONTACT: Contact
@@ -2231,13 +2231,13 @@ panel:
         <red>BentoBox n'a pas pu rassembler les contributeurs</red>
         <red>pour cet addon.</red>
 
-        <green>Autorisez BentoBox à se connecter à GitHub dans</green>
-        <green>la configuration ou réessayez plus tard.</green>
+        <green>Autorise BentoBox à se connecter à GitHub dans</green>
+        <green>la configuration ou réessaie plus tard.</green>
 panels:
   settings:
     title: '[tab]'
   island_homes:
-    title: '<dark_green><bold>Vos maisons [prefix_island]</bold></dark_green>'
+    title: '<dark_green><bold>Tes maisons [prefix_island]</bold></dark_green>'
     buttons:
       name: '<bold>[name]</bold>'
   island_creation:
@@ -2250,7 +2250,7 @@ panels:
         unlimited: '<green>Utilisations illimitées autorisées</green>'
         cost: '<yellow>Coût : [cost]</yellow>'
   language:
-    title: '<dark_green><bold>Sélectionnez votre langue</bold></dark_green>'
+    title: '<dark_green><bold>Sélectionne ta langue</bold></dark_green>'
     edited: '<red>Changé en [lang]</red>'
     buttons:
       language:
@@ -2277,11 +2277,11 @@ panels:
         name: '<aqua>[placeholder]</aqua>'
         description: '<gray>[description]</gray>'
         disabled: '<red><italic>(désactivé)</italic></red>'
-        hint: '<yellow>Cliquez </yellow><gray>pour basculer.</gray>'
+        hint: '<yellow>Clique </yellow><gray>pour basculer.</gray>'
       folder:
         name: '<white><bold>[label]</bold></white>'
         description: '<gray>[count] variables</gray>'
-        hint: '<yellow>Cliquez </yellow><gray>pour explorer.</gray>'
+        hint: '<yellow>Clique </yellow><gray>pour explorer.</gray>'
       leaf-folder:
         hint: '<yellow>Clic gauche </yellow><gray>pour basculer. · </gray><yellow>Clic droit </yellow><gray>pour explorer.</gray>'
       series:
@@ -2289,7 +2289,7 @@ panels:
         description: '<gray>[description]</gray>'
         range: '<dark_gray>#[min] – #[max] · [count] éléments</dark_gray>'
         disabled: '<red><italic>(certains désactivés)</italic></red>'
-        hint: '<yellow>Cliquez </yellow><gray>pour tout basculer.</gray>'
+        hint: '<yellow>Clique </yellow><gray>pour tout basculer.</gray>'
         sample: '<dark_gray>#[index] → </dark_gray><white>[value]</white>'
         sample-empty: '<dark_gray>#[index] → </dark_gray><dark_gray>(vide)</dark_gray>'
       leaf-series:
@@ -2302,17 +2302,17 @@ panels:
   buttons:
     previous:
       name: '<white><bold>Page Précédente</bold></white>'
-      description: '<gray>Passez à la page [number]</gray>'
+      description: '<gray>Passe à la page [number]</gray>'
     next:
       name: '<white><bold>Page Suivante</bold></white>'
-      description: '<gray>Passez à la page [number]</gray>'
+      description: '<gray>Passe à la page [number]</gray>'
   picker:
     back:
       name: '<white><bold>Retour</bold></white>'
       description: '<gray>Revenir sans choisir.</gray>'
     inventory:
-      name: '<white><bold>Ou utilisez votre inventaire</bold></white>'
-      description: '<gray>Cliquez sur un objet de votre inventaire pour le choisir.</gray>'
+      name: '<white><bold>Ou utilise ton inventaire</bold></white>'
+      description: '<gray>Clique sur un objet de ton inventaire pour le choisir.</gray>'
     search:
       name: '<white><bold>Rechercher</bold></white>'
       description: '<gray>Afficher uniquement les noms contenant un texte.</gray>'
@@ -2322,29 +2322,29 @@ panels:
       field: 'Le nom contient'
       button: '<green>Rechercher</green>'
   tips:
-    click-to-next: '<yellow>Cliquez </yellow><gray>pour suivant.</gray>'
-    click-to-previous: '<yellow>Cliquez </yellow><gray>pour précédent.</gray>'
+    click-to-next: '<yellow>Clique </yellow><gray>pour suivant.</gray>'
+    click-to-previous: '<yellow>Clique </yellow><gray>pour précédent.</gray>'
     right-click-to-preview: '<yellow>Clic droit </yellow><gray>pour un aperçu.</gray>'
-    click-to-choose: '<yellow>Cliquez </yellow><gray>pour sélectionner.</gray>'
-    click-to-toggle: '<yellow>Cliquez </yellow><gray>pour basculer.</gray>'
+    click-to-choose: '<yellow>Clique </yellow><gray>pour sélectionner.</gray>'
+    click-to-toggle: '<yellow>Clique </yellow><gray>pour basculer.</gray>'
     left-click-to-cycle-down: '<yellow>Clic gauche </yellow><gray>pour faire défiler vers le bas.</gray>'
     right-click-to-cycle-up: '<yellow>Clique Droit </yellow><gray>pour faire défiler vers le haut.</gray>'
 prompts:
   buttons:
     submit: '<green>Valider</green>'
   chat:
-    instructions: '<gray>Écrivez votre réponse dans le chat, ou écrivez </gray><aqua>[cancel]</aqua><gray> pour annuler.</gray>'
-    lines-instructions: '<gray>Écrivez une ligne à la fois dans le chat. Écrivez </gray><aqua>[done]</aqua><gray> pour terminer ou </gray><aqua>[cancel]</aqua><gray> pour annuler.</gray>'
-    confirm-instructions: '<gray>Écrivez </gray><aqua>[confirm]</aqua><gray> dans le chat pour confirmer. Toute autre réponse annule.</gray>'
+    instructions: '<gray>Écris ta réponse dans le chat, ou écris </gray><aqua>[cancel]</aqua><gray> pour annuler.</gray>'
+    lines-instructions: '<gray>Écris une ligne à la fois dans le chat. Écris </gray><aqua>[done]</aqua><gray> pour terminer ou </gray><aqua>[cancel]</aqua><gray> pour annuler.</gray>'
+    confirm-instructions: '<gray>Écris </gray><aqua>[confirm]</aqua><gray> dans le chat pour confirmer. Toute autre réponse annule.</gray>'
     cancel-word: 'annuler'
     done-word: 'terminer'
     confirm-word: 'confirmer'
     timed-out: '<red>Pas de réponse - demande annulée.</red>'
   errors:
-    empty: '<red>Écrivez d''abord quelque chose.</red>'
+    empty: '<red>Écris d''abord quelque chose.</red>'
     too-long: '<red>C''est trop long. La limite est de [number] caractères.</red>'
     not-a-number: '<red>Ce n''est pas un nombre valide.</red>'
-    out-of-range: '<red>Entrez un nombre entre [min] et [max].</red>'
+    out-of-range: '<red>Entre un nombre entre [min] et [max].</red>'
 successfully-loaded: >-
   <gold>  ____             _        ____ </gold><gold> |  _ \           | |      |  _</gold>
   \             <gray>par </gray><green>tastybento </green><gray>et </gray><green>Poslovitch </green><gold> | |_) | ___ _ __ |</gold>
