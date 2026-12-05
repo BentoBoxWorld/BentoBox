@@ -257,7 +257,7 @@ public class BlueprintPaster {
             if (pasteState.equals(PasteState.ENTITIES)) {
                 pasteEntities(bits, 0, owner, pasteSpeed, useNMS);
             } else {
-                pasteBlocks(bits, 0, owner, pasteSpeed, useNMS);
+                pasteBlocks(bits, 0, pasteSpeed, useNMS);
             }
         } while (isPasting() && currentTask.isDone() && System.nanoTime() - start < budget);
         showProgress(owner);
@@ -335,7 +335,7 @@ public class BlueprintPaster {
 
     }
 
-    private void pasteBlocks(Bits bits, int count, Optional<User> owner, int pasteSpeed, boolean useNMS) {
+    private void pasteBlocks(Bits bits, int count, int pasteSpeed, boolean useNMS) {
         Iterator<Entry<Vector, BlueprintBlock>> it = pasteState.equals(PasteState.BLOCKS) ? bits.it : bits.it2;
         if (it.hasNext()) {
             pasteBlocksNow(it, count, pasteSpeed, useNMS);
