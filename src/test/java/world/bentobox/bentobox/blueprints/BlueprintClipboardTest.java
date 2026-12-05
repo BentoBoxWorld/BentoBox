@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
@@ -336,7 +337,7 @@ class BlueprintClipboardTest extends CommonTestSetup {
 
     /**
      * A budget of 0 copies one batch per tick: 27 blocks at 4 per tick take 7 ticks. Entities are
-     * found once, not every tick, and progress is reported at each 10%.
+     * found once, not every tick, and progress is shown every tick.
      */
     @Test
     void testCopyNoBudgetOneBatchPerTick() {
@@ -351,11 +352,11 @@ class BlueprintClipboardTest extends CommonTestSetup {
         verify(user).sendMessage("general.success");
         verify(user).sendMessage("commands.admin.blueprint.copied-blocks", "[number]", "27");
         verify(world, Mockito.times(1)).getNearbyEntities(any(BoundingBox.class));
-        // 14, 29, 44, 59, 74, 88, 100%: each tick reports the highest 10% mark it passed, once
-        for (String pct : List.of("10", "20", "40", "50", "70", "80", "100")) {
-            verify(user).sendMessage("commands.admin.blueprint.copied-percent", "[number]", pct);
+        // Each tick shows how far it has got, in the action bar and not in chat
+        for (String pct : List.of("14", "29", "44", "59", "74", "88", "100")) {
+            verify(user).sendActionBar("commands.admin.blueprint.copied-percent", "[number]", pct);
         }
-        verify(user, never()).sendMessage("commands.admin.blueprint.copied-percent", "[number]", "30");
+        verify(user, never()).sendMessage(eq("commands.admin.blueprint.copied-percent"), any(String[].class));
     }
 
     /**
