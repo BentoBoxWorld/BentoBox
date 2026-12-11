@@ -185,7 +185,11 @@ public class ServerCompatibility {
         /**
          * @since 3.23.1
          */
-        V26_3(Compatibility.COMPATIBLE);
+        V26_3(Compatibility.COMPATIBLE),
+        /**
+         * @since 3.26.0
+         */
+        V26_4(Compatibility.COMPATIBLE);
 
         private final Compatibility compatibility;
 

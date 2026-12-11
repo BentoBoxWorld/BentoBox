@@ -50,20 +50,31 @@ class LecternListenerTest extends CommonTestSetup {
         super.tearDown();
     }
 
+    /**
+     * The event is mocked because its constructor differs between Paper lines: 26.4 added a
+     * LecternInventory parameter, and tests compile against one line but run on another.
+     */
+    private PlayerTakeLecternBookEvent takeBookEvent() {
+        PlayerTakeLecternBookEvent e = mock(PlayerTakeLecternBookEvent.class);
+        when(e.getPlayer()).thenReturn(mockPlayer);
+        when(e.getLectern()).thenReturn(lectern);
+        return e;
+    }
+
     @Test
     void testOnPlayerTakeBookAllowed() {
-        PlayerTakeLecternBookEvent e = new PlayerTakeLecternBookEvent(mockPlayer, lectern);
+        PlayerTakeLecternBookEvent e = takeBookEvent();
         listener.onPlayerTakeBookFromLectern(e);
-        assertFalse(e.isCancelled());
+        verify(e, never()).setCancelled(true);
         verify(notifier, never()).notify(any(), anyString());
     }
 
     @Test
     void testOnPlayerTakeBookNotAllowed() {
         when(island.isAllowed(any(), any())).thenReturn(false);
-        PlayerTakeLecternBookEvent e = new PlayerTakeLecternBookEvent(mockPlayer, lectern);
+        PlayerTakeLecternBookEvent e = takeBookEvent();
         listener.onPlayerTakeBookFromLectern(e);
-        assertTrue(e.isCancelled());
+        verify(e).setCancelled(true);
         verify(notifier).notify(any(), eq("protection.protected"));
     }
 
