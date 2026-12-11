@@ -97,16 +97,19 @@ val mariadbVersion = "3.0.5"
 val mysqlVersion = "8.0.27"
 val postgresqlVersion = "42.2.18"
 val hikaricpVersion = "5.0.1"
-// Paper 26.3. Code that touches 26.3-only API (Cushion, EntityBreakByEntityEvent, STRAW_BED...)
-// must stay guarded (Enums.getIfPresent, or a listener class registered only when the class
-// exists) because the plugin still runs on 26.2.
+// Paper 26.4 (alpha). Code that touches API newer than the oldest supported server (26.3's
+// Cushion, EntityBreakByEntityEvent, STRAW_BED; 26.4's Frostbite, IceBall, BRITTLE_ICE...) must
+// stay guarded (Enums.getIfPresent, or a listener class registered only when the class exists)
+// because the plugin still runs on older lines.
 // Note 26.2 brought Adventure 5, which makes ClickEvent generic (payload() rather than value())
 // and seals Component so it cannot be mocked.
-val paperVersion = "26.3.build.231-stable"
+val paperVersion = "26.4.build.61-alpha"
 // The paper-api line tests run against. It must be the MockBukkit artifact's MC line (its
 // registry validation hard-fails on an API/MockBukkit version mismatch); keep it equal to
-// paperVersion unless Paper gets ahead of MockBukkit again.
-val testPaperVersion = paperVersion
+// paperVersion unless Paper gets ahead of MockBukkit. It has: there is no mockbukkit-v26.4 yet,
+// so tests run on 26.3. When MockBukkit ships v26.4, set this back to paperVersion and bump the
+// MockBukkit coordinate with it.
+val testPaperVersion = "26.3.build.231-stable"
 val bstatsVersion = "3.0.0"
 val vaultVersion = "1.7.1"
 val levelVersion = "2.21.3"
