@@ -18,6 +18,15 @@ prefixes:
   Islands: Islands
   an-island: an island
   islands: islands
+  # Prefixes with their article/possessive, for languages where it depends on the noun
+  # (e.g. French "ton île" / "ta grotte"). A game mode that renames the island should
+  # override these too in its own locale files.
+  your-island: your island
+  Your-island: Your island
+  the-island: the island
+  The-island: The island
+  their-island: their island
+  Their-island: Their island
 general:
   success: '<green>Success!</green>'
   invalid: Invalid
