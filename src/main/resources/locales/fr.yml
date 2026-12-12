@@ -125,22 +125,11 @@ commands:
       scanning: >-
         <green>Analyse des îles dans la base de données. Cela peut prendre un</green>
         certain temps en fonction du nombre que tu as...
-      scanning-in-progress: '<red>Analyse en cours, patiente</red>'
       none-found: '<red>Aucune île trouvée à purger.</red>'
       total-islands: >-
         <green>Tu as [number] îles dans ta base de données dans tous les</green>
         mondes.
-      number-error: '<red>L''argument doit être un nombre de jours</red>'
       confirm: '<light_purple>Tape </light_purple><aqua>/[label] purge confirm </aqua><light_purple>pour commencer la purge</light_purple>'
-      completed: '<green>Purge complétée.</green>'
-      see-console-for-status: >-
-        La purge a commencé. Consulte la console pour le suivi ou utilise
-        <aqua>/[label] purge status</aqua><green>.</green>
-      no-purge-in-progress: '<red>Il n''y a actuellement aucune purge en cours.</red>'
-      regions:
-        parameters: '[days]'
-        description: purge îles en supprimant les anciens fichiers régionaux
-        confirm: '<light_purple>Tape </light_purple><aqua>/[label] purge regions confirm </aqua><light_purple>pour commencer la purge</light_purple>'
       failed: '<red>Purge terminée avec des erreurs. Certains fichiers de région n''ont pas pu être supprimés. Consulte le journal du serveur.</red>'
       age-regions:
         parameters: '[days]'
@@ -156,19 +145,11 @@ commands:
         move-to-island: '<red>Déplace-toi d''abord sur une île.</red>'
         protecting: '<green>L''île est désormais protégée de la purge.</green>'
         unprotecting: '<green>L''île n''est plus protégée de la purge.</green>'
-      stop:
-        description: arrêter une purge en cours
-        stopping: Arrêt de la purge.
       unowned:
         description: supprimer les îles sans propriétaire
         unowned-islands: '<green>Trouvé </green><aqua>[number] </aqua><green>îles sans propriétaire.</green>'
         parameters: ''
         flagged: '<green>Marqué </green><aqua>[number] </aqua><green>[prefix_island](s) comme supprimable(s). Exécute </green><aqua>/[label] purge deleted</aqua><green> pour supprimer les fichiers de région.</green>'
-      status:
-        description: affiche l'état de la purge
-        status: >-
-          <aqua>[purged] </aqua><green>îles purgées sur </green><aqua>[purgeable] </aqua><gray>(</gray><aqua>[percentage]%</aqua>
-          <gray>) </gray><green>.</green>
     team:
       description: gérer des équipes
       add:
@@ -804,9 +785,7 @@ commands:
         <red>Les membres de l'équipe ne peuvent pas créer d'îles dans le même</red>
         monde que leur équipe [prefix_island].
       pasting:
-        estimated-time: '<green>Durée estimée : </green><aqua>[number] </aqua><green>secondes.</green>'
-        blocks: '<green>Construire bloc par bloc: </green><aqua>[number] </aqua><green>blocs en tout ...</green>'
-        entities: '<green>Remplissage avec des entités : </green><aqua>[number] </aqua><green>entités en tout ...</green>'
+        progress: '<green>Building: </green><aqua>[number]%</aqua>'
         dimension-done: '<green>L''île dans [world] est construite.</green>'
         done: '<green>C''est fait! Ton île est prête et t''attend!</green>'
       pick: '<dark_green>Choisis une île</dark_green>'
