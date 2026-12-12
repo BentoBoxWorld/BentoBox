@@ -757,6 +757,7 @@ commands:
         <red>Các thành viên trong đội không thể tạo đảo trong cùng một thế giới</red>
         với đội của họ [prefix_island].
       pasting:
+        progress: '<green>Đang xây dựng: </green><aqua>[number]%</aqua>'
         estimated-time: '<green>Thời gian dự kiến: </green><aqua>[number] </aqua><green>giây.</green>'
         blocks: '<green>Đang xây dựng: </green><aqua>[number] </aqua><green>khối toàn bộ...</green>'
         entities: '<green>Đang thêm thực thể: </green><aqua>[number] </aqua><green>thực thể toàn bộ...</green>'

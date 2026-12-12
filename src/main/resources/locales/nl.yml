@@ -797,6 +797,7 @@ commands:
         <red>Teamleden kunnen geen eilanden maken in dezelfde wereld als hun team</red>
         [prefix_island].
       pasting:
+        progress: '<green>Bouwen: </green><aqua>[number]%</aqua>'
         estimated-time: '<green>Geschatte tijd: </green><aqua>[number]</aqua><green>seconden.</green>'
         blocks: '<green>Building it blok voor blok: </green><aqua>[number] </aqua><green>blokken in totaal ...</green>'
         entities: '<green>Het vullen met entiteiten: </green><aqua>[number]</aqua><green>entiteiten in totaal ...</green>'

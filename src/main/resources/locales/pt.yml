@@ -772,6 +772,7 @@ commands:
         <red>Membros da equipe não podem criar ilhas no mesmo mundo que sua equipe</red>
         [prefix_island].
       pasting:
+        progress: '<green>A construir: </green><aqua>[number]%</aqua>'
         estimated-time: '<green>Tempo estimado: </green><aqua>[number] </aqua><green>segundos.</green>'
         blocks: '<green>Construindo bloco por bloco: </green><aqua>[number] </aqua><green>blocos no total...</green>'
         entities: '<green>Preenchendo com entidades: </green><aqua>[number] </aqua><green>entidades em todas...</green>'

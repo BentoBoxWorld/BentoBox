@@ -682,6 +682,7 @@ commands:
       max-uses: <red>你不能再建立更多此類型的[prefix_island]了！</red>
       you-cannot-make-team: <red>隊伍成員無法在與隊伍[prefix_island]相同的世界中建立新的[prefix_Islands]。</red>
       pasting:
+        progress: '<green>建造中：</green><aqua>[number]%</aqua>'
         estimated-time: '<green>預估時間：</green><aqua>[number] </aqua><green>秒。</green>'
         blocks: '<green>正在逐一放置方塊：</green><aqua>[number] </aqua><green>個方塊……</green>'
         entities: '<green>正在生成實體：</green><aqua>[number] </aqua><green>個實體……</green>'

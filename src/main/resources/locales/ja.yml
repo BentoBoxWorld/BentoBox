@@ -689,6 +689,7 @@ commands:
       max-uses: '<red>このタイプの[prefix_island]を作成することはできません！</red>'
       you-cannot-make-team: '<red>チームメンバーは、チーム[prefix_island]と同じ世界で島を作ることはできません。</red>'
       pasting:
+        progress: '<green>建設中: </green><aqua>[number]%</aqua>'
         estimated-time: '<green>推定時間：</green><aqua>[number]s。</aqua>'
         blocks: '<green>ブロックごとに構築します。 合計</green><aqua>[number]</aqua><green>ブロック。</green>'
         entities: '<green>それを生き物で満たす。 合計</green><aqua>[number]</aqua><green>体のクリーチャー。</green>'

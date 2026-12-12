@@ -796,6 +796,7 @@ commands:
         <red>A csapattagok nem készíthetnek szigeteket ugyanabban a világban, mint</red>
         a csapatuk [prefix_island].
       pasting:
+        progress: '<green>Építés: </green><aqua>[number]%</aqua>'
         estimated-time: '<green>Becsült idő: </green><aqua>[number] </aqua><green>másodperc.</green>'
         blocks: '<green>Építés blokkonként: </green><aqua>[number] </aqua><green>blokk mind...</green>'
         entities: '<green>Entitások kitöltése: </green><aqua>[number] </aqua><green>entitások mind...</green>'

@@ -707,6 +707,7 @@ commands:
       max-uses: '<red>你已达到该类型岛屿的最大创建次数, 无法再创建更多该类型的岛屿!</red>'
       you-cannot-make-team: '<red>团队成员无法创建岛屿.</red>'
       pasting:
+        progress: '<green>建造中：</green><aqua>[number]%</aqua>'
         estimated-time: '<green>预计用时: </green><aqua>[number]</aqua><green>秒.</green>'
         blocks: '<green>正在构建... 共需构建: </green><aqua>[number]</aqua><green>个方块.</green>'
         entities: '<green>填充实体... 共需填充: </green><aqua>[number]</aqua><green>个实体.</green>'

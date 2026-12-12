@@ -753,6 +753,7 @@ commands:
         <red>Takım üyeleri, kendi takımlarıyla aynı dünyada ada yapamazlar</red>
         [prefix_island].
       pasting:
+        progress: '<green>İnşa ediliyor: </green><aqua>[number]%</aqua>'
         estimated-time: '<blue>Tahmini oluşturulma süresi </blue><dark_gray>- </dark_gray><green>[number] </green><blue>saniye.</blue>'
         blocks: '<blue>İnşaat edilen blok sayısı </blue><dark_gray>- </dark_gray><green>[number]</green>'
         entities: '<blue>Entegre edilen varlık sayısı </blue><dark_gray>- </dark_gray><green>[number]</green>'
