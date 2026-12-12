@@ -763,6 +763,7 @@ commands:
         <red>Komandas dalībnieki nevar izveidot salas tajā pašā pasaulē kā viņu</red>
         komanda [prefix_island].
       pasting:
+        progress: '<green>Būvē: </green><aqua>[number]%</aqua>'
         estimated-time: '<green>Aptuvenais laiks: </green><aqua>[number] </aqua><green>sekundes.</green>'
         blocks: '<green>Būvē ik pa blokam: bloku skaits </green><aqua>[number] </aqua><green>...</green>'
         entities: '<green>Aizpilda ar radībām: kopā </green><aqua>[number] </aqua><green>radības...</green>'

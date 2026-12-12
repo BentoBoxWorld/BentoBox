@@ -757,6 +757,7 @@ commands:
       you-cannot-make-team: <red>Участники команды не могут создавать острова в том
         же мире, что и их команда [prefix_island].</red>
       pasting:
+        progress: '<green>Строительство: </green><aqua>[number]%</aqua>'
         estimated-time: '<green>Расчетное время: <aqua>[number] </aqua>секунд.</green>'
         blocks: '<green>Строим блок за блоком: <aqua>[number] </aqua>блоков всего...</green>'
         entities: '<green>Наполняем сущностями: <aqua>[number] </aqua>сущностей всего...</green>'

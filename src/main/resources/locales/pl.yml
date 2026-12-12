@@ -771,6 +771,7 @@ commands:
         <red>Członkowie drużyny nie mogą tworzyć wysp w tym samym świecie co ich</red>
         drużyna [prefix_island].
       pasting:
+        progress: '<green>Budowanie: </green><aqua>[number]%</aqua>'
         estimated-time: '<green>Szacowany pozostały czas: </green><aqua>[number] </aqua><green>sekund.</green>'
         blocks: '<green>Budowanie jej blok po bloku: </green><aqua>[number] </aqua><green>bloków pozostało...</green>'
         entities: '<green>Wypełnianie jej mobami: </green><aqua>[number] </aqua><green>mobów pozostało...</green>'

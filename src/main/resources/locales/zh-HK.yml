@@ -705,6 +705,7 @@ commands:
       max-uses: '<red>您不能再做任何類型的[prefix_island]！</red>'
       you-cannot-make-team: '<red>團隊成員不能與他們的團隊[prefix_island]在同一世界中建立島嶼。</red>'
       pasting:
+        progress: '<green>建造中：</green><aqua>[number]%</aqua>'
         estimated-time: '<aqua>預計用時： </aqua><yellow>[number] </yellow><green>秒。</green>'
         blocks: '<aqua>正在構建： </aqua><green>總共需要構建 </green><yellow>[number] </yellow><green>個方塊...</green>'
         entities: '<aqua>填充實體： </aqua><green>總共需要填充 </green><yellow>[number] </yellow><green>個實體...</green>'

@@ -768,6 +768,7 @@ commands:
         <red>Anggota tim tidak dapat membuat pulau di dunia yang sama dengan tim</red>
         mereka [prefix_island].
       pasting:
+        progress: '<green>Membangun: </green><aqua>[number]%</aqua>'
         estimated-time: '<green>Perkiraan waktu: </green><aqua>[number] </aqua><green>detik.</green>'
         blocks: '<green>Membangunnya blok demi blok: </green><aqua>[number] </aqua><green>blok semuanya...</green>'
         entities: '<green>Mengisinya dengan entitas: </green><aqua>[number] </aqua><green>entitas di semua...</green>'

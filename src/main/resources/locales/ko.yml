@@ -709,6 +709,7 @@ commands:
       max-uses: '<red>그 종류의 [prefix_island]를 더 이상 만들 수 없습니다!</red>'
       you-cannot-make-team: '<red>팀 구성원은 그들의 팀 [prefix_island]과 같은 세계에 섬을 만들 수 없습니다.</red>'
       pasting:
+        progress: '<green>건설 중: </green><aqua>[number]%</aqua>'
         estimated-time: '<green>걸린시간: </green><aqua>[number] </aqua><green>초</green>'
         blocks: '<green>건설중입니다. : 총 </green><aqua>[number]</aqua><green>블럭입니다</green>'
         entities: '<green>엔티티로 채우는 중: </green><aqua>[number] </aqua><green>엔티티가 있습니다...</green>'

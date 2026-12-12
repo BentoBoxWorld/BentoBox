@@ -761,6 +761,7 @@ commands:
         <red>Članovi tima ne mogu praviti otoke u istom svijetu kao njihov tim</red>
         [prefix_island].
       pasting:
+        progress: '<green>Izgradnja: </green><aqua>[number]%</aqua>'
         estimated-time: '<green>Procijenjeno vrijeme: </green><aqua>[number] </aqua><green>sekundi.</green>'
         blocks: '<green>Izgradnja blok po blok: </green><aqua>[number] </aqua><green>blokova u svim...</green>'
         entities: '<green>Popunjavanje entitetima: </green><aqua>[number] </aqua><green>entiteta u svim...</green>'

@@ -695,6 +695,7 @@ commands:
       max-uses: '<red>Ви більше не можете створювати [prefix_island] цього типу!</red>'
       you-cannot-make-team: '<red>Учасники команди не можуть створювати [prefix_Islands] у тому ж світі, що і їхній [prefix_island].</red>'
       pasting:
+        progress: '<green>Будівництво: </green><aqua>[number]%</aqua>'
         estimated-time: '<green>Орієнтовний час: </green><aqua>[number] </aqua><green>сек.</green>'
         blocks: '<green>Будую блок за блоком: всього </green><aqua>[number] </aqua><green>блоків...</green>'
         entities: '<green>Заповнюю сутностями: всього </green><aqua>[number] </aqua><green>сутностей...</green>'

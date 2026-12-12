@@ -784,6 +784,7 @@ commands:
         <red>Membrii echipei nu pot face insule în aceeași lume cu insula echipei</red>
         lor.
       pasting:
+        progress: '<green>Construire: </green><aqua>[number]%</aqua>'
         estimated-time: '<green>Timp estimat: </green><aqua>[number] </aqua><green>secunde.</green>'
         blocks: '<green>Construiți-l bloc cu bloc: </green><aqua>[number] </aqua><green>blocuri în toate ...</green>'
         entities: '<green>Completarea cu entități: </green><aqua>[number] </aqua><green>entități în toate ...</green>'

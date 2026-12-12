@@ -794,6 +794,7 @@ commands:
         <red>Teammitglieder können keine Inseln in derselben Welt wie ihre</red>
         Teaminsel erstellen.
       pasting:
+        progress: '<green>Bauen: </green><aqua>[number]%</aqua>'
         estimated-time: '<green>Geschätzte Zeit:</green><aqua>[number]</aqua><green>Sekunden.</green>'
         blocks: '<green>Block für Block aufbauen:</green><aqua>[number]</aqua><green>Blöcke insgesamt...</green>'
         entities: '<green>Füllen mit Entitäten:</green><aqua>[number]</aqua><green>Entitäten insgesamt...</green>'

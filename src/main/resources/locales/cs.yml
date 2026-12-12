@@ -750,6 +750,7 @@ commands:
         <red>Členové týmu nemohou vyrobit ostrovy ve stejném světě jako jejich tým</red>
         [prefix_island].
       pasting:
+        progress: '<green>Stavba: </green><aqua>[number]%</aqua>'
         estimated-time: '<green>Odhadovaný čas: </green><aqua>[number] </aqua><green>sekund.</green>'
         blocks: '<green>Stavím blok po bloku: </green><aqua>celkem [number] </aqua><green>bloků...</green>'
         entities: '<green>Plním entitami: </green><aqua>celkem [number] </aqua><green>entit...</green>'

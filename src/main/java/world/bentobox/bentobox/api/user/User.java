@@ -1005,6 +1005,24 @@ public class User implements MetaDataAble {
     }
 
     /**
+     * Shows a translated message in the action bar, the line above the hotbar. Use it for
+     * progress, such as a percentage, so that chat is not filled with status lines. Each
+     * call replaces what the bar showed before. A sender that is not a player, such as the
+     * console, gets it as an ordinary message.
+     *
+     * @param reference - language file reference
+     * @param variables - CharSequence target, replacement pairs
+     * @since 3.25.1
+     */
+    public void sendActionBar(@NonNull String reference, @NonNull String... variables) {
+        if (sender instanceof Player p) {
+            p.sendActionBar(getTranslationAsComponent(reference, variables));
+        } else {
+            sendMessage(reference, variables);
+        }
+    }
+
+    /**
      * Sends a message to sender if message is not empty and if the same wasn't sent
      * within the previous Notifier.NOTIFICATION_DELAY seconds.
      *
