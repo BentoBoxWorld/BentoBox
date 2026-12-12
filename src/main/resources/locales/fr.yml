@@ -4,6 +4,13 @@ meta:
     - AFGAME
   banner: WHITE_BANNER:1:STRIPE_TOP:BLUE:STRIPE_BOTTOM:RED
 prefixes:
+  # Formes avec déterminant : un mode de jeu qui renomme l'île doit aussi les redéfinir (ex. : ta grotte, la grotte, sa grotte)
+  your-island: ton île
+  Your-island: Ton île
+  the-island: l'île
+  The-island: L'île
+  their-island: son île
+  Their-island: Son île
   bentobox: '<gold>BentoBox </gold><gray><bold>> </bold></gray>'
   island: île
   Island: Île
@@ -36,7 +43,7 @@ general:
     player-has-island: '<red>Ce joueur a déjà [prefix_an-island] !</red>'
     player-has-no-island: '<red>Ce joueur n''a aucune [prefix_island] !</red>'
     already-have-island: '<red>Tu as déjà [prefix_an-island] !</red>'
-    no-safe-location-found: '<red>Impossible de trouver un endroit sûr où te téléporter sur ta propre [prefix_island].</red>'
+    no-safe-location-found: '<red>Impossible de trouver un endroit sûr où te téléporter sur [prefix_your-island].</red>'
     not-owner: '<red>Tu n''es pas le propriétaire de cette [prefix_island] !</red>'
     player-is-not-owner: '<aqua>[name] </aqua><red>n''est pas propriétaire d''[prefix_an-island] !</red>'
     not-in-team: '<red>Ce joueur n''est pas dans ton équipe !</red>'
@@ -67,34 +74,34 @@ commands:
     help:
       description: commande admin
     maxhomes:
-      description: 'changer le nombre de maisons autorisées sur cette [prefix_island] ou sur celle d''un joueur'
-      parameters: '<nombre / joueur> <nombre> [nom d''une [prefix_island]]'
-      max-homes-set: '<green>[name] : nombre max de maisons réglé sur [number] pour cette [prefix_island]</green>'
+      description: 'changer le nombre de maisons autorisées sur cette [prefix_island] ou sur [prefix_the-island] d''un joueur'
+      parameters: '<nombre / joueur> <nombre> [nom de [prefix_the-island]]'
+      max-homes-set: '<green>[name] : nombre max de maisons de [prefix_the-island] réglé sur [number]</green>'
       errors:
         unknown-island: 'Aucune [prefix_island] ne s''appelle [name] !'
     resethome:
       description: 'remettre la maison du joueur à sa position par défaut'
-      parameters: '<joueur> [nom d''une [prefix_island]]'
+      parameters: '<joueur> [nom de [prefix_the-island]]'
       cleared: '<aqua>Maison réinitialisée. [name]</aqua>'
     resets:
       description: 'modifier le compteur de réinitialisations des joueurs'
       set:
-        description: 'définit combien de fois ce joueur a réinitialisé sa propre [prefix_island]'
+        description: 'définit combien de fois ce joueur a réinitialisé [prefix_their-island]'
         parameters: '<joueur> <réinitialisations>'
-        success: '<green>Compteur mis à jour : </green><aqua>[name]</aqua><green> a réinitialisé sa propre [prefix_island] </green><aqua>[number]</aqua><green> fois.</green>'
+        success: '<green>Le compteur de réinitialisations de [prefix_the-island] de </green><aqua>[name]</aqua><green> est maintenant de </green><aqua>[number]</aqua><green>.</green>'
       reset:
-        description: 'remet à 0 le nombre de fois où le joueur a réinitialisé sa propre [prefix_island]'
+        description: 'remet à 0 le compteur de réinitialisations de [prefix_the-island] du joueur'
         parameters: <joueur>
         success-everyone: '<green>Compteur de réinitialisations remis à </green><aqua>0</aqua><green> pour </green><aqua>tout le monde</aqua><green>.</green>'
         success: '<green>Compteur de réinitialisations de </green><aqua>[name]</aqua><green> remis à </green><aqua>0</aqua><green>.</green>'
       add:
-        description: 'augmente le nombre de fois où le joueur a réinitialisé sa propre [prefix_island]'
+        description: 'augmente le compteur de réinitialisations de [prefix_the-island] du joueur'
         parameters: '<joueur> <réinitialisations>'
         success: '<green>Ajout de </green><aqua>[number] </aqua><green>réinitialisations à </green><aqua>[name], ce qui porte le total à </aqua><aqua>[total]</aqua><green> réinitialisations.</green>'
       remove:
-        description: 'diminue le nombre de fois où le joueur a réinitialisé sa propre [prefix_island]'
+        description: 'diminue le compteur de réinitialisations de [prefix_the-island] du joueur'
         parameters: '<joueur> <réinitialisations>'
-        success: '<green>Retrait de </green><aqua>[number] </aqua><green>réinitialisations à </green><aqua>[name]</aqua><green> pour sa propre [prefix_island], ce qui ramène le total à </green><aqua>[total]</aqua><green> réinitialisations.</green>'
+        success: '<green>Retrait de </green><aqua>[number] </aqua><green>réinitialisations à </green><aqua>[prefix_the-island] de [name]</aqua><green>, ce qui ramène le total à </green><aqua>[total]</aqua><green> réinitialisations.</green>'
     purge:
       parameters: '[jours]'
       description: 'supprime les fichiers de région des [prefix_Islands] inactives depuis plus de [jours] jours (libère de l''espace disque)'
@@ -131,7 +138,7 @@ commands:
         description: ajouter un joueur à l'équipe du propriétaire
         name-not-owner: '<red>[name] n''est pas le propriétaire.</red>'
         name-has-island: '<red>[name] a déjà [prefix_an-island]. Désinscris-le ou supprime-la d''abord !</red>'
-        success: '<aqua>[name]</aqua><green> a été ajouté à une [prefix_island] appartenant à </green><aqua>[owner]</aqua><green>.</green>'
+        success: '<aqua>[name]</aqua><green> a été ajouté à [prefix_the-island] de </green><aqua>[owner]</aqua><green>.</green>'
       disband:
         parameters: <propriétaire>
         description: dissoudre l'équipe du propriétaire
@@ -148,7 +155,7 @@ commands:
         duplicate-owner: '<red>Ce joueur possède plus d''une [prefix_island] dans la base de données : [name]</red>'
         player-has: '<red>Le joueur [name] a [number] îles</red>'
         duplicate-member: '<red>Le joueur [name] est membre de plus d''une [prefix_island] dans la base de données</red>'
-        rank-on-island: '<red>[rank] sur cette [prefix_island] en [xyz]</red>'
+        rank-on-island: '<red>[rank] sur [prefix_the-island] en [xyz]</red>'
         fixed: '<green>Corrigé</green>'
         done: '<green>Analyse terminée</green>'
       kick:
@@ -157,23 +164,23 @@ commands:
         cannot-kick-owner: '<red>Tu ne peux pas exclure le propriétaire. Utilise </red><yellow>setowner</yellow><red> pour transférer la propriété, ou </red><yellow>disband</yellow><red> pour dissoudre l''équipe.</red>'
         not-in-team: '<red>Ce joueur ne fait pas partie d''une équipe.</red>'
         admin-kicked: '<red>Un admin t''a exclu de l''équipe.</red>'
-        success: '<aqua>[name] </aqua><green>a été exclu d''une [prefix_island] appartenant à </green><aqua>[owner]</aqua><green>.</green>'
+        success: '<aqua>[name] </aqua><green>a été exclu de [prefix_the-island] de </green><aqua>[owner]</aqua><green>.</green>'
       setowner:
-        specify-island: '<red>Place-toi sur une [prefix_island] et lance la commande en jeu, ou indique son propriétaire actuel : </red><yellow>setowner <player> <island owner></yellow>'
+        specify-island: '<red>Place-toi sur [prefix_the-island] et lance la commande en jeu, ou indique son propriétaire actuel : </red><yellow>setowner <player> <island owner></yellow>'
         parameters: '<joueur> [propriétaire de l''île]'
-        description: 'transfère au joueur la propriété d''une [prefix_island]. Indique son propriétaire actuel pour lancer la commande depuis la console'
+        description: 'transfère la propriété de [prefix_the-island] au joueur. Indique son propriétaire actuel pour lancer la commande depuis la console'
         already-owner: '<red>[name] est déjà propriétaire de cette [prefix_island] !</red>'
-        must-be-on-island: '<red>Tu dois te trouver sur une [prefix_island] pour en définir le propriétaire.</red>'
-        confirmation: '<green>Tu es sûr de vouloir faire de [name] le propriétaire de cette [prefix_island] en [xyz] ?</green>'
+        must-be-on-island: '<red>Tu dois être sur [prefix_the-island] pour définir le propriétaire.</red>'
+        confirmation: '<green>Tu es sûr de vouloir faire de [name] le propriétaire de [prefix_the-island] en [xyz] ?</green>'
         success: '<aqua>[name]</aqua><green> est maintenant propriétaire de cette [prefix_island].</green>'
         errors:
           at-max: '<red>[name] possède déjà [number] [prefix_islands], le maximum autorisé par la config ou les permissions est [max]. Ajuste sa permission pour en autoriser plus.</red>'
         extra-islands: '<red>Attention : ce joueur possède maintenant [number] îles. C''est plus que ce qu''autorisent la config ou les permissions : [max].</red>'
       maxsize:
         parameters: <joueur> <taille>
-        description: 'Définit la taille max de l''équipe d''un joueur sur sa propre [prefix_island] (0 pour revenir à la valeur par défaut du monde)'
-        success: '<green>Taille max de l''équipe de </green><aqua>[name]</aqua><green> sur sa propre [prefix_island] réglée sur </green><aqua>[number]</aqua><green>.</green>'
-        reset: '<green>Taille max de l''équipe de </green><aqua>[name]</aqua><green> sur sa propre [prefix_island] remise à la valeur par défaut du monde (</green><aqua>[number]</aqua><green>).</green>'
+        description: 'Définit la taille max de l''équipe de [prefix_the-island] d''un joueur (0 pour revenir à la valeur par défaut du monde)'
+        success: '<green>Taille max de l''équipe de [prefix_the-island] de </green><aqua>[name]</aqua><green> réglée sur </green><aqua>[number]</aqua><green>.</green>'
+        reset: '<green>Taille max de l''équipe de [prefix_the-island] de </green><aqua>[name]</aqua><green> remise à la valeur par défaut du monde (</green><aqua>[number]</aqua><green>).</green>'
     range:
       description: 'gérer le rayon de protection d''une [prefix_island]'
       invalid-value:
@@ -183,36 +190,36 @@ commands:
       display:
         already-off: '<red>Les indicateurs sont déjà masqués</red>'
         already-on: '<red>Les indicateurs sont déjà affichés</red>'
-        description: 'affiche/masque les indicateurs du rayon de chaque [prefix_island]'
+        description: 'affiche/masque les indicateurs du rayon de [prefix_the-island]'
         hiding: '<dark_green>Indicateurs de rayon masqués</dark_green>'
         hint: |-
-          <red>Les icônes de barrière rouges </red><white>montrent la limite actuelle de la zone protégée de cette [prefix_island].</white>
-          <gray>Les particules grises </gray><white>montrent la limite max de cette [prefix_island].</white>
-          <green>Les particules vertes </green><white>montrent le rayon protégé par défaut si le rayon de protection de cette [prefix_island] est différent.</white>
+          <red>Les icônes de barrière rouges </red><white>montrent la limite actuelle de la zone protégée de [prefix_the-island].</white>
+          <gray>Les particules grises </gray><white>montrent la limite max de [prefix_the-island].</white>
+          <green>Les particules vertes </green><white>montrent le rayon protégé par défaut si le rayon de protection de [prefix_the-island] est différent.</white>
         showing: '<dark_green>Indicateurs de rayon affichés</dark_green>'
       set:
-        parameters: '<joueur> <rayon> [position d''une [prefix_island]]'
-        description: 'définit le rayon de protection d''une [prefix_island]'
-        success: '<green>Rayon de protection de cette [prefix_island] réglé sur </green><aqua>[number]</aqua><green>.</green>'
+        parameters: '<joueur> <rayon> [position de [prefix_the-island]]'
+        description: 'définit le rayon de protection de [prefix_the-island]'
+        success: '<green>Rayon de protection de [prefix_the-island] réglé sur </green><aqua>[number]</aqua><green>.</green>'
       reset:
         parameters: <joueur>
-        description: 'remet le rayon de protection d''une [prefix_island] à la valeur par défaut du monde'
-        success: '<green>Rayon de protection de cette [prefix_island] remis à </green><aqua>[number]</aqua><green>.</green>'
+        description: 'remet le rayon de protection de [prefix_the-island] à la valeur par défaut du monde'
+        success: '<green>Rayon de protection de [prefix_the-island] remis à </green><aqua>[number]</aqua><green>.</green>'
       add:
-        description: 'augmente le rayon de protection d''une [prefix_island]'
-        parameters: '<joueur> <rayon> [position d''une [prefix_island]]'
-        success: '<green>Rayon de protection augmenté à </green><aqua>[total] </aqua><gray>(</gray><aqua>+[number]</aqua><gray>)</gray><green> sur une [prefix_island] appartenant à </green><aqua>[name]</aqua><green>.</green>'
+        description: 'augmente le rayon de protection de [prefix_the-island]'
+        parameters: '<joueur> <rayon> [position de [prefix_the-island]]'
+        success: '<green>Rayon de protection de [prefix_the-island] de </green><aqua>[name]</aqua><green> augmenté à </green><aqua>[total] </aqua><gray>(</gray><aqua>+[number]</aqua><gray>)</gray><green>.</green>'
       remove:
-        description: 'diminue le rayon de protection d''une [prefix_island]'
-        parameters: '<joueur> <rayon> [position d''une [prefix_island]]'
-        success: '<green>Rayon de protection réduit à </green><aqua>[total] </aqua><gray>(</gray><aqua>-[number]</aqua><gray>)</gray><green> sur une [prefix_island] appartenant à </green><aqua>[name]</aqua><green>.</green>'
+        description: 'diminue le rayon de protection de [prefix_the-island]'
+        parameters: '<joueur> <rayon> [position de [prefix_the-island]]'
+        success: '<green>Rayon de protection de [prefix_the-island] de </green><aqua>[name]</aqua><green> réduit à </green><aqua>[total] </aqua><gray>(</gray><aqua>-[number]</aqua><gray>)</gray><green>.</green>'
       removebonus:
         parameters: '<joueur> [id]'
-        description: 'supprime les bonus de rayon d''une [prefix_island] (tous, ou un seul par id)'
+        description: 'supprime les bonus de rayon de [prefix_the-island] (tous, ou un seul par id)'
         no-bonus: '<red>Cette [prefix_island] n''a aucun bonus de rayon à supprimer !</red>'
         unknown-bonus: '<red>Il n''y a aucun bonus de rayon avec l''id </red><aqua>[id]</aqua><red> sur cette [prefix_island] !</red>'
-        success: '<aqua>[number]</aqua><green> de bonus de rayon retiré d''une [prefix_island] appartenant à </green><aqua>[name]</aqua><green>.</green>'
-        success-id: '<green>Bonus de rayon </green><aqua>[id]</aqua><green> (</green><aqua>[number]</aqua><green>) retiré d''une [prefix_island] appartenant à </green><aqua>[name]</aqua><green>.</green>'
+        success: '<aqua>[number]</aqua><green> de bonus de rayon retiré de [prefix_the-island] de </green><aqua>[name]</aqua><green>.</green>'
+        success-id: '<green>Bonus de rayon </green><aqua>[id]</aqua><green> (</green><aqua>[number]</aqua><green>) retiré de [prefix_the-island] de </green><aqua>[name]</aqua><green>.</green>'
       purgebonus:
         parameters: '<id>'
         description: 'retire un bonus de rayon (par id) de chaque [prefix_island] (par ex. après avoir supprimé l''addon qui l''a ajouté)'
@@ -224,29 +231,29 @@ commands:
         failed: '<red>Impossible d''analyser les îles. Regarde la console.</red>'
     register:
       parameters: <joueur>
-      description: 'attribue au joueur une [prefix_island] sans propriétaire : celle sur laquelle tu te trouves'
-      registered-island: '<green>[name] est maintenant enregistré sur cette [prefix_island] en [xyz].</green>'
-      reserved-island: '<green>Cette [prefix_island] en [xyz] est réservée pour [name].</green>'
+      description: 'attribue au joueur [prefix_the-island] sans propriétaire sur laquelle tu te trouves'
+      registered-island: '<green>[name] est maintenant enregistré sur [prefix_the-island] en [xyz].</green>'
+      reserved-island: '<green>[prefix_The-island] en [xyz] est réservée pour [name].</green>'
       already-owned: '<red>Cette [prefix_island] appartient déjà à un autre joueur !</red>'
       no-island-here: '<red>Il n''y a aucune [prefix_island] ici. Confirme pour en créer une.</red>'
       in-deletion: '<gold>Cette [prefix_island] est en attente de suppression. L''enregistrer annulera la suppression. Retape la commande pour confirmer.</gold>'
       cannot-make-island: '<red>Impossible de placer [prefix_an-island] ici, désolé. Regarde la console pour les erreurs éventuelles.</red>'
       island-is-spawn: '<gold>Cette [prefix_island] est le spawn. Tu es sûr ? Retape la commande pour confirmer.</gold>'
     undelete:
-      description: 'retire le statut « en attente de suppression » d''une [prefix_island] sans propriétaire : celle sur laquelle tu te trouves'
+      description: 'retire le statut « en attente de suppression » de [prefix_the-island] sans propriétaire sur laquelle tu te trouves'
       not-in-deletion: '<red>Cette [prefix_island] n''est pas en attente de suppression.</red>'
-      undeleted-island: '<green>Statut de suppression retiré de cette [prefix_island] en [xyz]. Elle est maintenant sans propriétaire.</green>'
+      undeleted-island: '<green>Statut de suppression retiré de [prefix_the-island] en [xyz]. Elle est maintenant sans propriétaire.</green>'
     unregister:
       parameters: '<propriétaire> [x,y,z]'
-      description: 'retire le propriétaire d''une [prefix_island] mais garde ses blocs'
-      unregistered-island: '<green>[name] n''est plus propriétaire de cette [prefix_island] en [xyz].</green>'
+      description: 'retire le propriétaire de [prefix_the-island] mais garde les blocs de [prefix_the-island]'
+      unregistered-island: '<green>[name] n''est plus propriétaire de [prefix_the-island] en [xyz].</green>'
       errors:
-        unknown-island-location: '<red>Aucune [prefix_island] connue à cette position</red>'
-        specify-island-location: '<red>Indique la position au format x,y,z pour cibler une [prefix_island]</red>'
+        unknown-island-location: '<red>Position de [prefix_the-island] inconnue</red>'
+        specify-island-location: '<red>Indique la position de [prefix_the-island] au format x,y,z</red>'
         player-has-more-than-one-island: '<red>Ce joueur a plus d''une [prefix_island]. Précise laquelle.</red>'
     info:
       parameters: <joueur> [nom de l'île]
-      description: 'affiche les infos de l''endroit où tu es ou d''une [prefix_island] appartenant à un joueur'
+      description: 'affiche les infos de l''endroit où tu es ou de [prefix_the-island] d''un joueur'
       no-island: '<red>Tu n''es pas sur [prefix_an-island] en ce moment...</red>'
       title: '========== Infos [prefix_Island] ============'
       island-uuid: 'UUID : [uuid]'
@@ -297,7 +304,7 @@ commands:
       description: 'affiche les îles sans propriétaire ou les îles du joueur dans la corbeille'
       title: '<light_purple>=========== Îles dans la corbeille ===========</light_purple>'
       count: '<bold><light_purple>[prefix_Island] [number] :</light_purple></bold>'
-      use-switch: '<green>Utilise <bold>[label] switchto <player> <number></bold></green><green> pour basculer le joueur sur une [prefix_island] de la corbeille</green>'
+      use-switch: '<green>Utilise <bold>[label] switchto <player> <number></bold></green><green> pour basculer le joueur sur [prefix_the-island] de la corbeille</green>'
       use-emptytrash: '<green>Utilise <bold>[label] emptytrash [player]</bold></green><green> pour supprimer définitivement le contenu de la corbeille</green>'
     emptytrash:
       parameters: '[joueur]'
@@ -307,38 +314,38 @@ commands:
       description: 'affiche la version de BentoBox et des addons'
     setrange:
       parameters: '<joueur> <rayon>'
-      description: 'définit le rayon d''une [prefix_island] appartenant à un joueur'
+      description: 'définit le rayon de [prefix_the-island] du joueur'
       range-updated: '<green>[prefix_Island] : rayon mis à jour à </green><aqua>[number]</aqua><green>.</green>'
     reload:
       description: recharger
     tp:
       parameters: '<joueur> [île du joueur]'
-      description: 'te téléporte sur une [prefix_island] appartenant à un joueur'
+      description: 'te téléporte sur [prefix_the-island] d''un joueur'
       manual: '<red>Aucun point de téléportation sûr trouvé ! Téléporte-toi à la main près de </red><aqua>[location] </aqua><red>et va voir</red>'
     tpuser:
-      parameters: '<joueur à téléporter> <propriétaire d''une [prefix_island]> [île du joueur]'
-      description: téléporter un joueur vers une [prefix_island] appartenant à un autre joueur
+      parameters: '<joueur à téléporter> <joueur de [prefix_the-island]> [île du joueur]'
+      description: téléporter un joueur vers [prefix_the-island] d'un autre joueur
     getrank:
-      parameters: '<joueur> [propriétaire d''une [prefix_island]]'
-      description: 'affiche le rang d''un joueur sur sa propre [prefix_island] ou sur celle du propriétaire'
-      rank-is: '<green>Son rang est </green><aqua>[rank] </aqua><green>sur une [prefix_island] appartenant à </green><aqua>[name]</aqua><green>.</green>'
+      parameters: '<joueur> [propriétaire de [prefix_the-island]]'
+      description: 'affiche le rang d''un joueur sur [prefix_their-island] ou sur [prefix_the-island] du propriétaire'
+      rank-is: '<green>Son rang est </green><aqua>[rank] </aqua><green>sur [prefix_the-island] de </green><aqua>[name]</aqua><green>.</green>'
     setrank:
-      parameters: '<joueur> <rang> [propriétaire d''une [prefix_island] | x,y,z]'
-      description: 'promeut ou rétrograde un joueur sur une [prefix_island] : celle de son équipe, ou celle désignée par son propriétaire ou son centre x,y,z'
+      parameters: '<joueur> <rang> [propriétaire de [prefix_the-island] | x,y,z]'
+      description: 'promeut ou rétrograde un joueur sur [prefix_the-island] de son équipe, ou sur [prefix_the-island] désignée par son propriétaire ou son centre x,y,z'
       unknown-rank: '<red>Rang inconnu [rank]. Choisis parmi : </red><yellow>[ranks]</yellow>'
       not-possible: '<red>Le rang doit être supérieur à visiteur.</red>'
       cannot-set-owner: '<red>Tu ne peux pas définir ni changer le rang du propriétaire. Utilise </red><yellow>setowner</yellow><red> pour transférer la propriété.</red>'
       already-rank: '<red>[name] est déjà [rank] sur cette [prefix_island].</red>'
-      rank-set: '<green>Rang changé de </green><aqua>[from] </aqua><green>à </green><aqua>[to] </aqua><green>sur une [prefix_island] appartenant à </green><aqua>[name]</aqua><green>.</green>'
-      admin-changed-rank: '<gold>Un admin a changé ton rang sur une [prefix_island] appartenant à </gold><aqua>[name]</aqua><gold> : tu es maintenant </gold><aqua>[rank]</aqua><gold>.</gold>'
+      rank-set: '<green>Rang changé de </green><aqua>[from] </aqua><green>à </green><aqua>[to] </aqua><green>sur [prefix_the-island] de </green><aqua>[name]</aqua><green>.</green>'
+      admin-changed-rank: '<gold>Un admin a réglé ton rang sur [prefix_the-island] de </gold><aqua>[name]</aqua><gold> sur </gold><aqua>[rank]</aqua><gold>.</gold>'
     setprotectionlocation:
       parameters: '[coordonnées x y z]'
-      description: 'définit ta position actuelle ou [x y z] comme centre de la zone de protection d''une [prefix_island]'
-      island: '<red>Ça va affecter cette [prefix_island] en [xyz], qui appartient à « [name] ».</red>'
+      description: 'définit ta position actuelle ou [x y z] comme centre de la zone de protection de [prefix_the-island]'
+      island: '<red>Ça va affecter [prefix_the-island] en [xyz] appartenant à « [name] ».</red>'
       confirmation: "<red>Tu es sûr de vouloir définir [xyz] comme centre de la protection ?</red>"
       success: '<green>[xyz] est maintenant le centre de la protection.</green>'
       fail: '<red>Impossible de définir [xyz] comme centre de la protection.</red>'
-      island-location-changed: '<green>[user] a déplacé en [xyz] le centre de protection de cette [prefix_island].</green>'
+      island-location-changed: '<green>[user] a déplacé le centre de protection de [prefix_the-island] en [xyz].</green>'
       xyz-error: "<red>Indique trois coordonnées entières, par exemple : 100 120 100</red>"
     setspawn:
       description: 'définit [prefix_an-island] comme spawn de ce mode de jeu'
@@ -351,7 +358,7 @@ commands:
       no-island-here: '<red>Il n''y a aucune [prefix_island] ici.</red>'
       confirmation: '<red>Tu es sûr de vouloir définir cette position comme point de spawn de cette île ?</red>'
       success: '<green>Cette position est maintenant le point de spawn de cette [prefix_island].</green>'
-      island-spawnpoint-changed: '<green>[user] a changé le point de spawn de cette [prefix_island].</green>'
+      island-spawnpoint-changed: '<green>[user] a changé le point de spawn de [prefix_the-island].</green>'
     settings:
       parameters: '[joueur]/[flag du monde]/spawn-island [flag/active/disable] [rang/active/disable]'
       description: 'ouvre le menu des paramètres ou modifie un paramètre'
@@ -517,8 +524,8 @@ commands:
       description: Gérer les paramètres du monde
     delete:
       parameters: '[joueur]'
-      description: 'supprime une [prefix_island] : celle d''un joueur, ou celle sur laquelle tu te trouves si aucun joueur n''est indiqué'
-      cannot-delete-owner: '<red>Tous les membres doivent être exclus de cette [prefix_island] avant de pouvoir la supprimer.</red>'
+      description: 'supprime [prefix_the-island] d''un joueur, ou [prefix_the-island] sur laquelle tu te trouves si aucun joueur n''est indiqué'
+      cannot-delete-owner: '<red>Tous les membres de [prefix_the-island] doivent en être exclus avant de pouvoir supprimer [prefix_the-island].</red>'
       deleted-island: '<green>[prefix_Island] en </green><yellow>[xyz] </yellow><green>supprimée.</green>'
     deletehomes:
       parameters: <joueur>
@@ -548,8 +555,8 @@ commands:
         parameters: '<joueur> <morts>'
         success: '<green>Retrait de </green><aqua>[number] </aqua><green>morts à </green><aqua>[name], ce qui ramène le total à </aqua><aqua>[total]</aqua><green> morts.</green>'
     resetname:
-      description: 'réinitialise le nom d''une [prefix_island] appartenant à un joueur'
-      success: '<green>[name] : le nom de sa propre [prefix_island] a été réinitialisé.</green>'
+      description: 'réinitialise le nom de [prefix_the-island] du joueur'
+      success: '<green>Nom de [prefix_the-island] de [name] réinitialisé.</green>'
   bentobox:
     description: commande d'administration de BentoBox
     perms:
@@ -627,8 +634,8 @@ commands:
       description: 'affiche les détails de la licence'
     go:
       parameters: '[nom de la maison]'
-      description: 'te téléporte sur ta propre [prefix_island]'
-      teleport: '<green>Téléportation vers ta propre [prefix_island].</green>'
+      description: 'te téléporte sur [prefix_your-island]'
+      teleport: '<green>Téléportation vers [prefix_your-island].</green>'
       in-progress: '<green>Téléportation en cours, patiente...</green>'
       teleported: '<green>Tu as été téléporté à la maison </green><yellow>[number].</yellow>'
       failure: '<red>La téléportation a échoué. Réessaie plus tard.</red>'
@@ -636,7 +643,7 @@ commands:
       picker:
         title: '<green>Où veux-tu aller ?</green>'
     help:
-      description: 'la commande principale de ta propre [prefix_island]'
+      description: 'la commande principale de [prefix_your-island]'
     spawn:
       description: 'te téléporte au spawn'
       teleporting: '<green>Téléportation vers le spawn.</green>'
@@ -653,9 +660,9 @@ commands:
         back: '<yellow><bold>[Retour à la liste]</bold></yellow>'
         ended: '<gray>Aperçu terminé.</gray>'
         nothing: '<red>Il n''y a rien à prévisualiser.</red>'
-      creating-island: '<green>Recherche d''un emplacement pour ta nouvelle [prefix_island]...</green>'
+      creating-island: '<green>Recherche d''un emplacement pour [prefix_your-island]...</green>'
       you-cannot-make: "<red>Tu ne peux plus créer d'autres [prefix_Islands] !</red>"
-      max-uses: '<red>Tu ne peux plus créer ce type de [prefix_island] !</red>'
+      max-uses: '<red>Tu ne peux plus créer [prefix_an-island] de ce type !</red>'
       you-cannot-make-team: '<red>Les membres d''une équipe ne peuvent pas créer d''autres [prefix_Islands] dans le même monde que leur [prefix_island] d''équipe.</red>'
       pasting:
         progress: '<green>Construction : </green><aqua>[number] %</aqua>'
@@ -664,15 +671,15 @@ commands:
       pick: '<dark_green>Choisis [prefix_an-island]</dark_green>'
       cannot-afford: '<red>Tu n''as pas les moyens ! Coût : [cost]</red>'
       unknown-blueprint: '<red>Ce blueprint n''a pas encore été chargé.</red>'
-      on-first-login: '<green>Bienvenue ! On commence à préparer ta nouvelle [prefix_island] dans quelques secondes.</green>'
-      you-can-teleport-to-your-island: '<green>Tu peux te téléporter sur ta propre [prefix_island] quand tu veux.</green>'
+      on-first-login: '<green>Bienvenue ! On commence à préparer [prefix_your-island] dans quelques secondes.</green>'
+      you-can-teleport-to-your-island: '<green>Tu peux te téléporter sur [prefix_your-island] quand tu veux.</green>'
     deletehome:
       description: 'supprime une maison'
       parameters: '[nom de la maison]'
     homes:
       description: 'affiche tes maisons'
     info:
-      description: 'affiche les infos de ta propre [prefix_island] ou de celle d''un joueur'
+      description: 'affiche les infos de [prefix_your-island] ou de [prefix_the-island] d''un joueur'
       parameters: <joueur>
     near:
       description: 'affiche le nom des [prefix_islands] voisines'
@@ -685,20 +692,20 @@ commands:
       west: Ouest
       no-neighbors: '<red>Il n''y a pas d''autres [prefix_islands] juste à côté de toi !</red>'
     reset:
-      description: 'recommence ta propre [prefix_island] à zéro et supprime l''ancienne'
+      description: 'recommence [prefix_your-island] à zéro et supprime l''ancienne'
       parameters: '<blueprint>'
       none-left: '<red>Tu n''as plus aucune réinitialisation !</red>'
       resets-left: '<red>Il te reste </red><aqua>[number] </aqua><red>réinitialisation(s)</red>'
       confirmation: |-
         <red>Tu es sûr de vouloir faire ça ?</red>
-        <red>Tous les membres de cette [prefix_island] en seront exclus, tu devras les réinviter ensuite.</red>
-        <red>Pas de retour en arrière : une fois cette [prefix_island] supprimée, il n'y aura <bold>aucun </bold></red><red>moyen de la récupérer.</red>
-      kicked-from-island: '<red>Tu as été exclu de ta propre [prefix_island] dans [gamemode] car le propriétaire la réinitialise.</red>'
+        <red>Tous les membres de [prefix_the-island] en seront exclus, tu devras les réinviter ensuite.</red>
+        <red>Pas de retour en arrière : une fois [prefix_your-island] actuelle supprimée, il n'y aura <bold>aucun </bold></red><red>moyen de la récupérer.</red>
+      kicked-from-island: '<red>Tu as été exclu de [prefix_your-island] dans [gamemode] car le propriétaire la réinitialise.</red>'
     sethome:
       description: 'définit ton point de téléportation maison'
-      must-be-on-your-island: '<red>Tu dois être sur ta propre [prefix_island] pour définir ta maison !</red>'
-      too-many-homes: '<red>Impossible : ta propre [prefix_island] a déjà atteint le maximum de [number] maisons.</red>'
-      home-set: '<gold>La maison de ta propre [prefix_island] est maintenant à ta position actuelle.</gold>'
+      must-be-on-your-island: '<red>Tu dois être sur [prefix_your-island] pour définir ta maison !</red>'
+      too-many-homes: '<red>Impossible : [prefix_your-island] a déjà atteint le maximum de [number] maisons.</red>'
+      home-set: '<gold>La maison de [prefix_your-island] est maintenant à ta position actuelle.</gold>'
       homes-are: "<gold>Maisons [prefix_Island] :</gold>"
       home-list-syntax: '<gold>[name]</gold>'
       click-to-teleport: '<green>Clique pour te téléporter !</green>'
@@ -710,20 +717,20 @@ commands:
         confirmation: '<red>Tu es sûr de vouloir placer ta maison dans l''End ?</red>'
       parameters: '[nom de la maison]'
     setname:
-      description: 'donne un nom à ta propre [prefix_island]'
+      description: 'donne un nom à [prefix_your-island]'
       name-too-short: '<red>Trop court. Il faut au moins [number] caractères.</red>'
       name-too-long: '<red>Trop long. [number] caractères maximum.</red>'
       name-already-exists: '<red>Il y a déjà [prefix_an-island] avec ce nom dans ce mode de jeu.</red>'
       parameters: <nom>
-      success: '<green>Ta propre [prefix_island] s''appelle maintenant </green><aqua>[name]</aqua><green>.</green>'
+      success: '<green>[prefix_Your-island] s''appelle maintenant </green><aqua>[name]</aqua><green>.</green>'
     renamehome:
       description: 'renomme une maison'
       parameters: '[nom de la maison]'
       enter-new-name: '<gold>Saisis le nouveau nom</gold>'
       already-exists: '<red>Ce nom existe déjà, essaie un autre nom.</red>'
     resetname:
-      description: 'réinitialise le nom de ta propre [prefix_island]'
-      success: '<green>Le nom de ta propre [prefix_island] a été réinitialisé.</green>'
+      description: 'réinitialise le nom de [prefix_your-island]'
+      success: '<green>Le nom de [prefix_your-island] a été réinitialisé.</green>'
     team:
       description: gérer ton équipe
       errors:
@@ -796,7 +803,7 @@ commands:
           owner: '<gold>[rank] :</gold>'
           generic: '<gold>[rank] </gold><gray>(</gray><aqua>[number]</aqua><gray>) </gray><gold>:</gold>'
       coop:
-        description: 'ajoute un joueur en coop sur ta propre [prefix_island]'
+        description: 'ajoute un joueur en coop sur [prefix_your-island]'
         parameters: <joueur>
         cannot-coop-yourself: '<red>Tu ne peux pas te mettre toi-même en coop !</red>'
         already-has-rank: '<red>Ce joueur a déjà un rang !</red>'
@@ -804,7 +811,7 @@ commands:
         success: '<green>Tu as ajouté </green><aqua>[name]</aqua><green> en coop.</green>'
         name-has-invited-you: |
           <green>[name] t'invite</green>
-          <green>à rejoindre sa propre [prefix_island]</green>
+          <green>à rejoindre [prefix_their-island]</green>
           <green>en tant que coop.</green>
       uncoop:
         description: 'retire le rang coop d''un joueur'
@@ -812,17 +819,17 @@ commands:
         cannot-uncoop-yourself: '<red>Tu ne peux pas te retirer toi-même de la coop !</red>'
         cannot-uncoop-member: '<red>Tu ne peux pas retirer la coop à un membre de l''équipe !</red>'
         player-not-cooped: '<red>Ce joueur n''est pas en coop !</red>'
-        you-are-no-longer-a-coop-member: '<red>Tu n''es plus coop sur une [prefix_island] appartenant à [name].</red>'
-        all-members-logged-off: '<red>Tous les membres de cette [prefix_island] se sont déconnectés : tu n''es donc plus coop chez [name].</red>'
-        success: '<aqua>[name] </aqua><green>n''est plus coop sur ta propre [prefix_island].</green>'
+        you-are-no-longer-a-coop-member: '<red>Tu n''es plus coop sur [prefix_the-island] de [name].</red>'
+        all-members-logged-off: '<red>Tous les membres de [prefix_the-island] se sont déconnectés, tu n''es donc plus coop sur [prefix_the-island] de [name].</red>'
+        success: '<aqua>[name] </aqua><green>n''est plus coop sur [prefix_your-island].</green>'
         is-full: '<red>Tu ne peux plus ajouter personne en coop.</red>'
       trust:
-        description: 'ajoute un joueur de confiance sur ta propre [prefix_island]'
+        description: 'ajoute un joueur de confiance sur [prefix_your-island]'
         parameters: <joueur>
         trust-in-yourself: '<red>Aie confiance en toi !</red>'
         name-has-invited-you: |
           <green>[name] t'invite</green>
-          <green>à rejoindre sa propre [prefix_island]</green>
+          <green>à rejoindre [prefix_their-island]</green>
           <green>en tant que joueur de confiance.</green>
         player-already-trusted: '<red>Ce joueur est déjà de confiance !</red>'
         you-are-trusted: '<aqua>[name]</aqua><dark_green> t''a ajouté comme joueur de confiance</dark_green><green> !</green>'
@@ -835,9 +842,9 @@ commands:
         cannot-untrust-member: '<red>Tu ne peux pas retirer la confiance à un membre de l''équipe !</red>'
         player-not-trusted: '<red>Ce joueur n''est pas de confiance !</red>'
         you-are-no-longer-trusted: '<aqua>[name]</aqua><red> ne te fait plus confiance</red><green> !</green>'
-        success: '<aqua>[name] </aqua><green>n''est plus de confiance sur ta propre [prefix_island].</green>'
+        success: '<aqua>[name] </aqua><green>n''est plus de confiance sur [prefix_your-island].</green>'
       invite:
-        description: 'invite un joueur à rejoindre ta propre [prefix_island]'
+        description: 'invite un joueur à rejoindre [prefix_your-island]'
         invitation-sent: '<green>Invitation envoyée à </green><aqua>[name]</aqua><green>.</green>'
         dialog:
           title: '<green>Invitation d''équipe de [name]</green>'
@@ -847,7 +854,7 @@ commands:
         removing-invite: '<red>Invitation retirée.</red>'
         name-has-invited-you: |
           <green>[name] t'invite</green>
-          <green>à rejoindre sa propre [prefix_island].</green>
+          <green>à rejoindre [prefix_their-island].</green>
         to-accept-or-reject: '<green>Tape /[label] team accept pour accepter, ou /[label] team reject pour refuser</green>'
         you-will-lose-your-island: |
           <red>ATTENTION ! Si tu acceptes,</red>
@@ -891,7 +898,7 @@ commands:
         errors:
           cannot-invite-self: '<red>Tu ne peux pas t''inviter toi-même !</red>'
           cooldown: '<red>Tu ne peux pas inviter cette personne avant [number] secondes.</red>'
-          island-is-full: '<red>Ta propre [prefix_island] est pleine, tu ne peux inviter personne d''autre.</red>'
+          island-is-full: '<red>[prefix_Your-island] est pleine, tu ne peux inviter personne d''autre.</red>'
           none-invited-you: '<red>Personne ne t''a invité. :c</red>'
           you-already-are-in-team: '<red>Tu fais déjà partie d''une équipe !</red>'
           already-on-team: '<red>Ce joueur fait déjà partie d''une équipe !</red>'
@@ -902,7 +909,7 @@ commands:
         accept:
           description: 'accepte une invitation'
           you-joined-island: '<green>Tu as rejoint [prefix_an-island] ! Utilise </green><aqua>/[label] team </aqua><green>pour voir les autres membres.</green>'
-          name-joined-your-island: '<green>[name] a rejoint ta propre [prefix_island] !</green>'
+          name-joined-your-island: '<green>[name] a rejoint [prefix_your-island] !</green>'
           confirmation: |
             <red>Tu es sûr de vouloir</red>
             <red>accepter cette</red>
@@ -910,25 +917,25 @@ commands:
         reject:
           description: 'refuse une invitation'
           you-rejected-invite: '<green>Tu as refusé l''invitation à rejoindre [prefix_an-island].</green>'
-          name-rejected-your-invite: '<red>[name] a refusé ton invitation sur ta propre [prefix_island] !</red>'
+          name-rejected-your-invite: '<red>[name] a refusé ton invitation sur [prefix_your-island] !</red>'
         cancel:
-          description: 'annule l''invitation en attente à rejoindre ta propre [prefix_island]'
+          description: 'annule l''invitation en attente à rejoindre [prefix_your-island]'
           success: '<green>Invitation à </green><aqua>[name]</aqua><green> retirée.</green>'
-          no-invite: '<red>[name] n''a aucune invitation en attente pour ta propre [prefix_island].</red>'
+          no-invite: '<red>[name] n''a aucune invitation en attente pour [prefix_your-island].</red>'
       leave:
         cannot-leave: '<red>Le propriétaire ne peut pas partir ! Passe d''abord membre, ou exclus tous les membres.</red>'
-        description: 'quitte ta propre [prefix_island]'
-        left-your-island: '<red>[name] </red><red>a quitté ta propre [prefix_island]</red>'
+        description: 'quitte [prefix_your-island]'
+        left-your-island: '<red>[name] </red><red>a quitté [prefix_your-island]</red>'
         success: '<green>Tu as quitté cette [prefix_island].</green>'
       kick:
-        description: 'exclut un membre de ta propre [prefix_island]'
+        description: 'exclut un membre de [prefix_your-island]'
         parameters: <joueur>
-        player-kicked: '<red>[name] t''a exclu d''une [prefix_island] dans [gamemode] !</red>'
+        player-kicked: '<red>[name] t''a exclu de [prefix_the-island] dans [gamemode] !</red>'
         cannot-kick: '<red>Tu ne peux pas t''exclure toi-même !</red>'
         cannot-kick-rank: '<red>Ton rang ne te permet pas d''exclure [name] !</red>'
-        success: '<aqua>[name] </aqua><green>a été exclu de ta propre [prefix_island].</green>'
+        success: '<aqua>[name] </aqua><green>a été exclu de [prefix_your-island].</green>'
       demote:
-        description: 'rétrograde un joueur de ta propre [prefix_island] d''un rang'
+        description: 'rétrograde un joueur de [prefix_your-island] d''un rang'
         parameters: <joueur>
         errors:
           cant-demote-yourself: '<red>Tu ne peux pas te rétrograder toi-même !</red>'
@@ -937,7 +944,7 @@ commands:
         failure: '<red>Ce joueur ne peut pas descendre plus bas !</red>'
         success: '<green>[name] rétrogradé au rang [rank]</green>'
       promote:
-        description: 'promeut un joueur de ta propre [prefix_island] d''un rang'
+        description: 'promeut un joueur de [prefix_your-island] d''un rang'
         parameters: <joueur>
         errors:
           cant-promote-yourself: "<red>Tu ne peux pas te promouvoir toi-même !</red>"
@@ -946,32 +953,32 @@ commands:
         failure: '<red>Ce joueur ne peut pas monter plus haut !</red>'
         success: '<green>[name] promu au rang [rank]</green>'
       setowner:
-        description: 'transfère la propriété de ta propre [prefix_island] à un membre'
+        description: 'transfère la propriété de [prefix_your-island] à un membre'
         errors:
           cant-transfer-to-yourself: '<red>Tu ne peux pas te transférer la propriété à toi-même ! </red><gray>(<italic>Bon, en fait, tu pourrais... Mais on préfère pas. Ça ne sert à rien.</italic></gray><gray>)</gray>'
-          target-is-not-member: '<red>Ce joueur ne fait pas partie de l''équipe de ta propre [prefix_island] !</red>'
-          at-max: "<red>Ce joueur a déjà le nombre maximum de [prefix_islands] autorisé !</red>"
-        name-is-the-owner: '<green>[name] est maintenant propriétaire de cette [prefix_island] !</green>'
+          target-is-not-member: '<red>Ce joueur ne fait pas partie de l''équipe de [prefix_your-island] !</red>'
+          at-max: "<red>Ce joueur a déjà toutes les [prefix_islands] autorisées !</red>"
+        name-is-the-owner: '<green>[name] est maintenant le propriétaire de [prefix_the-island] !</green>'
         parameters: <joueur>
-        you-are-the-owner: '<green>Tu es maintenant propriétaire de cette [prefix_island] !</green>'
+        you-are-the-owner: '<green>Tu es maintenant le propriétaire de [prefix_the-island] !</green>'
     ban:
-      description: 'bannit un joueur de ta propre [prefix_island]'
+      description: 'bannit un joueur de [prefix_your-island]'
       parameters: <joueur>
       cannot-ban-yourself: '<red>Tu ne peux pas te bannir toi-même !</red>'
       cannot-ban: '<red>Ce joueur ne peut pas être banni.</red>'
       cannot-ban-member: '<red>Exclus d''abord le membre de l''équipe, puis bannis-le.</red>'
-      cannot-ban-more-players: '<red>Tu as atteint la limite de bannissements, tu ne peux plus bannir personne de ta propre [prefix_island].</red>'
+      cannot-ban-more-players: '<red>Tu as atteint la limite de bannissements, tu ne peux plus bannir personne de [prefix_your-island].</red>'
       player-already-banned: '<red>Ce joueur est déjà banni.</red>'
-      player-banned: '<aqua>[name]</aqua><red> est maintenant banni de ta propre [prefix_island].</red>'
-      owner-banned-you: '<aqua>[name]</aqua><red> t''a banni de sa propre [prefix_island] !</red>'
+      player-banned: '<aqua>[name]</aqua><red> est maintenant banni de [prefix_your-island].</red>'
+      owner-banned-you: '<aqua>[name]</aqua><red> t''a banni de [prefix_their-island] !</red>'
       you-are-banned: '<aqua>Tu es banni de cette [prefix_island] !</aqua>'
     unban:
-      description: 'débannit un joueur de ta propre [prefix_island]'
+      description: 'débannit un joueur de [prefix_your-island]'
       parameters: <joueur>
       cannot-unban-yourself: '<red>Tu ne peux pas te débannir toi-même !</red>'
       player-not-banned: '<red>Ce joueur n''est pas banni.</red>'
-      player-unbanned: '<aqua>[name]</aqua><green> n''est plus banni de ta propre [prefix_island].</green>'
-      you-are-unbanned: '<aqua>[name]</aqua><green> t''a débanni de sa propre [prefix_island] !</green>'
+      player-unbanned: '<aqua>[name]</aqua><green> n''est plus banni de [prefix_your-island].</green>'
+      you-are-unbanned: '<aqua>[name]</aqua><green> t''a débanni de [prefix_their-island] !</green>'
     banlist:
       description: 'affiche les joueurs bannis'
       noone: '<green>Personne n''est banni de cette [prefix_island].</green>'
@@ -979,25 +986,25 @@ commands:
       names: '<red>[line]</red>'
       you-can-ban: '<aqua>Tu peux encore bannir </aqua><yellow>[number] </yellow><aqua>joueur(s).</aqua>'
     settings:
-      description: 'affiche les paramètres de ta propre [prefix_island]'
+      description: 'affiche les paramètres de [prefix_your-island]'
     language:
       description: 'choisis ta langue'
       parameters: '[langue]'
       not-available: '<red>Cette langue n''est pas disponible.</red>'
       already-selected: '<red>Tu utilises déjà cette langue.</red>'
     expel:
-      description: 'expulse un joueur de ta propre [prefix_island]'
+      description: 'expulse un joueur de [prefix_your-island]'
       parameters: <joueur>
       cannot-expel-yourself: '<red>Tu ne peux pas t''expulser toi-même !</red>'
       cannot-expel: '<red>Ce joueur ne peut pas être expulsé.</red>'
       cannot-expel-member: '<red>Tu ne peux pas expulser un membre de l''équipe !</red>'
-      not-on-island: '<red>Ce joueur n''est pas sur ta propre [prefix_island] !</red>'
-      player-expelled-you: '<aqua>[name]</aqua><red> t''a expulsé de cette [prefix_island] !</red>'
-      success: '<green>Tu as expulsé </green><aqua>[name] </aqua><green>de cette [prefix_island].</green>'
+      not-on-island: '<red>Ce joueur n''est pas sur [prefix_your-island] !</red>'
+      player-expelled-you: '<aqua>[name]</aqua><red> t''a expulsé de [prefix_the-island] !</red>'
+      success: '<green>Tu as expulsé </green><aqua>[name] </aqua><green>de [prefix_the-island].</green>'
     lock:
-      description: 'verrouille ou déverrouille ta propre [prefix_island]'
-      locked: '<green>Ta propre [prefix_island] est maintenant verrouillée.</green>'
-      unlocked: '<green>Ta propre [prefix_island] est maintenant déverrouillée.</green>'
+      description: 'verrouille ou déverrouille [prefix_your-island]'
+      locked: '<green>[prefix_Your-island] est maintenant verrouillée.</green>'
+      unlocked: '<green>[prefix_Your-island] est maintenant déverrouillée.</green>'
       you-are-locked-out: '<red>Cette [prefix_island] est maintenant verrouillée. Tu as été expulsé.</red>'
 ranks:
   owner: Propriétaire
@@ -1263,7 +1270,7 @@ protection:
       description: |
         <green>Activer/désactiver la protection contre</green>
         <green>le griefing des creepers allumés</green>
-        <green>par un visiteur de cette [prefix_island].</green>
+        <green>par un visiteur de [prefix_the-island].</green>
       name: 'Protection contre le griefing des creepers'
       hint: 'Griefing des creepers désactivé'
     CROP_PLANTING:
@@ -1327,9 +1334,9 @@ protection:
       island: '[prefix_island] de [name]'
       name: Messages d'entrée/de sortie
       now-entering: '<green>Tu entres sur </green><aqua>[name]</aqua><green>.</green>'
-      now-entering-your-island: '<green>Tu entres sur ta propre [prefix_island] : </green><aqua>[name]</aqua>'
+      now-entering-your-island: '<green>Tu entres sur [prefix_your-island] : </green><aqua>[name]</aqua>'
       now-leaving: '<green>Tu quittes </green><aqua>[name]</aqua><green>.</green>'
-      now-leaving-your-island: '<green>Tu quittes ta propre [prefix_island] : </green><aqua>[name]</aqua>'
+      now-leaving-your-island: '<green>Tu quittes [prefix_your-island] : </green><aqua>[name]</aqua>'
     EXPERIENCE_BOTTLE_THROWING:
       name: 'Lancer de fioles d''expérience'
       description: 'Activer/désactiver le lancer de fioles d''expérience.'
@@ -1380,8 +1387,8 @@ protection:
       description: |-
         <green>Supprime les mobs qui sortent</green>
         <green>de la zone protégée</green>
-        <green>de chaque [prefix_island]</green>
-      name: '<yellow>Limiter les mobs à chaque [prefix_island]</yellow>'
+        <green>de [prefix_the-island]</green>
+      name: '<yellow>Limiter les mobs à [prefix_the-island]</yellow>'
     HARVEST:
       description: |-
         <green>Définir qui peut récolter les cultures.</green>
@@ -1433,7 +1440,7 @@ protection:
       description: |-
         <green>Les joueurs réapparaissent</green>
         <green>sur leur [prefix_island]</green>
-      name: '[prefix_Island] comme point de réapparition'
+      name: 'Réapparition sur [prefix_the-island]'
     ITEM_DROP:
       description: 'Activer/désactiver le lâcher d''objets'
       name: 'Lâcher des objets'
@@ -1478,7 +1485,7 @@ protection:
       name: 'Écoulement des liquides hors des [prefix_islands]'
       description: |-
         <green>Choisir si les liquides peuvent s'écouler</green>
-        <green>hors de la zone de protection de chaque [prefix_island].</green>
+        <green>hors de la zone de protection de [prefix_the-island].</green>
         <green>Le désactiver évite que la lave et l'eau</green>
         <green>génèrent de la pierre dans l'espace entre</green>
         <green>deux [prefix_islands].</green>
@@ -1489,12 +1496,12 @@ protection:
         <red>d'[prefix_an-island].</red>
     LOCK:
       description: 'Activer/désactiver le verrouillage'
-      name: 'Verrouiller cette [prefix_island]'
+      name: 'Verrouiller [prefix_the-island]'
     CHANGE_SETTINGS:
       name: Modifier les paramètres
       description: |-
         <green>Permet de choisir quel rôle de membre</green>
-        <green>peut modifier les paramètres de cette [prefix_island].</green>
+        <green>peut modifier les paramètres de [prefix_the-island].</green>
     MILKING:
       description: Activer/désactiver la traite des vaches
       name: Traite
@@ -1574,20 +1581,20 @@ protection:
         <green>ne fonctionne pas sur les [prefix_islands]</green>
         <green>dont tous les membres sont hors ligne.</green>
         <green>Peut aider à réduire le lag.</green>
-        <green>Sans effet sur une [prefix_island] de spawn.</green>
+        <green>Sans effet sur [prefix_the-island] du spawn.</green>
       name: 'Redstone hors ligne'
     PETS_STAY_AT_HOME:
       description: |-
         <green>Si activé, les animaux apprivoisés</green>
-        <green>restent sur leur [prefix_island]</green>
-        <green>d'attache, celle de leur propriétaire,</green>
+        <green>ne peuvent aller que sur [prefix_the-island]</green>
+        <green>de leur propriétaire</green>
         <green>et ne peuvent pas la quitter.</green>
       name: 'Les animaux restent à la maison'
     PISTON_PUSH:
       description: |-
         <green>Active cette option pour empêcher</green>
         <green>les pistons de pousser des</green>
-        <green>blocs hors de chaque [prefix_island]</green>
+        <green>blocs hors de [prefix_the-island]</green>
       name: Protection contre la poussée des pistons
     PLACE_BLOCKS:
       description: 'Activer/désactiver la pose'
@@ -1643,7 +1650,7 @@ protection:
     PVP_OVERWORLD:
       description: |-
         <red>Activer/désactiver le PVP</red>
-        <red>sur chaque [prefix_island].</red>
+        <red>sur [prefix_the-island].</red>
       name: 'PVP dans l''Overworld'
       hint: '<red>PVP désactivé dans l''Overworld</red>'
       enabled: '<red>Le PVP dans l''Overworld a été activé.</red>'
@@ -1728,7 +1735,7 @@ protection:
         <green>Ça empêche les pousses plantées hors de la</green>
         <green>zone de protection d'[prefix_an-island] de</green>
         <green>grandir, mais ça bloque aussi la génération</green>
-        <green>de feuilles/bûches hors de chaque [prefix_island], ce qui</green>
+        <green>de feuilles/bûches hors de [prefix_the-island], ce qui</green>
         <green>coupe l'arbre.</green>
     TURTLE_EGGS:
       description: 'Activer/désactiver l''écrasement'
@@ -1791,13 +1798,13 @@ protection:
       description: |-
         <green>Autoriser les lits et les ancres de réapparition</green>
         <green>à casser des blocs et à blesser les</green>
-        <green>entités hors des limites de chaque [prefix_island].</green>
+        <green>entités hors des limites de [prefix_the-island].</green>
       name: 'Dégâts d''explosion de blocs dans le monde'
     WORLD_TNT_DAMAGE:
       description: |-
         <green>Autoriser la TNT et les wagonnets de TNT</green>
         <green>à casser des blocs et à blesser les</green>
-        <green>entités hors des limites de chaque [prefix_island].</green>
+        <green>entités hors des limites de [prefix_the-island].</green>
       name: 'Dégâts de TNT dans le monde'
   locked: '<red>Cette [prefix_island] est verrouillée !</red>'
   locked-island-bypass: '<gold>Cette [prefix_island] est verrouillée, mais tu as la permission d''outrepasser le verrouillage.</gold>'
@@ -1843,7 +1850,7 @@ protection:
       title: '<gold>Protections du monde </gold><aqua>[world_name] </aqua>'
       description: |
         <green>Paramètres de protection quand</green>
-        <green>le joueur est hors de sa propre [prefix_island]</green>
+        <green>le joueur est hors de [prefix_their-island]</green>
     ISLAND_DEFAULTS:
       title: '<gold>Paramètres par défaut des îles </gold><aqua>[world_name] </aqua>'
       description: |
@@ -2088,7 +2095,7 @@ panels:
   settings:
     title: '[tab]'
   island_homes:
-    title: '<dark_green><bold>Les maisons de ta propre [prefix_island]</bold></dark_green>'
+    title: '<dark_green><bold>Les maisons de [prefix_your-island]</bold></dark_green>'
     buttons:
       name: '<bold>[name]</bold>'
   island_creation:
