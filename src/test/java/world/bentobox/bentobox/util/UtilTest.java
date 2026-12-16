@@ -369,4 +369,31 @@ class UtilTest extends CommonTestSetup {
         Component result = Util.bukkitToAdventure("\u00a7aGreen text");
         assertNotNull(result);
     }
+
+    @Test
+    void testIsIntegerWithoutParse() {
+        assertTrue(Util.isInteger("5", false));
+        assertTrue(Util.isInteger("-5", false));
+        assertTrue(Util.isInteger("+5", false));
+        assertTrue(Util.isInteger("5.", false));
+        assertTrue(Util.isInteger("5.00", false));
+        assertTrue(Util.isInteger("99999999999", false));
+        assertFalse(Util.isInteger("", false));
+        assertFalse(Util.isInteger("-", false));
+        assertFalse(Util.isInteger("5.5", false));
+        assertFalse(Util.isInteger("abc", false));
+    }
+
+    @Test
+    void testIsIntegerWithParseOnlyAcceptsParsableValues() {
+        assertTrue(Util.isInteger("5", true));
+        assertTrue(Util.isInteger("-5", true));
+        assertTrue(Util.isInteger("+5", true));
+        // Integer.parseInt rejects these, so they must not pass the parse check
+        assertFalse(Util.isInteger("5.", true));
+        assertFalse(Util.isInteger("-5.", true));
+        assertFalse(Util.isInteger("5.00", true));
+        assertFalse(Util.isInteger("99999999999", true));
+        assertFalse(Util.isInteger("5.5", true));
+    }
 }
