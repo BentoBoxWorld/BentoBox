@@ -810,13 +810,9 @@ public class Util {
                 return false;
             }
             if (c == '.') {
-                if (i == length - 1) {
-                    // We're at the end of the integer, so it's okay
-                    return true;
-                } else {
-                    // we will need to make sure there is nothing else but 0's after the dot.
-                    trailingDot = true;
-                }
+                // Only 0's may follow the dot. A dot at the end is fine too, but the parse check
+                // below must still run, because Integer.parseInt rejects any dot.
+                trailingDot = true;
             } else if (!trailingDot && (c < '0' || c > '9')) {
                 return false;
             }
