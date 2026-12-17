@@ -34,9 +34,13 @@ import org.bukkit.entity.EntityType;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 
+import io.papermc.paper.plugin.configuration.PluginMeta;
 import world.bentobox.bentobox.CommonTestSetup;
+import world.bentobox.bentobox.api.configuration.ConfigComment;
+import world.bentobox.bentobox.api.configuration.ConfigEntry;
 import world.bentobox.bentobox.database.objects.DataObject;
 import world.bentobox.bentobox.util.Util;
 
@@ -73,6 +77,40 @@ class YamlDatabaseHandlerTest extends CommonTestSetup {
         public void setItems(List<String> items) { this.items = items; }
         public Material getMaterial() { return material; }
         public void setMaterial(Material material) { this.material = material; }
+    }
+
+    /**
+     * DataObject carrying {@link ConfigComment} and {@link ConfigEntry} annotations, to check that
+     * comments are written into the saved YAML.
+     */
+    @ConfigComment("Header line one")
+    @ConfigComment("Header for version [version]")
+    public static class CommentedObject implements DataObject {
+        private String uniqueId = "commented";
+
+        @ConfigComment("The display name")
+        @ConfigComment("")
+        @ConfigEntry(path = "general.display.name", since = "1.5.0", needsRestart = true)
+        private String name = "Bento";
+
+        @ConfigComment("A list of things")
+        @ConfigEntry(path = "general.things")
+        private List<String> things = List.of("a", "b");
+
+        @ConfigComment("Never written")
+        @ConfigEntry(path = "general.secret", hidden = true)
+        private String secret = "shh";
+
+        @Override
+        public String getUniqueId() { return uniqueId; }
+        @Override
+        public void setUniqueId(String uniqueId) { this.uniqueId = uniqueId; }
+        public String getName() { return name; }
+        public void setName(String name) { this.name = name; }
+        public List<String> getThings() { return things; }
+        public void setThings(List<String> things) { this.things = things; }
+        public String getSecret() { return secret; }
+        public void setSecret(String secret) { this.secret = secret; }
     }
 
     @Mock
@@ -560,7 +598,7 @@ class YamlDatabaseHandlerTest extends CommonTestSetup {
         obj.setName("Test Save");
         obj.setCount(10);
 
-        when(connector.saveYamlFile(anyString(), anyString(), anyString(), any())).thenReturn(true);
+        when(connector.saveYamlFile(anyString(), anyString(), anyString())).thenReturn(true);
 
         CompletableFuture<Boolean> result = handler.saveObject(obj);
         // During shutdown, processFile runs sync
@@ -579,11 +617,50 @@ class YamlDatabaseHandlerTest extends CommonTestSetup {
         obj.setItems(List.of("item1", "item2"));
         obj.setMaterial(Material.DIAMOND);
 
-        when(connector.saveYamlFile(anyString(), anyString(), anyString(), any())).thenReturn(true);
+        when(connector.saveYamlFile(anyString(), anyString(), anyString())).thenReturn(true);
 
         CompletableFuture<Boolean> result = handler.saveObject(obj);
         assertTrue(result.join());
-        verify(connector).saveYamlFile(anyString(), anyString(), eq("coll-save"), any());
+        verify(connector).saveYamlFile(anyString(), anyString(), eq("coll-save"));
+    }
+
+    @Test
+    void testSaveObjectWritesComments() throws Exception {
+        when(plugin.isShutdown()).thenReturn(true);
+        PluginMeta meta = org.mockito.Mockito.mock(PluginMeta.class);
+        when(meta.getVersion()).thenReturn("9.9.9");
+        when(plugin.getPluginMeta()).thenReturn(meta);
+        when(connector.saveYamlFile(anyString(), anyString(), anyString())).thenReturn(true);
+        YamlDatabaseHandler<CommentedObject> commentedHandler = new YamlDatabaseHandler<>(plugin, CommentedObject.class, connector);
+
+        assertTrue(commentedHandler.saveObject(new CommentedObject()).join());
+
+        ArgumentCaptor<String> data = ArgumentCaptor.forClass(String.class);
+        verify(connector).saveYamlFile(data.capture(), anyString(), eq("commented"));
+        String expected = """
+                # Header line one
+                # Header for version 9.9.9
+
+                uniqueId: commented
+                general:
+                  display:
+                    # The display name
+                    #
+                    # Added since 1.5.0.
+                    # /!\\ In order to apply the changes made to this option, you must restart your server. Reloading BentoBox or the server won't work.
+                    name: Bento
+                  # A list of things
+                  things:
+                  - a
+                  - b
+                """;
+        assertEquals(expected, data.getValue());
+
+        // The comments are not keys: the file reads back with only the real values
+        YamlConfiguration reloaded = new YamlConfiguration();
+        reloaded.loadFromString(data.getValue());
+        assertEquals(Set.of("uniqueId", "general", "general.display", "general.display.name", "general.things"),
+                reloaded.getKeys(true));
     }
 
     // ---- deleteObject() ----
@@ -694,7 +771,7 @@ class YamlDatabaseHandlerTest extends CommonTestSetup {
     void testSaveObjectGeneratesUniqueId() throws Exception {
         when(plugin.isShutdown()).thenReturn(true);
         when(connector.getUniqueId("TestDataObject")).thenReturn("generated-id");
-        when(connector.saveYamlFile(anyString(), anyString(), anyString(), any())).thenReturn(true);
+        when(connector.saveYamlFile(anyString(), anyString(), anyString())).thenReturn(true);
 
         TestDataObject obj = new TestDataObject();
         obj.setUniqueId(""); // empty, should trigger generation
@@ -710,7 +787,7 @@ class YamlDatabaseHandlerTest extends CommonTestSetup {
     void testSaveObjectNullUniqueId() throws Exception {
         when(plugin.isShutdown()).thenReturn(true);
         when(connector.getUniqueId("TestDataObject")).thenReturn("auto-id");
-        when(connector.saveYamlFile(anyString(), anyString(), anyString(), any())).thenReturn(true);
+        when(connector.saveYamlFile(anyString(), anyString(), anyString())).thenReturn(true);
 
         TestDataObject obj = new TestDataObject();
         obj.setUniqueId(null);

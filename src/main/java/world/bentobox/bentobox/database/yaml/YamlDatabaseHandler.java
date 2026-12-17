@@ -16,6 +16,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -394,16 +395,19 @@ public class YamlDatabaseHandler<T> extends AbstractDatabaseHandler<T> {
         // This is the Yaml Configuration that will be used and saved at the end
         YamlConfiguration config = new YamlConfiguration();
 
-        // Comments for the file
-        Map<String, String> yamlComments = new HashMap<>();
+        // Comments for the file, keyed by the path they sit above. They can only be attached
+        // once the path exists, so they are collected here and applied after all values are set.
+        Map<String, List<String>> yamlComments = new LinkedHashMap<>();
 
         // Only allow storing in an arbitrary place if it is a config object. Otherwise it is in the database
         StoreAt storeAt = instance.getClass().getAnnotation(StoreAt.class);
         String path = storeAt == null ? DATABASE_FOLDER_NAME + File.separator + dataObject.getSimpleName() : storeAt.path();
         String filename = storeAt == null ? "" : storeAt.filename();
 
-        // See if there are any top-level comments
-        handleComments(instance.getClass(), config, yamlComments, "");
+        // Top-level comments on the class become the file header
+        List<String> header = new ArrayList<>();
+        handleComments(instance.getClass(), header);
+        config.options().setHeader(header);
 
         // Run through all the fields in the class that is being stored. EVERY field must have a get and set method
         for (Field field : dataObject.getDeclaredFields()) {
@@ -418,7 +422,7 @@ public class YamlDatabaseHandler<T> extends AbstractDatabaseHandler<T> {
             Object value = method.invoke(instance);
 
             // Process ConfigEntry annotation; returns null if the field should be skipped (hidden)
-            String storageLocation = processConfigEntry(field, field.getName(), config, yamlComments);
+            String storageLocation = processConfigEntry(field, field.getName(), yamlComments);
             if (storageLocation == null) {
                 continue;
             }
@@ -433,8 +437,11 @@ public class YamlDatabaseHandler<T> extends AbstractDatabaseHandler<T> {
             throw new IllegalArgumentException("No uniqueId in class");
         }
 
+        // Attach the comments now that every path exists
+        yamlComments.forEach(config::setComments);
+
         // Save
-        save(completableFuture, filename, config.saveToString(), path, yamlComments);
+        save(completableFuture, filename, config.saveToString(), path);
     }
 
     /**
@@ -444,12 +451,11 @@ public class YamlDatabaseHandler<T> extends AbstractDatabaseHandler<T> {
      *
      * @param field           the field being processed
      * @param defaultLocation the default storage location (the field name)
-     * @param config          the YAML configuration being built
-     * @param yamlComments    the comment map being built
+     * @param yamlComments    the comments being collected, keyed by path
      * @return the resolved storage location, or {@code null} if the field should be skipped
      */
     @Nullable
-    private String processConfigEntry(Field field, String defaultLocation, YamlConfiguration config, Map<String, String> yamlComments) {
+    private String processConfigEntry(Field field, String defaultLocation, Map<String, List<String>> yamlComments) {
         ConfigEntry configEntry = field.getAnnotation(ConfigEntry.class);
         if (configEntry == null || configEntry.path().isEmpty()) {
             return defaultLocation;
@@ -459,12 +465,12 @@ public class YamlDatabaseHandler<T> extends AbstractDatabaseHandler<T> {
             return null;
         }
         String storageLocation = configEntry.path();
-        // Determine the parent path for comments
-        String parent = storageLocation.contains(".")
-                ? storageLocation.substring(0, storageLocation.lastIndexOf('.')) + "."
-                : "";
-        handleComments(field, config, yamlComments, parent);
-        handleConfigEntryComments(configEntry, config, yamlComments, parent);
+        List<String> comments = new ArrayList<>();
+        handleComments(field, comments);
+        handleConfigEntryComments(configEntry, comments);
+        if (!comments.isEmpty()) {
+            yamlComments.put(storageLocation, comments);
+        }
         return storageLocation;
     }
 
@@ -510,15 +516,15 @@ public class YamlDatabaseHandler<T> extends AbstractDatabaseHandler<T> {
         }
     }
 
-    private void save(CompletableFuture<Boolean> completableFuture, String name, String data, String path, Map<String, String> yamlComments) {
+    private void save(CompletableFuture<Boolean> completableFuture, String name, String data, String path) {
         if (plugin.isEnabled()) {
             // Async
             processQueue.add(() -> completableFuture.complete(
-                    ((YamlDatabaseConnector)databaseConnector).saveYamlFile(data, path, name, yamlComments)));
+                    ((YamlDatabaseConnector)databaseConnector).saveYamlFile(data, path, name)));
         } else {
             // Sync for shutdown
             completableFuture.complete(
-                    ((YamlDatabaseConnector)databaseConnector).saveYamlFile(data, path, name, yamlComments));
+                    ((YamlDatabaseConnector)databaseConnector).saveYamlFile(data, path, name));
         }
     }
 
@@ -588,18 +594,18 @@ public class YamlDatabaseHandler<T> extends AbstractDatabaseHandler<T> {
      * Handles comments that are set on a Field or a Class using the {@link ConfigComment} annotation.
      * @since 1.3.0
      */
-    private void handleComments(@NonNull AnnotatedElement annotatedElement, @NonNull YamlConfiguration config, @NonNull Map<String, String> yamlComments, @NonNull String parent) {
+    private void handleComments(@NonNull AnnotatedElement annotatedElement, @NonNull List<String> comments) {
         // See if there are multiple comments
-        ConfigComment.Line comments = annotatedElement.getAnnotation(ConfigComment.Line.class);
-        if (comments != null) {
-            for (ConfigComment comment : comments.value()) {
-                setComment(comment.value(), config, yamlComments, parent);
+        ConfigComment.Line lines = annotatedElement.getAnnotation(ConfigComment.Line.class);
+        if (lines != null) {
+            for (ConfigComment comment : lines.value()) {
+                addComment(comment.value(), comments);
             }
         }
         // Handle single line comments
         ConfigComment comment = annotatedElement.getAnnotation(ConfigComment.class);
         if (comment != null) {
-            setComment(comment.value(), config, yamlComments, parent);
+            addComment(comment.value(), comments);
         }
     }
 
@@ -607,38 +613,34 @@ public class YamlDatabaseHandler<T> extends AbstractDatabaseHandler<T> {
      * Handles comments that should be added according to the values set in the {@link ConfigEntry} annotation of a Field.
      * @since 1.3.0
      */
-    private void handleConfigEntryComments(@NonNull ConfigEntry configEntry, @NonNull YamlConfiguration config, @NonNull Map<String, String> yamlComments, @NonNull String parent) {
+    private void handleConfigEntryComments(@NonNull ConfigEntry configEntry, @NonNull List<String> comments) {
         // Tell if there is a video associated to this configuration option.
         if (!configEntry.video().isEmpty()) {
-            setComment("You can find more details in this video: " + configEntry.video(), config, yamlComments, parent);
+            addComment("You can find more details in this video: " + configEntry.video(), comments);
         }
 
         // Tell when the configEntry has been added (if it's not "1.0")
         if (!configEntry.since().equals("1.0")) {
-            setComment("Added since " + configEntry.since() + ".", config, yamlComments, parent);
+            addComment("Added since " + configEntry.since() + ".", comments);
         }
 
         // Tell if the configEntry is experimental
         if (configEntry.experimental()) {
-            setComment("/!\\ This feature is experimental and might not work as expected or might not work at all.", config, yamlComments, parent);
+            addComment("/!\\ This feature is experimental and might not work as expected or might not work at all.", comments);
         }
 
         // Tell if the configEntry needs a reset.
         if (configEntry.needsReset()) {
-            setComment("/!\\ BentoBox currently does not support changing this value mid-game. If you do need to change it, do a full reset of your databases and worlds.", config, yamlComments, parent);
+            addComment("/!\\ BentoBox currently does not support changing this value mid-game. If you do need to change it, do a full reset of your databases and worlds.", comments);
         }
         // Tell if the configEntry needs the server to be restarted.
         if (configEntry.needsRestart()) {
-            setComment("/!\\ In order to apply the changes made to this option, you must restart your server. Reloading BentoBox or the server won't work.", config, yamlComments, parent);
+            addComment("/!\\ In order to apply the changes made to this option, you must restart your server. Reloading BentoBox or the server won't work.", comments);
         }
     }
 
-    private void setComment(@NonNull String comment, @NonNull YamlConfiguration config, @NonNull Map<String, String> yamlComments, @NonNull String parent) {
-        String random = "comment-" + UUID.randomUUID();
-        // Store placeholder
-        config.set(parent + random, " ");
-        // Create comment
-        yamlComments.put(random, "# " + comment.replace(TextVariables.VERSION, Objects.isNull(getAddon()) ? plugin.getPluginMeta().getVersion() : getAddon().getDescription().getVersion()));
+    private void addComment(@NonNull String comment, @NonNull List<String> comments) {
+        comments.add(comment.replace(TextVariables.VERSION, Objects.isNull(getAddon()) ? plugin.getPluginMeta().getVersion() : getAddon().getDescription().getVersion()));
     }
 
     /**

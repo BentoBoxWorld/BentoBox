@@ -5,20 +5,13 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
-import java.io.InputStream;
 import java.io.InputStreamReader;
-import java.io.OutputStream;
 import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
 import java.io.Writer;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.Map.Entry;
 import java.util.Objects;
-import java.util.Scanner;
 import java.util.UUID;
 
 import org.bukkit.configuration.InvalidConfigurationException;
@@ -117,7 +110,7 @@ public class YamlDatabaseConnector implements DatabaseConnector {
         }
     }
 
-    boolean saveYamlFile(String data, String tableName, String fileName, Map<String, String> commentMap) {
+    boolean saveYamlFile(String data, String tableName, String fileName) {
         String name = fileName.endsWith(YML) ? fileName : fileName + YML;
         File tableFolder = new File(plugin.getDataFolder(), tableName);
         File file = new File(tableFolder, name);
@@ -130,59 +123,7 @@ public class YamlDatabaseConnector implements DatabaseConnector {
             plugin.logError("Could not save yml file: " + tableName + " " + fileName + " " + e.getMessage());
             return false;
         }
-        if (commentMap != null && !commentMap.isEmpty()) {
-            commentFile(new File(tableFolder, name), commentMap);
-        }
         return true;
-    }
-
-    /**
-     * Adds comments to a YAML file
-     * @param file - file
-     * @param commentMap - map of comments to apply to file
-     */
-    private void commentFile(File file, Map<String, String> commentMap) {
-        // Run through the file and add in the comments
-        File commentedFile = new File(file.getPath() + ".tmp");
-        List<String> newFile = new ArrayList<>();
-        try (Scanner scanner = new Scanner(file, StandardCharsets.UTF_8)) {
-            while (scanner.hasNextLine()) {
-                String nextLine = scanner.nextLine();
-                // See if there are any comments in this line
-                for (Entry<String, String> e : commentMap.entrySet()) {
-                    if (nextLine.contains(e.getKey())) {
-                        // We want the comment to start at the same level as the entry
-                        nextLine = " ".repeat(Math.max(0, nextLine.indexOf(e.getKey()))) +
-                                e.getValue();
-                        break;
-                    }
-                }
-                newFile.add(nextLine);
-            }
-            Files.write(commentedFile.toPath(), (Iterable<String>)newFile.stream()::iterator);
-            copyFileUsingStream(commentedFile, file);
-            Files.delete(commentedFile.toPath());
-        } catch (IOException e1) {
-            plugin.logError("Could not comment config file " + file.getName() + " " + e1.getMessage());
-            plugin.logStacktrace(e1);
-        }
-    }
-
-    /**
-     * This method is necessary because Windows has problems with Files.copy and file locking.
-     * @param source - file
-     * @param dest - file
-     * @throws IOException - exception
-     */
-    private void copyFileUsingStream(File source, File dest) throws IOException {
-        try (InputStream is = new FileInputStream(source); OutputStream os = new FileOutputStream(dest)) {
-            byte[] buffer = new byte[1024];
-            int length = is.read(buffer);
-            while (length > 0) {
-                os.write(buffer, 0, length);
-                length = is.read(buffer);
-            }
-        }
     }
 
     @Override
