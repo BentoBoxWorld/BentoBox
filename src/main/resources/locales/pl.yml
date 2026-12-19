@@ -195,7 +195,7 @@ commands:
         duplicate-member: >-
           <red>Gracz [name] jest członkiem więcej niż jednego [prefix_island] w</red>
           bazie danych
-        rank-on-island: '<red>[rangę] na [prefix_island] w [xyz]</red>'
+        rank-on-island: '<red>[rank] na [prefix_island] w [xyz]</red>'
         fixed: '<green>Naprawiono</green>'
         done: '<green>Gotowe</green>'
       kick:

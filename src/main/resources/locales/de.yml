@@ -2114,7 +2114,7 @@ management:
         name: '<gold>Kompatibilität</gold>'
         description:
           COMPATIBLE: |-
-            <green>Ausführung </green><yellow>[name] [Version]</yellow><green>.</green>
+            <green>Ausführung </green><yellow>[name] [version]</yellow><green>.</green>
 
             <green>BentoBox läuft derzeit auf einer</green>
             <green><bold>KOMPATIBLEN</bold></green><green>Server-Software und</green>
@@ -2123,7 +2123,7 @@ management:
             <green>Seine Funktionen sind vollständig darauf ausgelegt,</green>
             <green>in dieser Umgebung zu laufen.</green>
           SUPPORTED: |-
-            <green>Ausführung </green><yellow>[name] [Version]</yellow><green>.</green>
+            <green>Ausführung </green><yellow>[name] [version]</yellow><green>.</green>
 
             <green>BentoBox läuft derzeit auf einer</green>
             <green><bold>UNTERSTÜTZTEN</bold></green><green>Server-Software und einer</green>
@@ -2132,7 +2132,7 @@ management:
             <green>Die meisten seiner Funktionen werden</green>
             <green>in dieser Umgebung problemlos laufen.</green>
           NOT_SUPPORTED: >-
-            <green>Ausführung </green><yellow>[name] [Version]</yellow><green>.</green>
+            <green>Ausführung </green><yellow>[name] [version]</yellow><green>.</green>
 
 
             <green>BentoBox läuft derzeit auf einer</green>
@@ -2149,7 +2149,7 @@ management:
 
             <gold>Problemen zu rechnen</gold><green>.</green>
           INCOMPATIBLE: |-
-            <green>Ausführung </green><yellow>[name] [Version]</yellow><green>.</green>
+            <green>Ausführung </green><yellow>[name] [version]</yellow><green>.</green>
 
             <green>BentoBox läuft derzeit auf einer</green>
             <red><bold>INKOMPATIBLEN</bold></red><green>Server-Software oder</green>

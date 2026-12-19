@@ -2086,7 +2086,7 @@ protection:
 
         <gray>Engedélyezett:</gray>
       allowed-rank: '<dark_aqua>- </dark_aqua><green>[rank]</green>'
-      blocked-rank: '<dark_aqua>- stb</dark_aqua>'
+      blocked-rank: '<dark_aqua>- </dark_aqua><red>[rank]</red>'
       minimal-rank: '<dark_aqua>- </dark_aqua><dark_green>[rank]</dark_green>'
       menu-layout: |
         [description]
@@ -2098,7 +2098,7 @@ protection:
 
         <yellow>Kattintson a </yellow><gray>gombra a váltáshoz.</gray>
 
-        <gray>Jelenlegi beállítás: [description]</gray>
+        <gray>Jelenlegi beállítás: [setting]</gray>
       setting-active: '<green>Aktív</green>'
       setting-disabled: '<red>Letiltva</red>'
 management:
@@ -2201,10 +2201,10 @@ catalog:
           <green>elérhető hivatalos kiegészítő.</green>
     icon:
       description-template: |
-        <dark_gray>[téma]</dark_gray>
-        <green>[telepítés]</green>
+        <dark_gray>[topic]</dark_gray>
+        <green>[install]</green>
 
-        <gray><italic>[leírás]</italic></gray>
+        <gray><italic>[description]</italic></gray>
 
         <yellow>Kattintson a </yellow><green>gombra a link eléréséhez</green>
         <green>legújabb kiadás.</green>
