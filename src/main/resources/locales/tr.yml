@@ -117,7 +117,7 @@ commands:
         true ayarını yapın.  
 
         <aqua>Sonra bir temizleme işlemi yapın.</aqua>
-      purge-in-progress: '<red>Temizleme devam ediyor. Durdurmak için durdurma komutunu kullanın.</red>'
+      purge-in-progress: '<red>Temizleme devam ediyor. Lütfen bitmesini bekleyin.</red>'
       scanning: >-
         <green>Veritabanındaki adaları tarıyor. Ne kadar çok adaya sahip olduğunuza</green>
         bağlı olarak bu biraz zaman alabilir...

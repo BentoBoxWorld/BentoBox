@@ -105,7 +105,7 @@ commands:
         <aqua>世界のチャンクを削除するために、リージレーター</aqua><aqua>プラグインを使用することを検討してください</aqua>
         keep-previous-island-on-resetの設定：Bentoboxのconfig.ymlでtrue。
         <aqua>次に、パージを実行します。</aqua>
-      purge-in-progress: '<red>パージ中です。キャンセルするにはパージ停止を使用します</red>'
+      purge-in-progress: '<red>パージ中です。完了するまでお待ちください。</red>'
       scanning: '<green>データベース内の島をスキャンします。これはあなたが持っている数に応じてしばらく時間がかかるかもしれません...</green>'
       scanning-in-progress: '<red>進行中のスキャン、待ってください</red>'
       none-found: '<red>パージする島はありません。</red>'
