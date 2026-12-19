@@ -123,9 +123,7 @@ commands:
         BentoBox.
 
         <aqua>Apoi executați o purjare.</aqua>
-      purge-in-progress: >-
-        <red>Purjare în curs. Utilizați </red><aqua>/[label] oprire de purjare </aqua><red>pentru a</red>
-        anula.
+      purge-in-progress: '<red>Ștergerea este în curs. Așteptați să se termine.</red>'
       scanning: >-
         <green>Scanarea insulelor din baza de date. Acest lucru poate dura ceva</green>
         timp, în funcție de câți ai...
@@ -507,7 +505,7 @@ commands:
       rename:
         parameters: <nume plan> <nume nou>
         description: redenumiți un plan
-        success: '<green>Blueprint </green><aqua>[old] </aqua><green>a fost redenumit cu succes în </green><aqua>[name] </aqua><green>.</green>'
+        success: '<green>Blueprint </green><aqua>[old] </aqua><green>a fost redenumit cu succes în </green><aqua>[display]</aqua><green>. Numele fișierului este acum </green><aqua>[name]</aqua><green>.</green>'
         pick-different-name: >-
           <red>Vă rugăm să specificați un nume diferit de numele actual al</red>
           planului.
@@ -1707,12 +1705,10 @@ protection:
         <green>pe o rază de 2 blocuri.</green>
       scooping: '<green>Obsidian în schimbare în lavă. Fii atent data viitoare!</green>'
       cooldown: '<red>Trebuie să așteptați înainte de a colecta un alt bloc de obsidian.</red>'
-      obsidian-nearby: >-
+      obsidian-nearby: '<red>Există blocuri de obsidian pe o rază de [radius] blocuri în jurul acestui obsidian. Nu îl puteți lua ca lavă.</red>'
       lavaTip: |-
         <gold>Ia-l cu o găleată</gold>
         <gold>din nou ca lavă dacă ai nevoie!</gold>
-        <red>Există blocuri de obsidian în apropiere, nu puteți scoate acest bloc</red>
-        în lavă. ([radius])
     OFFLINE_GROWTH:
       description: |-
         <green>Când este dezactivat, plantele</green>

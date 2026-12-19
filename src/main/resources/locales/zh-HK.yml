@@ -108,9 +108,7 @@ commands:
         <aqua>考慮使用區域性插件來刪除世界區塊</aqua>
         <aqua>並在 BentoBox 的 config.yml 中設置保留島嶼。</aqua>
         <aqua>然後進行清除。</aqua>
-      purge-in-progress: |-
-        <red>清理正在進行中。</red>
-        <red>使用 </red><aqua>/[label] purge stop </aqua><red>來取消清理。</red>
+      purge-in-progress: '<red>清理正在進行中。請等待清理完成。</red>'
       scanning: '<green>數據庫中的掃描島。這可能需要一段時間，具體取決於您的數量...</green>'
       scanning-in-progress: '<red>正在進行掃描，請等待</red>'
       none-found: '<red>沒有發現清除島嶼。</red>'
@@ -253,7 +251,7 @@ commands:
     register:
       parameters: <player>
       description: 將玩家註冊到您當前所在的無人島
-      registered-island: '<green>已將玩家註冊到位於 [xyz] 的島嶼。</green>'
+      registered-island: '<green>已將玩家 [name] 註冊到位於 [xyz] 的島嶼。</green>'
       reserved-island: '<green>已為 [name] 保留位於 [xyz] 的[prefix_island]。</green>'
       already-owned: '<red>該島嶼不是無人島!</red>'
       no-island-here: '<red>這個地方沒有島嶼。確認來創建一個。</red>'
@@ -269,7 +267,7 @@ commands:
     unregister:
       parameters: <owner> [x,y,z]
       description: 將島主註銷但保留方塊
-      unregistered-island: '<green>已將位於 [xyz] 的島嶼的玩家註銷。</green>'
+      unregistered-island: '<green>已將玩家 [name] 從位於 [xyz] 的島嶼註銷。</green>'
       errors:
         unknown-island-location: 未知[prefix_island]位置
         specify-island-location: 指定[prefix_island] x，y，z格式的位置
@@ -359,7 +357,7 @@ commands:
     getrank:
       parameters: <player> [island owner]
       description: 得到玩家在他們的島嶼上的階銜
-      rank-is: '<green>在他們的島嶼上的階銜是 [rank]。</green>'
+      rank-is: '<green>在 [name] 的島嶼上的階銜是 [rank]。</green>'
     setrank:
       parameters: <玩家> <等級> [[prefix_island]島主 | x,y,z]
       description: '將玩家在其團隊[prefix_island]上、或在透過島主名稱或中心 x,y,z 指定的[prefix_island]上提升或降低到指定等級'
@@ -367,7 +365,7 @@ commands:
       not-possible: '<red>要設置的階銜必須比 “訪客” 高。</red>'
       cannot-set-owner: '<red>無法設定或更改島主的身份等級。請使用 </red><yellow>setowner</yellow><red> 轉移擁有權。</red>'
       already-rank: '<red>[name] 在此[prefix_island]上已經是 [rank]。</red>'
-      rank-set: '<green>階銜由 [from] 設置為 [to]。</green>'
+      rank-set: '<green>在 [name] 的島嶼上的階銜由 [from] 設置為 [to]。</green>'
       admin-changed-rank: '<gold>管理員已將你在 </gold><aqua>[name]</aqua><gold> 的[prefix_island]上的身份等級設定為 </gold><aqua>[rank]</aqua><gold>。</gold>'
     setprotectionlocation:
       parameters: '[x y z (坐標)]'
@@ -451,7 +449,7 @@ commands:
       rename:
         parameters: <blueprint name> <new name>
         description: 重命名藍圖文件
-        success: '<green>藍圖文件 </green><aqua>[old] </aqua><green>已被重命名為 </green><aqua>[name] </aqua><green>。</green>'
+        success: '<green>藍圖 </green><aqua>[old] </aqua><green>已被重命名為 </green><aqua>[display]</aqua><green>。文件名現在是 </green><aqua>[name]</aqua><green>。</green>'
         pick-different-name: '<red>該藍圖名稱已存在， 請指定一個不同的名稱。</red>'
       management:
         back: '<white>返回</white>'
