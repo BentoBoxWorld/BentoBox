@@ -28,7 +28,7 @@ general:
   beta: '<light_purple><bold>Bu komut beta. Yedeklemeleriniz olduğundan emin olun!</bold></light_purple>'
   errors:
     command-cancelled: '<dark_red>Komut iptal edildi!</dark_red>'
-    no-permission: '<dark_red>Bu izne sahip degilsin! Ada açamıyorsan </dark_red><yellow>/ada</yellow>'
+    no-permission: '<red>Bu komutu kullanma iznin yok (</red><gray>[permission]</gray><red>).</red>'
     insufficient-rank: '<red>Rankınız bunu yapacak kadar yüksek değil! (<gray>[rank]</gray>)</red>'
     use-in-game: '<dark_red>Bu komutu sadece oyundayken kullanabilirsin!</dark_red>'
     use-in-console: '<red>Bu komut yalnızca konsolda kullanılabilir.</red>'
@@ -56,7 +56,7 @@ general:
     the-end: Son
 commands:
   help:
-    header: '<yellow>Yardım</yellow>'
+    header: '<gray>=========== </gray><red>[label] yardım </red><gray>===========</gray>'
     syntax: '<aqua>[usage] </aqua><green>[parameters]</green><gray>: </gray><yellow>[description]</yellow>'
     syntax-no-parameters: '<aqua>[usage]</aqua><gray>: </gray><yellow>[description]</yellow>'
     end: '<gray>=================================</gray>'
@@ -277,8 +277,8 @@ commands:
     register:
       parameters: <player>
       description: Sahipsiz adalara oyuncu ver.
-      registered-island: '<blue>Oyuncunun adası [xyz] kordinatlarına kaydedildi.</blue>'
-      reserved-island: '<dark_purple>[xyz] </dark_purple><blue>koordinatlarındaki ada oyuncuya ayrıldı.</blue>'
+      registered-island: '<blue>[name] adlı oyuncu [xyz] koordinatlarındaki adaya kaydedildi.</blue>'
+      reserved-island: '<dark_purple>[xyz] </dark_purple><blue>koordinatlarındaki ada [name] adlı oyuncuya ayrıldı.</blue>'
       already-owned: '<dark_red>Bu ada zaten sahipli!</dark_red>'
       no-island-here: '<dark_red>Burda ada yok. Olusturmak icin kabul et!</dark_red>'
       in-deletion: '<gold>Bu ada silinmeyi bekliyor. Kaydetmek silmeyi iptal eder. Onaylamak
@@ -296,7 +296,7 @@ commands:
     unregister:
       parameters: <sahip> [x,y,z]
       description: Oyuncuyu adadan siler ama ada silinmez.
-      unregistered-island: '<green>Oyuncu başarıyla </green><yellow>[xyz] </yellow><green>koordinatlarındaki adadan silindi!</green>'
+      unregistered-island: '<green>[name] adlı oyuncu başarıyla </green><yellow>[xyz] </yellow><green>koordinatlarındaki adadan silindi!</green>'
       errors:
         unknown-island-location: '<red>Bilinmeyen [prefix_island] konumu</red>'
         specify-island-location: '<red>[prefix_island] konumunu x,y,z formatında belirtin</red>'
@@ -396,7 +396,7 @@ commands:
     getrank:
       parameters: <player>
       description: Olduğun ada üstündeki oyuncunun rankını gösterir.
-      rank-is: '<green>Ada üstündeki yetkisi: </green><yellow>[rank].</yellow>'
+      rank-is: '<green>[name] adlı oyuncunun adasındaki yetkisi: </green><yellow>[rank].</yellow>'
     setrank:
       parameters: <oyuncu> <rütbe> [[prefix_island] sahibi | x,y,z]
       description: 'bir oyuncuyu takımının [prefix_island] üzerinde veya sahibiyle ya da x,y,z merkeziyle belirtilen [prefix_island] üzerinde bir rütbeye yükseltir veya düşürür'
@@ -404,7 +404,7 @@ commands:
       not-possible: '<red>Rütbe türü ziyaretçiden yüksek olmalıdır.</red>'
       cannot-set-owner: '<red>Sahibin rütbesini ayarlayamaz veya değiştiremezsiniz. Sahipliği aktarmak için </red><yellow>setowner</yellow><red> kullanın.</red>'
       already-rank: '<red>[name] bu [prefix_island] üzerinde zaten [rank].</red>'
-      rank-set: '<green>Rütbe </green><red>[from]</red><green>''dan </green><yellow>[to] </yellow><green>yükseltildi.</green>'
+      rank-set: '<green>[name] adlı oyuncunun adasındaki rütbe değiştirildi: </green><red>[from]</red><green> → </green><yellow>[to]</yellow>'
       admin-changed-rank: '<gold>Bir yönetici </gold><aqua>[name]</aqua><gold> adlı oyuncunun [prefix_island] üzerindeki rütbeni </gold><aqua>[rank]</aqua><gold> olarak ayarladı.</gold>'
     setprotectionlocation:
       parameters: '[x y z koordinatları]'
@@ -498,7 +498,7 @@ commands:
       rename:
         parameters: <şematik isim> <yeni isim>
         description: Şematik ismi değiştirir.
-        success: '<green>[old] </green><blue>şematiğinin ismi </blue><dark_purple>[name] </dark_purple><blue>olarak değiştirildi.</blue>'
+        success: '<green>[old] </green><blue>şematiğinin ismi </blue><dark_purple>[display] </dark_purple><blue>olarak değiştirildi. Yeni dosya adı: </blue><dark_purple>[name]</dark_purple>'
         pick-different-name: '<red>Lütfen şuanki adından farklı bir isim girin.</red>'
       management:
         back: Geri
@@ -669,7 +669,7 @@ commands:
       description: Bilgi verir.
       loaded-addons: 'Yüklenen eklentiler:'
       loaded-game-worlds: 'Yüklenen oyun dünyaları:'
-      addon-syntax: '<dark_green>[name] </dark_green><dark_aqua>[version]</dark_aqua>'
+      addon-syntax: '<dark_green>[name] </dark_green><dark_aqua>[version] </dark_aqua><gray>(</gray><dark_aqua>[state]</dark_aqua><gray>)</gray>'
       game-world: '<dark_green>[name] </dark_green><gray>(</gray><dark_aqua>[addon]</dark_aqua><gray>): </gray><dark_aqua>[worlds]</dark_aqua>'
       server: '<dark_green>Sunucu </dark_green><dark_aqua>[name] [version] </dark_aqua><dark_green>sürümünde çalışıyor.</dark_green>'
       database: '<dark_green>Veritabanı: </dark_green><dark_aqua>[database]</dark_aqua>'
@@ -794,7 +794,7 @@ commands:
         atmalısın.
 
         <red>Bu işlemin geri dönüşü yok!</red>
-      kicked-from-island: '<red>Adadan atıldın. Çünkü ada sahibi adayı sıfırladı.</red>'
+      kicked-from-island: '<red>[gamemode] adandan atıldın çünkü ada sahibi adayı sıfırlıyor.</red>'
     sethome:
       description: Oldugun noktaya ev olarak kaydeder
       must-be-on-your-island: '<dark_red>Önce adanda olmalısın!</dark_red>'
@@ -1164,7 +1164,7 @@ protection:
     BOOKSHELF:
       name: Kitaplıklar
       description: '<green>Kitap yerleştirmeye izin ver\n</green><green>veya kitap almaya izin ver.</green>'
-      hint: '[kitap] yerleştiremiyorum veya [kitap] alamıyorum.'
+      hint: 'eşya yerleştiremez veya alamazsın.'
     BREAK_BLOCKS:
       description: Kırmayı değiş
       name: Blok kırma
