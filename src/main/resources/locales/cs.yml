@@ -404,7 +404,7 @@ commands:
       confirmation: '<red>Opravdu chcete nastavit [xyz] jako centrum ochrany?</red>'
       success: '<green>Úspěšně nastaveno [xyz] jako centrum ochrany.</green>'
       fail: '<red>Nepodařilo se nastavit [xyz] jako centrum ochrany.</red>'
-      island-location-changed: '<green>[uživatel] změnil centrum ochrany ostrova na [xyz].</green>'
+      island-location-changed: '<green>[user] změnil centrum ochrany ostrova na [xyz].</green>'
       xyz-error: '<red>Zadejte tři celočíselné souřadnice: např. 100 120 100</red>'
     setspawn:
       description: nastavit ostrov jako spawn pro tento svět
@@ -421,7 +421,7 @@ commands:
         <red>Jste si jisti, že chcete nastavit toto místo jako spawn point pro</red>
         tento ostrov?
       success: '<green>Úspěšně nastavte toto místo jako spawn point pro tento ostrov.</green>'
-      island-spawnpoint-changed: '<green>[uživatel] změnil bod spawnování ostrova.</green>'
+      island-spawnpoint-changed: '<green>[user] změnil bod spawnování ostrova.</green>'
     settings:
       parameters: '[player]'
       description: otevřít systémová nastavení nebo nastavení ostrova hráče
@@ -533,7 +533,7 @@ commands:
           pick-a-unique-name: Prosím, zvol více jedinečný název
           stripped-char-in-unique-name: >-
             <red>Některé znaky byly odstraněny, protože nejsou povoleny. </red><green>Nové</green>
-            ID bude <aqua>[jméno]</aqua><green>.</green>
+            ID bude <aqua>[name]</aqua><green>.</green>
           success: Povedlo se!
           conversation-prefix: '>'
         description:
@@ -798,7 +798,7 @@ commands:
       too-many-homes: '<red>Nelze nastavit – váš ostrov má maximálně [number] domů.</red>'
       home-set: '<gold>Domov tvého ostrova byl nastaven na tvou nynější pozici.</gold>'
       homes-are: 'Ostrovní domy <gold>jsou:</gold>'
-      home-list-syntax: '<gold>[jméno]</gold>'
+      home-list-syntax: '<gold>[name]</gold>'
       click-to-teleport: '<green>Klikněte pro teleportaci!</green>'
       nether:
         not-allowed: '<red>Nejsi oprávněn nastavit svůj domov v Netheru.</red>'
@@ -813,7 +813,7 @@ commands:
       name-too-long: '<red>Příliš dlouhé. Maximální délka je [number] znaků.</red>'
       name-already-exists: '<red>V tomto módu již existuje ostrov s tímto jménem.</red>'
       parameters: <name>
-      success: '<green>Úspěšně nastavte název svého ostrova na </green><aqua>[jméno]</aqua><green>.</green>'
+      success: '<green>Úspěšně nastavte název svého ostrova na </green><aqua>[name]</aqua><green>.</green>'
     renamehome:
       description: přejmenovat domovské místo
       parameters: '[domácí jméno]'

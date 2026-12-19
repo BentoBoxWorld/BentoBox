@@ -514,7 +514,7 @@ commands:
           default-color: ''
           success: 완료!
           cancelling: 취소중
-        slot: '<white>선호 슬롯 [번호]</white>'
+        slot: '<white>선호 슬롯 [number]</white>'
         slot-instructions: |
           <green>좌클릭으로 증가</green>
           <green>우클릭으로 감소</green>
@@ -681,7 +681,7 @@ commands:
       description: 섬으로 이동하기
       teleport: '<green>섬으로 이동하는중입니다..</green>'
       in-progress: '<green>텔레포트 중입니다, 잠시만 기다려 주십시오...</green>'
-      teleported: '<green>집 </green><yellow># [번호] (으)로 이동했습니다.</yellow>'
+      teleported: '<green>집 </green><yellow># [number] (으)로 이동했습니다.</yellow>'
       failure: '<red>전송이 어떤 이유로 실패했습니다. 나중에 다시 시도해 주세요.</red>'
       unknown-home: '<red>알 수 없는 홈 이름입니다!</red>'
       picker:

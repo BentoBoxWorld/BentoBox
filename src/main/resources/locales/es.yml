@@ -832,7 +832,7 @@ commands:
         [number] casas.
       home-set: '<gold>Su hogar en la isla se ha establecido en su ubicación actual.</gold>'
       homes-are: '<gold>[prefix_Island] hogares son:</gold>'
-      home-list-syntax: '<gold>[nombre]</gold>'
+      home-list-syntax: '<gold>[name]</gold>'
       click-to-teleport: '<green>¡Haz clic para teletransportarte!</green>'
       nether:
         not-allowed: '<red>No se le permite establecer su hogar en el Nether.</red>'

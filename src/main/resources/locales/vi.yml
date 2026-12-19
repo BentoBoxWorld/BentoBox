@@ -780,7 +780,7 @@ commands:
       description: liệt kê các đảo gần bạn
       parameters: ''
       the-following-islands: '<green>Các đảo gần bạn:</green>'
-      syntax: '<gold>[hướng]: </gold><green>[tên]</green>'
+      syntax: '<gold>[direction]: </gold><green>[name]</green>'
       north: Bắc
       south: Nam
       east: Đông
@@ -805,7 +805,7 @@ commands:
       too-many-homes: '<red>Không thể đặt - Đảo của bạn đã đạt tối đa [number] nhà.</red>'
       home-set: '<gold>Điểm nhà của bạn đã được chọn ở vị trí hiện tại của bạn.</gold>'
       homes-are: '<gold>Nhà trong đảo:</gold>'
-      home-list-syntax: '<gold>[tên]</gold>'
+      home-list-syntax: '<gold>[name]</gold>'
       click-to-teleport: '<green>Nhấn để dịch chuyển!</green>'
       nether:
         not-allowed: '<red>Bạn không được phép chọn điểm nhà ở Địa Ngục.</red>'
@@ -1082,7 +1082,7 @@ commands:
       description: liệt kê người chơi bị cấm
       noone: '<green>Không ai bị cấm ở đảo này.</green>'
       the-following: '<aqua>Người chơi bị cấm:</aqua>'
-      names: '<red>[dòng]</red>'
+      names: '<red>[line]</red>'
       you-can-ban: '<aqua>Bạn có thể cấm </aqua><yellow>[number] </yellow><aqua>người nữa.</aqua>'
     settings:
       description: mở tùy chọn đảo

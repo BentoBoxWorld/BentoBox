@@ -94,7 +94,7 @@ commands:
         description: resetează de câte ori acest jucător își resetează insula la 0
         parameters: <player>
         success-everyone: '<green>Resetați cu succes </green><aqua>resetați toți </aqua><green>la </green><aqua>0  </aqua><green>.</green>'
-        success: '<green>Resetați cu succes </green><aqua>[number] </aqua><green>se resetează la </green><aqua>0 </aqua><green>.</green>'
+        success: '<green>Resetați cu succes </green><aqua>[name] </aqua><green>se resetează la </green><aqua>0 </aqua><green>.</green>'
       add:
         description: adaugă de câte ori acest jucător își resetează insula
         parameters: <player> <resets>
@@ -807,7 +807,7 @@ commands:
       description: arată numele insulelor vecine din jurul tău
       parameters: ''
       the-following-islands: '<green>Următoarele insule sunt în apropiere:</green>'
-      syntax: '<gold>[direcție]: </gold><green>[name]</green>'
+      syntax: '<gold>[direction]: </gold><green>[name]</green>'
       north: Nord
       south: Sud
       east: Est
@@ -1037,7 +1037,7 @@ commands:
           invalid-invite: '<red>Această invitație nu mai este valabilă, îmi pare rău.</red>'
           you-have-already-invited: '<red>Ai invitat deja acel jucător!</red>'
         parameters: <player>
-        you-can-invite: '<green>Puteți invita [mai] jucători în plus.</green>'
+        you-can-invite: '<green>Puteți invita [number] jucători în plus.</green>'
         accept:
           description: acceptați o invitație
           you-joined-island: >-

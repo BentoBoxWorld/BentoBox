@@ -1096,7 +1096,7 @@ commands:
       description: listar jogadores banidos
       noone: '<green>Ninguém está banido nesta ilha.</green>'
       the-following: '<aqua>Os seguintes jogadores estão banidos:</aqua>'
-      names: '<red>[linha]</red>'
+      names: '<red>[line]</red>'
       you-can-ban: '<aqua>Você pode banir até </aqua><yellow>[number] </yellow><aqua>outros jogadores.</aqua>'
     settings:
       description: exibir configurações da ilha
