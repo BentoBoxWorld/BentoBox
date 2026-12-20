@@ -908,6 +908,7 @@ commands:
         success: <green>Вы скооперированы с <aqua>[name]</aqua>.</green>
         name-has-invited-you: <green>[name] пригласил вас присоединиться к команде
           на его острове.</green>
+        is-full: <red>Вы не можете больше добавлять в кооперацию.</red>
       uncoop:
         description: убирает кооперацию игроков на острове
         parameters: <игрок>
@@ -920,7 +921,6 @@ commands:
           вы больше не находитесь в кооперации на острове игрока [name].</red>
         success: <green><aqua>[name] </aqua>больше не является участником кооперации
           на вашем острове.</green>
-        is-full: <red>Вы не можете больше добавлять в кооперацию.</red>
       trust:
         description: сделать игрока доверенным на острове
         parameters: <игрок>

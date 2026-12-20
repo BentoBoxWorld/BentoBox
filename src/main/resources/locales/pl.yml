@@ -927,6 +927,7 @@ commands:
         you-are-a-coop-member: '<dark_green>Gracz [name] nadał ci rangę Pomocnik na wyspie!</dark_green>'
         success: '<green>Nadałeś rangę Pomocnik graczowi </green><aqua>[name].</aqua>'
         name-has-invited-you: '<green>[name] zaprosił cię do wyspy jako Pomocnik</green>'
+        is-full: '<red>Nie możesz dodać nikogo innego do współpracy.</red>'
       uncoop:
         description: usuń rangę Pomocnik graczowi na wyspie
         parameters: <gracz>
@@ -938,7 +939,6 @@ commands:
           <red>Wszyscy członkowie wyspy wylogowali się, więc nie jesteś już</red>
           Pomocnikiem wyspy gracza [name]
         success: '<aqua>[name] </aqua><green>nie jest już Pomocnikiem na twojej wyspie.</green>'
-        is-full: '<red>Nie możesz dodać nikogo innego do współpracy.</red>'
       trust:
         description: nadaj rangę Zaufany graczowi na wyspie
         parameters: <gracz>

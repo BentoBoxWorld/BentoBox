@@ -901,6 +901,7 @@ commands:
         you-are-a-coop-member: '<dark_green>Byl jsi učiněn pomocníkem hráčem [name]</dark_green>'
         success: '<green>Učinil jsi pomocníkem </green><aqua>[name].</aqua>'
         name-has-invited-you: '<green>[name] tě pozval jako pomocníka na svůj ostrov.</green>'
+        is-full: '<red>Nemůžete koopovat nikoho jiného.</red>'
       uncoop:
         description: odstranit pomocníka u hráče
         parameters: <Player>
@@ -912,7 +913,6 @@ commands:
           <red>Všichni členové ostrova se odhlásili, takže již nadále nejsi</red>
           pomocníkem na ostrově [name]
         success: '<aqua>[name] </aqua><green>již nadále není pomocníkem na tvém ostrově.</green>'
-        is-full: '<red>Nemůžete koopovat nikoho jiného.</red>'
       trust:
         description: dát hráči hodnost důvěryhodného na tvém ostrově
         parameters: <Player>

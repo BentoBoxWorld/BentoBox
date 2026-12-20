@@ -908,6 +908,7 @@ commands:
         you-are-a-coop-member: '<dark_green>Bạn được chơi cùng bởi </dark_green><aqua>[name]</aqua><green>.</green>'
         success: '<green>Bạn đã chơi cùng với </green><aqua>[name]</aqua><green>.</green>'
         name-has-invited-you: '<green>[name] đã mời bạn chơi cùng với đảo họ.</green>'
+        is-full: '<red>Bạn không thể chơi cùng ai nữa.</red>'
       uncoop:
         description: xóa người chơi cùng
         parameters: <người chơi>
@@ -919,7 +920,6 @@ commands:
           <red>Người chơi trên đảo đã thoát hết nên bạn không còn chơi cùng trên</red>
           đảo của [name].
         success: '<aqua>[name] </aqua><green>không còn chơi cùng với đảo của bạn.</green>'
-        is-full: '<red>Bạn không thể chơi cùng ai nữa.</red>'
       trust:
         description: cho người chơi rank tin tưởng với đảo bạn
         parameters: <người chơi>

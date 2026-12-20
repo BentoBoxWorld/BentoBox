@@ -928,6 +928,7 @@ commands:
         name-has-invited-you: >-
           <green>[name] convidou você para ingressar como membro cooperativo de sua</green>
           ilha.
+        is-full: '<red>Você não pode cooperar com mais ninguém.</red>'
       uncoop:
         description: remover uma classificação cooperativa do jogador
         parameters: <jogador>
@@ -939,7 +940,6 @@ commands:
           <red>Todos os membros da ilha se desconectaram, então você não é mais um</red>
           membro cooperativo da ilha de [name].
         success: '<aqua>[name] </aqua><green>não é mais membro da cooperativa da sua ilha.</green>'
-        is-full: '<red>Você não pode cooperar com mais ninguém.</red>'
       trust:
         description: dê a um jogador uma classificação confiável em sua ilha
         parameters: <jogador>

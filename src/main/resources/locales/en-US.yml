@@ -883,6 +883,7 @@ commands:
           <green>[name] has invited you</green>
           <green>to join as a coop member</green>
           <green>of their [prefix_island].</green>
+        is-full: '<red>You cannot coop anyone else.</red>'
       uncoop:
         description: remove a coop rank from player
         parameters: <player>
@@ -894,7 +895,6 @@ commands:
         all-members-logged-off: '<red>All [prefix_island] members logged off so you
           are no longer a coop member of [name]''s [prefix_island].</red>'
         success: '<aqua>[name] </aqua><green>is no longer a coop member of your [prefix_island].</green>'
-        is-full: '<red>You cannot coop anyone else.</red>'
       trust:
         description: give a player trusted rank on your [prefix_island]
         parameters: <player>

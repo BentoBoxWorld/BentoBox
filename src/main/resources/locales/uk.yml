@@ -846,6 +846,7 @@ commands:
           <green>[name] запросив(ла) вас</green>
           <green>приєднатися як співучасник</green>
           <green>до свого [prefix_island].</green>
+        is-full: '<red>Ви не можете коопити більше нікого.</red>'
       uncoop:
         description: забрати в гравця ранг «співпраця»
         parameters: <гравець>
@@ -855,7 +856,6 @@ commands:
         you-are-no-longer-a-coop-member: '<red>Ви більше не співучасник [prefix_island] гравця [name].</red>'
         all-members-logged-off: '<red>Усі учасники [prefix_island] вийшли, тож ви більше не співучасник [prefix_island] [name].</red>'
         success: '<aqua>[name] </aqua><green>більше не співучасник вашого [prefix_island].</green>'
-        is-full: '<red>Ви не можете коопити більше нікого.</red>'
       trust:
         description: надати гравцю ранг «довірений» на вашому [prefix_island]
         parameters: <гравець>

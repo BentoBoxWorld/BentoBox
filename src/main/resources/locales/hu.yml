@@ -957,6 +957,7 @@ commands:
         name-has-invited-you: >-
           <green>[name] meghívott téged, hogy csatlakozz a szigetük együttműködési</green>
           tagjává.
+        is-full: '<red>Nem tud együttműködni senki mással.</red>'
       uncoop:
         description: távolítsa el a coop rangot a játékosból
         parameters: <játékos>
@@ -968,7 +969,6 @@ commands:
           <red>A [prefix_island] összes tagja kijelentkezett, így Ön többé nem tagja [name]</red>
           szigetének.
         success: '<aqua>[name] </aqua><green>már nem tagja a szigetednek.</green>'
-        is-full: '<red>Nem tud együttműködni senki mással.</red>'
       trust:
         description: adj egy játékosnak megbízható rangot a szigeteden
         parameters: <játékos>

@@ -841,6 +841,7 @@ commands:
         you-are-a-coop-member: あなたは[name]の島の協力メンバーになりました
         success: '<aqua>[name]</aqua><green>を協力メンバーにしました</green>'
         name-has-invited-you: '<green>[name] はあなたを彼らの島の協力メンバーとして招待しています。</green>'
+        is-full: '<red>これ以上協力メンバーを追加することはできません</red>'
       uncoop:
         description: プレイヤーから生協のランクを削除する
         parameters: <プレイヤー>
@@ -850,7 +851,6 @@ commands:
         you-are-no-longer-a-coop-member: あなたはもう[name]の島の協力メンバーではありません
         all-members-logged-off: '<red>すべての島のメンバーがログオフしたため、あなたはもう[name]の島の協力メンバーではありません</red>'
         success: '<aqua>[name]</aqua><green>はもうあなたの島の協力メンバーではありません。</green>'
-        is-full: '<red>これ以上協力メンバーを追加することはできません</red>'
       trust:
         description: 島でプレイヤーに信頼できるランクを与える
         parameters: <プレイヤー>

@@ -833,6 +833,7 @@ commands:
           <green>[name] 邀請你</green>
           <green>以合作成員身分加入</green>
           <green>他的[prefix_island]。</green>
+        is-full: <red>你無法再新增合作成員。</red>
       uncoop:
         description: 移除玩家的合作成員權限
         parameters: <player>
@@ -842,7 +843,6 @@ commands:
         you-are-no-longer-a-coop-member: <red>你已不再是 [name] 的[prefix_island]合作成員。</red>
         all-members-logged-off: <red>由於所有[prefix_island]成員都已離線，你已不再是 [name] 的[prefix_island]合作成員。</red>
         success: <aqua>[name] </aqua><green>已不再是你[prefix_island]的合作成員。</green>
-        is-full: <red>你無法再新增合作成員。</red>
       trust:
         description: 將玩家設為你[prefix_island]的信任成員
         parameters: <player>

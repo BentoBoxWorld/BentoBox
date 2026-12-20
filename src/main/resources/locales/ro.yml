@@ -941,6 +941,7 @@ commands:
           <green>[name] v-a invitat</green>
           <green>să se alăture ca membru coop</green>
           <green>insulei lor.</green>
+        is-full: '<red>Nu poți coopta pe nimeni altcineva.</red>'
       uncoop:
         description: eliminați un rang coop de la jucător
         parameters: <player>
@@ -952,7 +953,6 @@ commands:
           <red>Toți membrii insulei s-au deconectat, astfel încât să nu mai fiți</red>
           membru coop al insulei [name].
         success: '<aqua>[name] </aqua><green>nu mai este membru coop al insulei dvs.</green>'
-        is-full: '<red>Nu poți coopta pe nimeni altcineva.</red>'
       trust:
         description: acordă unui jucător rang de încredere pe insula ta
         parameters: <player>
