@@ -245,7 +245,8 @@ public class ObsidianScoopingListener extends FlagListener {
         User user = User.getInstance(player);
         if (getIslands().userIsOnIsland(user.getWorld(), user)) {
             // Check cooldown to prevent lava duplication exploit
-            if (getCooldowns().contains(player.getUniqueId())) {
+            boolean bypassCooldown = canBypassCooldown(user);
+            if (!bypassCooldown && getCooldowns().contains(player.getUniqueId())) {
                 user.sendMessage("protection.flags.OBSIDIAN_SCOOPING.cooldown");
                 return false;
             }
@@ -256,13 +257,27 @@ public class ObsidianScoopingListener extends FlagListener {
                 return false;
             }
             // Add player to cooldown set to prevent rapid scooping
-            getCooldowns().add(player.getUniqueId());
+            if (!bypassCooldown) {
+                getCooldowns().add(player.getUniqueId());
+            }
             e.setCancelled(true);
             Bukkit.getScheduler().runTask(BentoBox.getInstance(), () -> givePlayerLava(user, b, hand));
             return true;
         }
         return false;
 
+    }
+
+    /**
+     * Ops and players with the {@code mod.bypasscooldowns} permission have no cooldown,
+     * the same as for command cooldowns.
+     *
+     * @param user the player scooping
+     * @return true if the cooldown does not apply to this player
+     */
+    private boolean canBypassCooldown(User user) {
+        return user.isOp()
+                || user.hasPermission(getIWM().getPermissionPrefix(user.getWorld()) + "mod.bypasscooldowns");
     }
 
     /**

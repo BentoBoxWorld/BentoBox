@@ -585,6 +585,7 @@ public class Settings implements ConfigObject {
     @ConfigComment("into a lava bucket using the OBSIDIAN_SCOOPING flag. During this cooldown, the player")
     @ConfigComment("cannot scoop another obsidian block. This prevents lava bucket duplication exploits")
     @ConfigComment("caused by rapidly scooping obsidian near water.")
+    @ConfigComment("Ops and players with the [gamemode].mod.bypasscooldowns permission are exempt.")
     @ConfigComment("Minimum value is 1 minute. Default is 1 minute.")
     @ConfigComment("Note: Changes to this value require a server restart to take effect.")
     @ConfigEntry(path = "island.obsidian-scooping-cooldown", since = "3.11.4")
