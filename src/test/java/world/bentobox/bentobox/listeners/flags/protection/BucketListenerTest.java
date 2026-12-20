@@ -10,6 +10,8 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import java.util.Optional;
+
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
@@ -27,6 +29,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import world.bentobox.bentobox.CommonTestSetup;
+import world.bentobox.bentobox.api.addons.GameModeAddon;
+import world.bentobox.bentobox.api.flags.Flag;
 import world.bentobox.bentobox.lists.Flags;
 
 /**
@@ -287,5 +291,43 @@ class BucketListenerTest extends CommonTestSetup {
         when(mockPlayer.getInventory()).thenReturn(inv);
         l.onTropicalFishScooping(e);
         assertFalse(e.isCancelled());
+    }
+
+    /**
+     * Fills a bucket from a block that the game mode guards with a flag of its own.
+     * @param ownAllowed whether that flag allows it; every other flag says the opposite
+     * @return the event after the listener has handled it
+     */
+    private PlayerBucketFillEvent fillFromGameModeBlock(boolean ownAllowed) {
+        Flag own = new Flag.Builder("OWN_BLOCK", Material.GRASS_BLOCK).build();
+        GameModeAddon gameMode = mock(GameModeAddon.class);
+        when(gameMode.getBreakFlag(location)).thenReturn(Optional.of(own));
+        when(iwm.getAddon(any())).thenReturn(Optional.of(gameMode));
+        when(island.isAllowed(any(), any())).thenReturn(!ownAllowed);
+        when(island.isAllowed(any(), eq(own))).thenReturn(ownAllowed);
+        Block block = mock(Block.class);
+        when(block.getLocation()).thenReturn(location);
+        ItemStack item = mock(ItemStack.class);
+        when(item.getType()).thenReturn(Material.POWDER_SNOW_BUCKET);
+        PlayerBucketFillEvent e = new PlayerBucketFillEvent(mockPlayer, block, block, BlockFace.UP, Material.BUCKET, item, EquipmentSlot.HAND);
+        l.onBucketFill(e);
+        return e;
+    }
+
+    /**
+     * The game mode's own flag allows scooping up the block although the bucket flags do not.
+     */
+    @Test
+    void testOnBucketFillGameModeFlagAllows() {
+        assertFalse(fillFromGameModeBlock(true).isCancelled());
+    }
+
+    /**
+     * The game mode's own flag refuses scooping up the block although the bucket flags allow it.
+     */
+    @Test
+    void testOnBucketFillGameModeFlagRefuses() {
+        assertTrue(fillFromGameModeBlock(false).isCancelled());
+        verify(notifier).notify(any(), eq("protection.protected"));
     }
 }
