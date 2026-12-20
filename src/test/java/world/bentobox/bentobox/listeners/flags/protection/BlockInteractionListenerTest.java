@@ -1,7 +1,9 @@
 package world.bentobox.bentobox.listeners.flags.protection;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
@@ -13,14 +15,17 @@ import static org.mockito.Mockito.when;
 import java.util.Arrays;
 import java.util.EnumMap;
 import java.util.Map;
+import java.util.Optional;
 
 import org.bukkit.Material;
 import org.bukkit.Tag;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
+import org.bukkit.block.BrushableBlock;
 import org.bukkit.block.Sign;
 import org.bukkit.event.Event;
 import org.bukkit.event.block.Action;
+import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
@@ -32,6 +37,7 @@ import org.mockito.Mock;
 import org.mockbukkit.mockbukkit.tags.MaterialTagMock;
 
 import world.bentobox.bentobox.CommonTestSetup;
+import world.bentobox.bentobox.api.addons.GameModeAddon;
 import world.bentobox.bentobox.api.flags.Flag;
 import world.bentobox.bentobox.api.flags.Flag.Type;
 import world.bentobox.bentobox.lists.Flags;
@@ -359,4 +365,58 @@ class BlockInteractionListenerTest extends CommonTestSetup {
         verify(notifier, times(2)).notify(any(), eq("protection.protected"));
     }
 
+    /**
+     * Right clicks suspicious sand with a brush.
+     * @return the event after the listener has handled it
+     */
+    private PlayerInteractEvent brush() {
+        when(clickedBlock.getType()).thenReturn(Material.SUSPICIOUS_SAND);
+        BrushableBlock state = mock(BrushableBlock.class);
+        when(clickedBlock.getState()).thenReturn(state);
+        when(item.getType()).thenReturn(Material.BRUSH);
+        PlayerInteractEvent e = new PlayerInteractEvent(mockPlayer, Action.RIGHT_CLICK_BLOCK, item, clickedBlock, BlockFace.EAST, hand);
+        bil.onPlayerInteract(e);
+        return e;
+    }
+
+    /**
+     * Brushing is guarded by BREAK_BLOCKS when the game mode has no flag of its own for the block.
+     */
+    @Test
+    void testOnPlayerInteractBrushUsesBreakBlocks() {
+        assertEquals(Event.Result.DENY, brush().useInteractedBlock());
+        verify(island).isAllowed(any(), eq(Flags.BREAK_BLOCKS));
+    }
+
+    /**
+     * The game mode's own flag allows brushing the block although BREAK_BLOCKS does not.
+     */
+    @Test
+    void testOnPlayerInteractBrushGameModeFlag() {
+        Flag own = new Flag.Builder("OWN_BLOCK", Material.GRASS_BLOCK).build();
+        GameModeAddon gameMode = mock(GameModeAddon.class);
+        when(gameMode.getBreakFlag(location)).thenReturn(Optional.of(own));
+        when(iwm.getAddon(any())).thenReturn(Optional.of(gameMode));
+        when(island.isAllowed(any(), eq(own))).thenReturn(true);
+        assertNotEquals(Event.Result.DENY, brush().useInteractedBlock());
+        verify(island).isAllowed(any(), eq(own));
+        verify(island, never()).isAllowed(any(), eq(Flags.BREAK_BLOCKS));
+    }
+
+    /**
+     * Breaking a chest is still guarded by CHEST when the game mode has no flag of its own for it.
+     */
+    @Test
+    void testOnBlockBreakUsesBlockFlag() {
+        when(clickedBlock.getType()).thenReturn(Material.CHEST);
+        BlockBreakEvent e = new BlockBreakEvent(clickedBlock, mockPlayer);
+        bil.onBlockBreak(e);
+        assertTrue(e.isCancelled());
+        verify(island).isAllowed(any(), eq(Flags.CHEST));
+
+        when(island.isAllowed(any(), eq(Flags.CHEST))).thenReturn(true);
+        e = new BlockBreakEvent(clickedBlock, mockPlayer);
+        bil.onBlockBreak(e);
+        assertFalse(e.isCancelled());
+    }
 }

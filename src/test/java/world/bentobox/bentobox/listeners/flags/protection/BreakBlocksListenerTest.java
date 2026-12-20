@@ -127,10 +127,13 @@ class BreakBlocksListenerTest extends CommonTestSetup {
         }
         // Hitting a block that has a flag for being hit
         when(mockBlock.getLocation()).thenReturn(location);
-        when(mockBlock.getType()).thenReturn(Material.CAKE);
-        PlayerInteractEvent e = new PlayerInteractEvent(mockPlayer, Action.LEFT_CLICK_BLOCK, mockItem, mockBlock, BlockFace.EAST);
-        bbl.onPlayerInteract(e);
-        assertSame(Result.ALLOW, e.useInteractedBlock());
+        for (Material material : new Material[] { Material.CAKE, Material.SPAWNER, Material.TRIAL_SPAWNER,
+                Material.DRAGON_EGG, Material.HOPPER }) {
+            when(mockBlock.getType()).thenReturn(material);
+            PlayerInteractEvent e = new PlayerInteractEvent(mockPlayer, Action.LEFT_CLICK_BLOCK, mockItem, mockBlock, BlockFace.EAST);
+            bbl.onPlayerInteract(e);
+            assertSame(Result.ALLOW, e.useInteractedBlock(), material.name());
+        }
     }
 
     /**
