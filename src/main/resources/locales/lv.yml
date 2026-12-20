@@ -918,6 +918,7 @@ commands:
         you-are-a-coop-member: '<dark_green>Tu esi uzstādīts kā sabiedrotajs spēlētājam [name]</dark_green>'
         success: '<green>Sabiedrotā rangs uzstādīts spēlētājam </green><aqua>[name].</aqua>'
         name-has-invited-you: '<green>[name] ielūdza tevi pievienoties savai salai kā sabiedrotais.</green>'
+        is-full: '<red>Tu nevari pievienot nevienu citu.</red>'
       uncoop:
         description: noņemt spēlētājam sabiedrotā rangu
         parameters: <spēlētājs>
@@ -929,7 +930,6 @@ commands:
           <red>Visi salas spēlētāji ir izgājuši, tā ka tu vairs neesi sabiedrotais</red>
           [name] salā.
         success: '<aqua>[name] </aqua><green>vairs nav sabiedrotais uz tavas salas.</green>'
-        is-full: '<red>Tu nevari pievienot nevienu citu.</red>'
       trust:
         description: uzstādīt spēlētājam uzticams rangu
         parameters: <spēlētājs>

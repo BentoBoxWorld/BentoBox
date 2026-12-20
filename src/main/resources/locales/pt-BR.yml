@@ -917,6 +917,7 @@ commands:
         you-are-a-coop-member: '<dark_green></dark_green><aqua>[name]</aqua><green>te deu o cargo de contribuidor em sua ilha.</green>'
         success: '<green>Você deu a </green><aqua>[name]</aqua><green>o cargo de contribuidor.</green>'
         name-has-invited-you: '<green>Você foi convidado a ser um contribuidor na ilha de [name].</green>'
+        is-full: '<red>Você não pode dar o cargo de contribuidor a mais ninguém.</red>'
       uncoop:
         description: retirar o cargo de contribuidor de um jogador
         parameters: <jogador>
@@ -930,7 +931,6 @@ commands:
           <red>Todos os membros da ilha deslogaram, então você não é mais um</red>
           contribuidor na ilha de [name].
         success: '<aqua>[name] </aqua><green>não é mais um contribuidor de sua ilha.</green>'
-        is-full: '<red>Você não pode dar o cargo de contribuidor a mais ninguém.</red>'
       trust:
         description: dar o cargo de confiável a um jogador em sua ilha
         parameters: <jogador>

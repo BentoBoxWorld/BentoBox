@@ -915,6 +915,7 @@ commands:
         name-has-invited-you: >-
           <green>[name] vas je pozvao da se pridružite kao član zadruge na njihovom</green>
           otoku.
+        is-full: '<red>Ne možete surađivati ​​ni s kim drugim.</red>'
       uncoop:
         description: ukloniti coop čin s igrača
         parameters: <igrač>
@@ -926,7 +927,6 @@ commands:
           <red>Svi članovi otoka su se odjavili tako da više niste član coop-a</red>
           otoka [name].
         success: '<aqua>[name] </aqua><green>više nije član zadruge na vašem otoku.</green>'
-        is-full: '<red>Ne možete surađivati ​​ni s kim drugim.</red>'
       trust:
         description: dajte pouzdanom igraču rang na vašem otoku
         parameters: <igrač>

@@ -955,6 +955,7 @@ commands:
         name-has-invited-you: >-
           <green>[name] heeft je uitgenodigd om lid te worden van een coop-lid van</green>
           hun eiland.
+        is-full: '<red>Je kunt niemand anders opsluiten.</red>'
       uncoop:
         description: een coop-rang van de speler verwijderen
         parameters: <speler>
@@ -966,7 +967,6 @@ commands:
           <red>Alle leden van het eiland hebben zich afgemeld, zodat u niet langer</red>
           een coöperatief lid bent van het eiland van [name].
         success: '<aqua>[name] </aqua><green>is niet langer coop-lid van uw eiland.</green>'
-        is-full: '<red>Je kunt niemand anders opsluiten.</red>'
       trust:
         description: geef een speler een vertrouwde rang op je eiland
         parameters: <speler>

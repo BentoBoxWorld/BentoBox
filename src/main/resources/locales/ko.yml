@@ -857,6 +857,7 @@ commands:
         you-are-a-coop-member: '<dark_green>당신은 </dark_green><aqua>[name]</aqua><green>의 섬의 알바생으로 등록되었습니다.</green>'
         success: '<green>당신은 </green><aqua>[name]을 알바생으로 등록했습니다</aqua>'
         name-has-invited-you: '<green>[name] 이 당신을 자신의 섬에서 알바생으로 등록하고자 합니다.</green>'
+        is-full: '<red>당신은 더이상 알바생을 등록할수 없습니다</red>'
       uncoop:
         description: 플레이어를 알바생에서 짜릅니다
         parameters: <플레이어>
@@ -866,7 +867,6 @@ commands:
         you-are-no-longer-a-coop-member: '<red>당신은 더이상 [name]의 섬의 알바생이 아닙니다</red>'
         all-members-logged-off: '<red>당신이 알바생으로 등록된 섬의 섬원들이 모두 오프라인이 되어 당신은 더이상 알바생이 아닙니다</red>'
         success: '<aqua>[name] </aqua><green>은 더이상 당신의 섬의 알바생이 아닙니다</green>'
-        is-full: '<red>당신은 더이상 알바생을 등록할수 없습니다</red>'
       trust:
         description: 플레이어를 당신의 섬에서 "신뢰되는 유저"등급으로 등록합니다
         parameters: <플레이어>

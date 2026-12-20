@@ -852,6 +852,7 @@ commands:
         you-are-a-coop-member: '<dark_green>你成为了</dark_green><aqua>[name]</aqua><dark_green>的协作者.</dark_green>'
         success: '<aqua>[name]</aqua><green>成为了你的协作者.</green>'
         name-has-invited-you: '<aqua>[name]</aqua><green>邀请你以</green><aqua>协作者</aqua><green>的身份加入团队.</green>'
+        is-full: '<red>你的协作者数量已达上限.</red>'
       uncoop:
         description: 与一位玩家解除协作
         parameters: <玩家>
@@ -863,7 +864,6 @@ commands:
           <red>玩家</red><aqua>[name]</aqua><red>的所有岛屿成员已离线,</red>
           <red>因此你们自动解除了协作关系.</red>
         success: '<aqua>[name]</aqua><green>不再是你的协作者了.</green>'
-        is-full: '<red>你的协作者数量已达上限.</red>'
       trust:
         description: 将一位玩家以可信玩家身份加入团队
         parameters: <玩家>

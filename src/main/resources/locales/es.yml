@@ -937,6 +937,7 @@ commands:
         name-has-invited-you: >-
           <green>[name] te ha invitado a unirte para ser un miembro de la cooperativa</green>
           de su isla.
+        is-full: '<red>No puedes cooperar a nadie más.</red>'
       uncoop:
         description: remueve permisos de un jugador
         parameters: <jugador>
@@ -948,7 +949,6 @@ commands:
           <red>Todos los miembros de la isla se desconectaron, ya no tienes</red>
           permisos en la isla de [name]
         success: '<aqua>[name] </aqua><green>ya no es un miembro de la cooperativa de su isla.</green>'
-        is-full: '<red>No puedes cooperar a nadie más.</red>'
       trust:
         description: dar a un jugador un rango de confianza en tu isla
         parameters: <player>

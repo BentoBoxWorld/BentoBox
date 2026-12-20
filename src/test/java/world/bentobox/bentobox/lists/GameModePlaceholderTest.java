@@ -29,6 +29,7 @@ import world.bentobox.bentobox.TestWorldSettings;
 import world.bentobox.bentobox.api.addons.GameModeAddon;
 import world.bentobox.bentobox.api.configuration.WorldSettings;
 import world.bentobox.bentobox.api.user.User;
+import world.bentobox.bentobox.database.objects.Island;
 import world.bentobox.bentobox.managers.PlayersManager;
 import world.bentobox.bentobox.managers.RanksManager;
 
@@ -295,5 +296,34 @@ class GameModePlaceholderTest extends CommonTestSetup {
                 GameModePlaceholder.WORLD_FRIENDLY_NAME.getReplacer().onReplace(addon, user, island));
         assertEquals("0", GameModePlaceholder.WORLD_ISLANDS.getReplacer().onReplace(addon, user, island));
 
+    }
+
+    /**
+     * The visited island's home limit is shown, not the limit of the player's own island (#3162).
+     */
+    @Test
+    void testVisitedIslandMaxHomes() {
+        Island visited = mock(Island.class);
+        when(visited.getMaxHomes()).thenReturn(7);
+        when(island.getMaxHomes()).thenReturn(3);
+        when(im.getIslandAt(any())).thenReturn(Optional.of(visited));
+
+        assertEquals("7", GameModePlaceholder.VISITED_ISLAND_MAX_HOMES.getReplacer().onReplace(addon, user, island));
+        // The player does not need an island of their own
+        assertEquals("7", GameModePlaceholder.VISITED_ISLAND_MAX_HOMES.getReplacer().onReplace(addon, user, null));
+    }
+
+    /**
+     * Without an island-specific limit, the visited island's world default is shown (#3162).
+     */
+    @Test
+    void testVisitedIslandMaxHomesWorldDefault() {
+        Island visited = mock(Island.class);
+        when(visited.getMaxHomes()).thenReturn(null);
+        when(visited.getWorld()).thenReturn(world);
+        when(iwm.getMaxHomes(world)).thenReturn(5);
+        when(im.getIslandAt(any())).thenReturn(Optional.of(visited));
+
+        assertEquals("5", GameModePlaceholder.VISITED_ISLAND_MAX_HOMES.getReplacer().onReplace(addon, user, null));
     }
 }

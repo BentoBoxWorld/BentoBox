@@ -926,6 +926,7 @@ commands:
         name-has-invited-you: >-
           <green>[name] telah mengundang Anda untuk bergabung sebagai anggota</green>
           koperasi di pulau mereka.
+        is-full: '<red>Anda tidak dapat bekerja sama dengan orang lain.</red>'
       uncoop:
         description: menghapus peringkat koperasi dari pemain
         parameters: <pemain>
@@ -937,7 +938,6 @@ commands:
           <red>Semua anggota pulau keluar sehingga Anda tidak lagi menjadi anggota</red>
           koperasi di pulau [name].
         success: '<aqua>[name] </aqua><green>tidak lagi menjadi anggota koperasi di pulau Anda.</green>'
-        is-full: '<red>Anda tidak dapat bekerja sama dengan orang lain.</red>'
       trust:
         description: berikan peringkat tepercaya kepada pemain di pulau Anda
         parameters: <pemain>

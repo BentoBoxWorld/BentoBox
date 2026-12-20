@@ -853,6 +853,7 @@ commands:
         you-are-a-coop-member: '<dark_green>您與 [name] 成為協作關係</dark_green>'
         success: '<green>成功！ </green><aqua>[name] </aqua><green>成為了您的協作者。</green>'
         name-has-invited-you: '<green>[name] 邀請您與他建立協作關系。</green>'
+        is-full: '<red>您的協作者名額已經滿了！</red>'
       uncoop:
         description: 移除與玩家的協作關係
         parameters: <player>
@@ -862,7 +863,6 @@ commands:
         you-are-no-longer-a-coop-member: '<red>您已經不再是 [name] 的島嶼的協作者了</red>'
         all-members-logged-off: '<red>由於 [name] 的島嶼的所有成員都已經下線, 所以您已經不再是其島嶼的協作者了</red>'
         success: '<aqua>[name] </aqua><green>不再是您的協作者了。</green>'
-        is-full: '<red>您的協作者名額已經滿了！</red>'
       trust:
         description: 賜予您島上的玩家信任者頭銜
         parameters: <player>

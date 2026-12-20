@@ -951,6 +951,7 @@ commands:
         you-are-a-coop-member: '<dark_green>Sei stato reso coop da [name]</dark_green>'
         success: '<green>Sei in coop con </green><aqua>[name].</aqua>'
         name-has-invited-you: '<green>[name] ti ha invitato a giocare in coop nella sua isola.</green>'
+        is-full: '<red>Non puoi invitare nessun altro.</red>'
       uncoop:
         description: elimina il rango coop da un player
         parameters: <giocatore>
@@ -962,7 +963,6 @@ commands:
           <red>Tutti i membri dell'isola sono offline quindi non possiedi più il</red>
           rango coop nell'isola di [name]
         success: '<aqua>[name] </aqua><green>non è più un membro coop della tua isola.</green>'
-        is-full: '<red>Non puoi invitare nessun altro.</red>'
       trust:
         description: dai ad un player il rango trusted nella tua isola
         parameters: <giocatore>

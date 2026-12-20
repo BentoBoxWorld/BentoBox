@@ -813,6 +813,7 @@ commands:
           <green>[name] t'invite</green>
           <green>à rejoindre [prefix_their-island]</green>
           <green>en tant que coop.</green>
+        is-full: '<red>Tu ne peux plus ajouter personne en coop.</red>'
       uncoop:
         description: 'retire le rang coop d''un joueur'
         parameters: <joueur>
@@ -822,7 +823,6 @@ commands:
         you-are-no-longer-a-coop-member: '<red>Tu n''es plus coop sur [prefix_the-island] de [name].</red>'
         all-members-logged-off: '<red>Tous les membres de [prefix_the-island] se sont déconnectés, tu n''es donc plus coop sur [prefix_the-island] de [name].</red>'
         success: '<aqua>[name] </aqua><green>n''est plus coop sur [prefix_your-island].</green>'
-        is-full: '<red>Tu ne peux plus ajouter personne en coop.</red>'
       trust:
         description: 'ajoute un joueur de confiance sur [prefix_your-island]'
         parameters: <joueur>

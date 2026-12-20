@@ -558,4 +558,33 @@ class IslandTeamInviteAcceptCommandTest extends RanksManagerTestSetup {
         verify(mockPlayer, never()).setTotalExperience(0);
     }
 
+    /**
+     * An island already at its trust limit cannot gain another by invite.
+     */
+    @Test
+    void testAcceptTrustInviteIslandFull() {
+        Island inviteIsland = mockInviteIsland(RanksManager.VISITOR_RANK);
+        when(inviteIsland.getMemberSet(RanksManager.TRUSTED_RANK, false)).thenReturn(ImmutableSet.of(notUUID));
+        when(im.getMaxMembers(inviteIsland, RanksManager.TRUSTED_RANK)).thenReturn(1);
+
+        c.acceptTrustInvite(user, invite);
+
+        verify(user).sendMessage("commands.island.team.trust.is-full");
+        verify(inviteIsland, never()).setRank(any(User.class), anyInt());
+    }
+
+    /**
+     * An island already at its coop limit cannot gain another by invite.
+     */
+    @Test
+    void testAcceptCoopInviteIslandFull() {
+        Island inviteIsland = mockInviteIsland(RanksManager.VISITOR_RANK);
+        when(inviteIsland.getMemberSet(RanksManager.COOP_RANK, false)).thenReturn(ImmutableSet.of(notUUID));
+        when(im.getMaxMembers(inviteIsland, RanksManager.COOP_RANK)).thenReturn(1);
+
+        c.acceptCoopInvite(user, invite);
+
+        verify(user).sendMessage("commands.island.team.coop.is-full");
+        verify(inviteIsland, never()).setRank(any(User.class), anyInt());
+    }
 }

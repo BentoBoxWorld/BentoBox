@@ -904,6 +904,7 @@ commands:
         you-are-a-coop-member: '<light_purple>[name] </light_purple><aqua>seni işçi olarak adanasına aldı!</aqua>'
         success: '<light_purple>[name] </light_purple><blue>işçi olarak ekledin.</blue>'
         name-has-invited-you: '<light_purple>[name] </light_purple><gold>adanda işçi olarak çalışman için istek yolladı.</gold>'
+        is-full: '<red>Başkasını kooperatif üyesi yapamazsınız.</red>'
       uncoop:
         description: İşçiyi adandan çıkar
         parameters: <player>
@@ -915,7 +916,6 @@ commands:
           <dark_red>Tum ada oyuncuları cevrımdısı. Isci yetkin </dark_red><yellow>[name]</yellow><dark_red>adasından</dark_red>
           alındı!
         success: '<light_purple>[name] </light_purple><green>artık adanda işçi değil!</green>'
-        is-full: '<red>Başkasını kooperatif üyesi yapamazsınız.</red>'
       trust:
         description: Adana arkadas ekle
         parameters: <player>

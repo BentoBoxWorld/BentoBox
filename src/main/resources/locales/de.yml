@@ -955,6 +955,7 @@ commands:
           <green>[name] hat Sie eingeladen,</green>
           <green>als Coop-Mitglied</green>
           <green>ihrer Insel beizutreten.</green>
+        is-full: '<red>Sie können niemanden einbinden.</red>'
       uncoop:
         description: Einen Coop-Rang von einem Spieler entfernen
         parameters: <spieler>
@@ -966,7 +967,6 @@ commands:
           <red>Alle Inselmitglieder haben sich ausgeloggt, so dass du kein</red>
           Coop-Mitglied mehr auf der Insel von [name] bist
         success: '<aqua>[name]</aqua><green>ist nicht länger ein Coop-Mitglied deiner Insel.</green>'
-        is-full: '<red>Sie können niemanden einbinden.</red>'
       trust:
         description: Gib einem Spieler einen vertrauenswürdigen Rang auf deiner Insel
         parameters: <spieler>
