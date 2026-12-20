@@ -125,7 +125,7 @@ commands:
         BentoBox.  
 
         <aqua>Depois execute uma purgação.</aqua>
-      purge-in-progress: '<red>Exclusão em progresso. Use </red><aqua>/[label] purge stop </aqua><red>para cancelar.</red>'
+      purge-in-progress: '<red>Exclusão em progresso. Aguarde até terminar.</red>'
       scanning: >-
         <green>Escaneando ilhas no banco de dados. Isso pode levar um tempo,</green>
         dependendo de quantas você tem...
@@ -863,7 +863,7 @@ commands:
             description: '<green>Clique para alternar ranks</green>'
           invitation: Convite
           invite:
-            name: Convide o jogador [player]
+            name: 'Convide o jogador'
             description: |-
               <green>Os jogadores devem estar no</green>
               <green>mesmo mundo que você para</green>
@@ -1687,12 +1687,10 @@ protection:
         <green>Transformando obsidiana de volta em lava. Seja cuidadoso da próxima</green>
         vez!
       cooldown: '<red>Deve esperar antes de recolher outro bloco de obsidiana.</red>'
-      obsidian-nearby: >-
+      obsidian-nearby: '<red>Existem blocos de obsidiana num raio de [radius] blocos desta obsidiana. Não pode recolhê-la como lava.</red>'
       lavaTip: |-
         <gold>Recolhe isso com um balde</gold>
         <gold>como lava novamente se precisar!</gold>
-        <red>Existem blocos de obsidiana próximos, você não pode transformar este</red>
-        bloco em lava. ([radius])
     OFFLINE_GROWTH:
       description: |-
         <green>Quando desativados, as plantas</green>

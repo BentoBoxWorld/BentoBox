@@ -115,7 +115,7 @@ commands:
         Config.yml.
 
         <aqua>Pak spusťte očištění.</aqua>
-      purge-in-progress: '<red>Probíhá čištění. Použij </red><yellow>purge stop </yellow><red>k zastavení</red>'
+      purge-in-progress: '<red>Probíhá čištění. Počkejte, až skončí.</red>'
       scanning: >-
         <green>Skenování ostrovů v databázi. To může chvíli trvat v závislosti na</green>
         tom, kolik jich máte ...
@@ -272,8 +272,8 @@ commands:
     register:
       parameters: <Player>
       description: registrovat hráče na nevlastněný ostrov, na kterém se nacházíš
-      registered-island: '<green>Hráč registrován na ostrov [xyz].</green>'
-      reserved-island: '<green>Ostrov [xyz] rezervován pro hráče.</green>'
+      registered-island: '<green>Hráč [name] registrován na ostrov [xyz].</green>'
+      reserved-island: '<green>Ostrov [xyz] rezervován pro hráče [name].</green>'
       already-owned: '<red>Ostrov je již vlastněn jiným hráčem!</red>'
       no-island-here: '<red>Zde není žádný ostrov. Potvrď jeho vytvoření.</red>'
       in-deletion: '<gold>Tento ostrov čeká na smazání. Jeho registrace smazání zruší.
@@ -289,7 +289,7 @@ commands:
     unregister:
       parameters: <vlastník> [x,y,z]
       description: odregistrovat vlastníka z ostrova, ale zachovat bloky ostrova
-      unregistered-island: '<green>Hráč odregistrován z ostrova [xyz].</green>'
+      unregistered-island: '<green>Hráč [name] odregistrován z ostrova [xyz].</green>'
       errors:
         unknown-island-location: '<red>Neznámé [prefix_island] Umístění</red>'
         specify-island-location: '<red>Určete [prefix_island] Umístění ve formátu X, Y, Z</red>'
@@ -485,7 +485,7 @@ commands:
       rename:
         parameters: <Název Blueprint> <Nové jméno>
         description: přejmenovat předlohu
-        success: '<green>Předloha </green><aqua>[old] </aqua><green>byla úspěšně přejmenována na </green><aqua>[name]</aqua><green>.</green>'
+        success: '<green>Předloha </green><aqua>[old] </aqua><green>byla úspěšně přejmenována na </green><aqua>[display]</aqua><green>. Název souboru je nyní </green><aqua>[name]</aqua><green>.</green>'
         pick-different-name: >-
           <red>Prosím, zvol jméno předlohy, které se liší od aktuálního jména</red>
           předlohy.

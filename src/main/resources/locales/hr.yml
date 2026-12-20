@@ -119,9 +119,7 @@ commands:
         config.yml.  
 
         <aqua>Zatim pokrenite brisanje.</aqua>
-      purge-in-progress: >-
-        <red>Čišćenje u tijeku. Koristite </red><aqua>/[label] zaustavljanje čišćenja </aqua><red>za</red>
-        poništavanje.
+      purge-in-progress: '<red>Čišćenje je u tijeku. Pričekajte da završi.</red>'
       scanning: >-
         <green>Skandiramo otoke u bazi podataka. Ovo može potrajati, ovisno o tome</green>
         koliko ih imaš...
@@ -807,7 +805,7 @@ commands:
     sethome:
       description: postavite svoju kućnu točku teleporta
       must-be-on-your-island: '<red>Morate biti na svom otoku da biste se vratili kući!</red>'
-      too-many-homes: '<red>Nije moguće postaviti - vaš otok ima najveći broj domova (broj).</red>'
+      too-many-homes: '<red>Nije moguće postaviti - vaš otok ima najveći broj domova ([number]).</red>'
       home-set: '<gold>Vaš dom na otoku postavljen je na vašu trenutnu lokaciju.</gold>'
       homes-are: '<gold>Kuće na otoku su:</gold>'
       home-list-syntax: '<gold>[name]</gold>'
@@ -1671,12 +1669,10 @@ protection:
         <green>unutar radijusa od 2 bloka.</green>
       scooping: '<green>Pretvaranje opsidijana natrag u lavu. Budite oprezni sljedeći put!</green>'
       cooldown: '<red>Morate pričekati prije nego što možete pokupiti još jedan blok opsidijana.</red>'
-      obsidian-nearby: >-
+      obsidian-nearby: '<red>U krugu od [radius] blokova oko ovog opsidijana ima još opsidijana. Ne možete ga zagrabiti u lavu.</red>'
       lavaTip: |-
         <gold>Skupi ovo vedrom</gold>
         <gold>kao lava ponovo ako vam treba!</gold>
-        <red>U blizini su blokovi od opsidijana, ne možete zagrabiti ovaj blok u</red>
-        lavu. ([radius])
     OFFLINE_GROWTH:
       description: |-
         <green>Kada je onemogućeno, biljke</green>

@@ -114,7 +114,7 @@ commands:
         <aqua>Розгляньте плагін Regionerator для видалення чанків світу</aqua>
         <aqua>та встановіть keep-previous-island-on-reset: true у config.yml BentoBox.</aqua>
         <aqua>Потім запустіть очистку.</aqua>
-      purge-in-progress: '<red>Триває очищення. Використайте </red><aqua>/[label] purge stop </aqua><red>щоб скасувати.</red>'
+      purge-in-progress: '<red>Триває очищення. Дочекайтеся його завершення.</red>'
       scanning: '<green>Сканування [prefix_Islands] у базі даних. Це може зайняти певний час...</green>'
       scanning-in-progress: '<red>Виконується сканування, зачекайте</red>'
       none-found: '<red>Не знайдено [prefix_Islands] для очищення.</red>'

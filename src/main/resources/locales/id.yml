@@ -120,9 +120,7 @@ commands:
         BentoBox.  
 
         <aqua>Lalu jalankan purge.</aqua>
-      purge-in-progress: >-
-        <red>Pembersihan sedang berlangsung. Gunakan </red><aqua>/[label] purge stop </aqua><red></red>
-        untuk membatalkan.
+      purge-in-progress: '<red>Pembersihan sedang berlangsung. Harap tunggu hingga selesai.</red>'
       scanning: >-
         <green>Memindai pulau-pulau di basis data. Ini mungkin memakan waktu</green>
         tergantung pada berapa banyak yang Anda miliki...
@@ -1296,7 +1294,7 @@ protection:
       hint: Interaksi pot bunga dinonaktifkan
     GRINDSTONE:
       name: Batu Penggilingan
-      description: Alihkan penggunaan [Toggle use]
+      description: 'Alihkan penggunaan'
       hint: Akses grindstone dinonaktifkan
     SHULKER_BOX:
       name: Kotak Shulker
@@ -1458,9 +1456,9 @@ protection:
       island: pulau [name].
       name: Masuk/Keluar pesan
       now-entering: '<green>Sekarang masuk </green><aqua>[name]</aqua><green>.</green>'
-      now-entering-your-island: '<green>Sekarang memasuki pulau Anda.</green>'
+      now-entering-your-island: '<green>Sekarang memasuki pulau Anda: </green><aqua>[name]</aqua>'
       now-leaving: '<green>Sekarang meninggalkan </green><aqua>[name]</aqua><green>.</green>'
-      now-leaving-your-island: '<green>Sekarang tinggalkan pulau Anda.</green>'
+      now-leaving-your-island: '<green>Sekarang meninggalkan pulau Anda: </green><aqua>[name]</aqua>'
     EXPERIENCE_BOTTLE_THROWING:
       name: Melempar botol pengalaman
       description: Beralih melempar botol pengalaman.
@@ -1687,12 +1685,10 @@ protection:
         <green>dalam radius 2 blok.</green>
       scooping: '<green>Mengubah obsidian kembali menjadi lava. Lain kali hati-hati!</green>'
       cooldown: '<red>Anda harus menunggu sebelum mengambil blok obsidian lagi.</red>'
-      obsidian-nearby: >-
+      obsidian-nearby: '<red>Ada blok obsidian dalam radius [radius] blok dari obsidian ini. Anda tidak dapat mengambilnya sebagai lava.</red>'
       lavaTip: |-
         <gold>Ambil ini dengan ember</gold>
         <gold>sebagai lava lagi jika Anda membutuhkannya!</gold>
-        <red>Ada blok obsidian di dekatnya, Anda tidak dapat memasukkan blok ini</red>
-        ke dalam lava. ([radius])
     OFFLINE_GROWTH:
       description: |-
         <green>Saat dinonaktifkan, tanaman</green>

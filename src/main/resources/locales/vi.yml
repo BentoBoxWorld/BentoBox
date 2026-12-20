@@ -27,7 +27,7 @@ general:
   beta: '<light_purple><bold>Lệnh này là trong phiên bản beta. Hãy chắc chắn rằng bạn có bản sao lưu!</bold></light_purple>'
   errors:
     command-cancelled: '<red>Lệnh đã bị hủy.</red>'
-    no-permission: '<red>Bạn không có quyền dùng lệnh này</red>'
+    no-permission: '<red>Bạn không có quyền dùng lệnh này (</red><gray>[permission]</gray><red>).</red>'
     insufficient-rank: '<red>Rank của bạn chưa đủ cao! (</red><gray>[rank]</gray><red>)</red>'
     use-in-game: '<red>Lệnh này chỉ dùng được trong game.</red>'
     use-in-console: '<red>Lệnh này chỉ có sẵn trong bảng điều khiển.</red>'
@@ -116,9 +116,7 @@ commands:
         BentoBox.  
 
         <aqua>Sau đó, chạy một lệnh xóa.</aqua>
-      purge-in-progress: >-
-        <red>Quá trình xóa đang được thực thi. Dùng </red><aqua>/[label] purge stop </aqua><red>để</red>
-        hủy.
+      purge-in-progress: '<red>Quá trình xóa đang được thực thi. Vui lòng chờ đến khi hoàn tất.</red>'
       scanning: >-
         <green>Đang quét đảo trong cơ sở dữ liệu. Điều này có thể mất một thời gian</green>
         tùy thuộc vào số lượng bạn có...
@@ -493,7 +491,7 @@ commands:
       rename:
         parameters: <blueprint name> <tên mới>
         description: đặt tên lại một bản thiết kế
-        success: '<green>Bản thiết kế </green><aqua>[old] </aqua><green>đã được đổi tên thành </green><aqua>[name]</aqua><green>.</green>'
+        success: '<green>Bản thiết kế </green><aqua>[old] </aqua><green>đã được đổi tên thành </green><aqua>[display]</aqua><green>. Tên tệp hiện là </green><aqua>[name]</aqua><green>.</green>'
         pick-different-name: '<red>Vui lòng chỉ định một tên khác với tên hiện tại của bản thiết kế.</red>'
       management:
         back: Trở lại
@@ -845,7 +843,7 @@ commands:
             description: '<green>Nhấn để xoay vòng thứ hạng</green>'
           invitation: Thư mời
           invite:
-            name: Mời người chơi [player]
+            name: 'Mời người chơi'
             description: |-
               <green>Người chơi phải ở trong cùng</green>
               <green>thế giới với bạn để được</green>
@@ -1147,7 +1145,7 @@ protection:
       hint: Đã tắt dùng giá treo giáp
     AXOLOTL_SCOOPING:
       name: Scoop Axolotl
-      description: Cho phép múc axolotl bằng cách sử dụng [bucket]
+      description: 'Cho phép múc axolotl bằng xô'
       hint: Tắt tính năng vớt Axolotl
     BEACON:
       description: Bật/Tắt tương tác
