@@ -699,6 +699,27 @@ class BlueprintsManagerTest extends CommonTestSetup {
         verify(plugin).logError(org.mockito.ArgumentMatchers.contains("uses blueprint 'bedrock' for THE_END"));
     }
 
+    /**
+     * Blueprints can be in either format, so a missing one must be reported under both names.
+     */
+    @Test
+    void testLoadBlueprintBundlesMissingBlueprintNamesBothFormats() throws IOException {
+        loadBundleWithMissingEndBlueprint(true);
+        verify(plugin).logError(org.mockito.ArgumentMatchers.contains("There is no bedrock.blueprint or bedrock.blu in "));
+    }
+
+    /**
+     * A blueprint that is there but broken must not be reported as missing.
+     */
+    @Test
+    void testLoadBlueprintBundlesReportsUnreadableLegacyBlueprint() throws IOException {
+        blueprintsFolder.mkdirs();
+        File broken = new File(blueprintsFolder, "bedrock" + BlueprintsManager.LEGACY_BLUEPRINT_SUFFIX);
+        Files.writeString(broken.toPath(), "not a zip");
+        loadBundleWithMissingEndBlueprint(true);
+        verify(plugin).logError(org.mockito.ArgumentMatchers.contains(broken + " exists but could not be read"));
+    }
+
     @Test
     void testLoadBlueprintBundlesDuplicateUniqueId() throws IOException {
         blueprintsFolder.mkdirs();
