@@ -65,7 +65,7 @@ public class BlueprintsManager {
     public static final String BLUEPRINT_SUFFIX = ".blueprint";
     /**
      * Legacy blueprint suffix for backward compatibility with zipped .blu files.
-     * @since 3.2.0
+     * @since 3.14.0
      */
     public static final String LEGACY_BLUEPRINT_SUFFIX = ".blu";
     public static final String DEFAULT_BUNDLE_NAME = "default";
@@ -293,10 +293,30 @@ public class BlueprintsManager {
             } else if (!loaded.containsKey(bpName) && isPasted(addon, env)) {
                 // A blueprint for a dimension the game mode never pastes into does no harm
                 plugin.logError(gameMode + BLUEPRINT_BUNDLE + bb.getUniqueId() + "' uses blueprint '" + bpName
-                        + FOR + env + ", but it did not load. Check that "
-                        + new File(getBlueprintsFolder(addon), bpName + BLUEPRINT_SUFFIX) + " exists and is not corrupted.");
+                        + FOR + env + ", but it did not load. " + explainNotLoaded(addon, bpName));
             }
         }
+    }
+
+    /**
+     * Explains why a blueprint is not loaded and what to do about it. A blueprint can be
+     * stored in the current or the legacy format, so both files are considered.
+     *
+     * @param addon the game mode the blueprint belongs to
+     * @param bpName the name of the blueprint, without a suffix
+     * @return text naming the file that is broken, or the files that are missing
+     */
+    private String explainNotLoaded(@NonNull GameModeAddon addon, String bpName) {
+        File folder = getBlueprintsFolder(addon);
+        // Same order of preference as when loading
+        for (String suffix : List.of(BLUEPRINT_SUFFIX, LEGACY_BLUEPRINT_SUFFIX)) {
+            File file = new File(folder, bpName + suffix);
+            if (file.exists()) {
+                return file + " exists but could not be read. It may be corrupted; see the earlier errors.";
+            }
+        }
+        return "There is no " + bpName + BLUEPRINT_SUFFIX + " or " + bpName + LEGACY_BLUEPRINT_SUFFIX + " in " + folder
+                + ". If it is a default blueprint, restore it from the " + addon.getDescription().getName() + " jar.";
     }
 
     /**
@@ -600,8 +620,8 @@ public class BlueprintsManager {
             plugin.logError(gameMode + BLUEPRINT_BUNDLE + name + "' points at overworld blueprint '"
                     + bb.getBlueprint(World.Environment.NORMAL) + "', which is not loaded. Trying 'island' instead.");
             if (bp == null) {
-                plugin.logError("There is no 'island' blueprint either, so the island will be empty. Check that "
-                        + new File(getBlueprintsFolder(addon), "island" + BLUEPRINT_SUFFIX) + " exists.");
+                plugin.logError("There is no 'island' blueprint either, so the island will be empty. "
+                        + explainNotLoaded(addon, "island"));
             }
         }
         // Paste
