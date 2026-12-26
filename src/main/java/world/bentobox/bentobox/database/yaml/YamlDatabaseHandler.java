@@ -357,7 +357,7 @@ public class YamlDatabaseHandler<T> extends AbstractDatabaseHandler<T> {
 
     /**
      * @param instance the object to write
-     * @param forceSync true to write on the calling thread instead of scheduling the write
+     * @param forceSync true to write on the calling thread instead of queuing the write
      * @return CompletableFuture that will be true if object is saved successfully
      */
     private CompletableFuture<Boolean> save(T instance, boolean forceSync) throws IllegalAccessException, InvocationTargetException, IntrospectionException {
@@ -371,27 +371,19 @@ public class YamlDatabaseHandler<T> extends AbstractDatabaseHandler<T> {
             plugin.logError("This class is not a DataObject: " + instance.getClass().getName());
             return CompletableFuture.completedFuture(false);
         }
-        if (forceSync || plugin.isShutdown()) {
-            try {
-                processFile(completableFuture, instance);
-            } catch (IllegalAccessException | InvocationTargetException | IntrospectionException e) {
-                completableFuture.complete(false);
-                plugin.logStacktrace(e);
-            }
-        } else {
-            Bukkit.getScheduler().runTaskAsynchronously(plugin, ()-> {
-                try {
-                    processFile(completableFuture, instance);
-                } catch (IllegalAccessException | InvocationTargetException | IntrospectionException e) {
-                    completableFuture.complete(false);
-                    plugin.logStacktrace(e);
-                }
-            });
+        // Serialize on the calling thread. The instance is live, so reading its maps and collections from
+        // another thread while they are being changed can throw a ConcurrentModificationException and lose
+        // the save. Only the resulting string is handed to the async queue.
+        try {
+            processFile(completableFuture, instance, forceSync);
+        } catch (IllegalAccessException | InvocationTargetException | IntrospectionException | RuntimeException e) {
+            completableFuture.complete(false);
+            plugin.logStacktrace(e);
         }
         return completableFuture;
     }
 
-    private void processFile(CompletableFuture<Boolean> completableFuture, T instance) throws IntrospectionException, IllegalAccessException, InvocationTargetException {
+    private void processFile(CompletableFuture<Boolean> completableFuture, T instance, boolean forceSync) throws IntrospectionException, IllegalAccessException, InvocationTargetException {
         // This is the Yaml Configuration that will be used and saved at the end
         YamlConfiguration config = new YamlConfiguration();
 
@@ -441,7 +433,7 @@ public class YamlDatabaseHandler<T> extends AbstractDatabaseHandler<T> {
         yamlComments.forEach(config::setComments);
 
         // Save
-        save(completableFuture, filename, config.saveToString(), path);
+        save(completableFuture, filename, config.saveToString(), path, forceSync);
     }
 
     /**
@@ -516,13 +508,13 @@ public class YamlDatabaseHandler<T> extends AbstractDatabaseHandler<T> {
         }
     }
 
-    private void save(CompletableFuture<Boolean> completableFuture, String name, String data, String path) {
-        if (plugin.isEnabled()) {
+    private void save(CompletableFuture<Boolean> completableFuture, String name, String data, String path, boolean forceSync) {
+        if (!forceSync && plugin.isEnabled()) {
             // Async
             processQueue.add(() -> completableFuture.complete(
                     ((YamlDatabaseConnector)databaseConnector).saveYamlFile(data, path, name)));
         } else {
-            // Sync for shutdown
+            // Sync for shutdown, or when requested
             completableFuture.complete(
                     ((YamlDatabaseConnector)databaseConnector).saveYamlFile(data, path, name));
         }
