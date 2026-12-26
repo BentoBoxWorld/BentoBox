@@ -2093,6 +2093,6 @@ prompts:
 successfully-loaded: >-
   <gold>  ____             _        ____ </gold><gold> |  _ \           | |      |  _</gold>
   \             <gray>由</gray><green>tastybento</green><gray>和</gray><green>Poslovitch</green><gray>构建 </gray><gold> | |_) | ___ _ __ | |_ ___</gold>
-  | |_) | _____  __  <gray>2017 - 2024 </gray><gold> |  _ < / _ \ '_ \| __/ _ \|  _ < / _ \ \/</gold>
+  | |_) | _____  __  <gray>2017 - 2027 </gray><gold> |  _ < / _ \ '_ \| __/ _ \|  _ < / _ \ \/</gold>
   / <gold> | |_) |  __/ | | | || (_) | |_) | (_) >  <   </gold><aqua>v</aqua><yellow>[version] </yellow><gold> |____/</gold>
   \___|_| |_|\__\___/|____/ \___/_/\_\  <dark_gray>加载用时 </dark_gray><yellow>[time]</yellow><dark_gray>毫秒.</dark_gray>

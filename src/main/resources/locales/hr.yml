@@ -2311,7 +2311,7 @@ prompts:
     out-of-range: '<red>Unesite broj od [min] do [max].</red>'
 successfully-loaded: >
   <gold>____ _ ____ </gold><gold>| _ \ | | | _ \ </gold><gray>od </gray><green>tastybento </green><gray>i </gray><green>Poslovitch </green><gold>|</gold>
-  |_) | ___ _ __ | |_ ___ | |_) | _____ __ <gray>2017. - 2023 </gray><gold>| _ < / _ \ '_ \|</gold>
+  |_) | ___ _ __ | |_ ___ | |_) | _____ __ <gray>2017. - 2027 </gray><gold>| _ < / _ \ '_ \|</gold>
   __/ _ \| _ < / _ \ \/ / <gold>| |_) | __/ | | | || (_) | |_) | (_) > < </gold><aqua>v</aqua><yellow></yellow>
   [version] <gold>|____/ \___|_| |_|\__\___/|____/ \___/_/\_\ </gold><dark_gray>Učitano za </dark_gray><yellow></yellow>
   [time]<dark_gray>ms.</dark_gray>
