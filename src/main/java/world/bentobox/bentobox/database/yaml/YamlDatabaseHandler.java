@@ -514,9 +514,9 @@ public class YamlDatabaseHandler<T> extends AbstractDatabaseHandler<T> {
             processQueue.add(() -> completableFuture.complete(
                     ((YamlDatabaseConnector)databaseConnector).saveYamlFile(data, path, name)));
         } else {
-            // Sync for shutdown, or when requested
-            completableFuture.complete(
-                    ((YamlDatabaseConnector)databaseConnector).saveYamlFile(data, path, name));
+            // Sync for shutdown, or when requested, after anything already queued
+            writeNow(() -> completableFuture.complete(
+                    ((YamlDatabaseConnector)databaseConnector).saveYamlFile(data, path, name)));
         }
     }
 

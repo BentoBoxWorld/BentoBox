@@ -149,8 +149,8 @@ public class JSONDatabaseHandler<T> extends AbstractJSONDatabaseHandler<T> {
             // Async
             processQueue.add(() -> store(completableFuture, toStore, file, tableFolder, backupTableFolder, fileName, true));
         } else {
-            // Sync
-            store(completableFuture, toStore, file, tableFolder, backupTableFolder, fileName, false);
+            // Sync, after anything already queued
+            writeNow(() -> store(completableFuture, toStore, file, tableFolder, backupTableFolder, fileName, false));
         }
         return completableFuture;
     }
@@ -190,7 +190,7 @@ public class JSONDatabaseHandler<T> extends AbstractJSONDatabaseHandler<T> {
         if (plugin.isEnabled()) {
             processQueue.add(() -> delete(uniqueId));
         } else {
-            delete(uniqueId);
+            writeNow(() -> delete(uniqueId));
         }
     }
 
