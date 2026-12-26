@@ -9,6 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
@@ -622,6 +623,62 @@ class YamlDatabaseHandlerTest extends CommonTestSetup {
         CompletableFuture<Boolean> result = handler.saveObject(obj);
         assertTrue(result.join());
         verify(connector).saveYamlFile(anyString(), anyString(), eq("coll-save"));
+    }
+
+    /**
+     * The object must be serialized before saveObject returns. If it is read later on another thread, changes
+     * made in the meantime can cause a ConcurrentModificationException and the save is lost.
+     */
+    @Test
+    void testSaveObjectSerializesOnCallingThread() throws Exception {
+        when(plugin.isEnabled()).thenReturn(true);
+        when(connector.saveYamlFile(anyString(), anyString(), anyString())).thenReturn(true);
+        YamlDatabaseHandler<TestDataObject> queued = new YamlDatabaseHandler<>(plugin, TestDataObject.class, connector);
+        TestDataObject obj = new TestDataObject();
+        obj.setUniqueId("snapshot");
+        obj.getScores().put("before", 1);
+
+        CompletableFuture<Boolean> result = queued.saveObject(obj);
+        obj.getScores().put("after", 2);
+
+        // The write itself is still queued
+        assertFalse(result.isDone());
+        verify(connector, never()).saveYamlFile(anyString(), anyString(), anyString());
+        queued.flush();
+        assertTrue(result.getNow(false));
+        ArgumentCaptor<String> data = ArgumentCaptor.forClass(String.class);
+        verify(connector).saveYamlFile(data.capture(), anyString(), eq("snapshot"));
+        assertTrue(data.getValue().contains("before: 1"));
+        assertFalse(data.getValue().contains("after"));
+    }
+
+    @Test
+    void testSaveObjectNowBypassesQueue() throws Exception {
+        when(plugin.isEnabled()).thenReturn(true);
+        when(connector.saveYamlFile(anyString(), anyString(), anyString())).thenReturn(true);
+        YamlDatabaseHandler<TestDataObject> queued = new YamlDatabaseHandler<>(plugin, TestDataObject.class, connector);
+
+        assertTrue(queued.saveObjectNow(new TestDataObject()).getNow(false));
+        verify(connector).saveYamlFile(anyString(), anyString(), eq("test"));
+    }
+
+    /**
+     * A failure while serializing must complete the future rather than leave the caller waiting forever.
+     */
+    @Test
+    void testSaveObjectSerializationFailureCompletesFuture() throws Exception {
+        TestDataObject obj = new TestDataObject() {
+            @Override
+            public Map<String, Integer> getScores() { throw new IllegalStateException("broken"); }
+        };
+        assertFalse(handler.saveObject(obj).getNow(true));
+        verify(plugin).logStacktrace(any());
+
+        // No unique id available: thrown as a RuntimeException from the handler itself
+        TestDataObject noId = new TestDataObject();
+        noId.setUniqueId("");
+        when(connector.getUniqueId(anyString())).thenReturn("");
+        assertFalse(handler.saveObject(noId).getNow(true));
     }
 
     @Test

@@ -8,6 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
@@ -175,6 +176,27 @@ class FlagTest extends RanksManagerTestSetup {
         assertFalse(f.isSetForWorld(world));
         worldFlags.put("flagID", true);
         assertTrue(f.isSetForWorld(world));
+    }
+
+    /**
+     * The default must already be in the world flags when the settings are saved, and is only saved once.
+     */
+    @Test
+    void testIsSetForWorldStoresDefaultBeforeSaving() {
+        f = new Flag.Builder("flagID", Material.ACACIA_PLANKS).type(Flag.Type.WORLD_SETTING).defaultSetting(true).build();
+        GameModeAddon gm = mock(GameModeAddon.class);
+        when(iwm.getAddon(any())).thenReturn(Optional.of(gm));
+        Map<String, Boolean> saved = new HashMap<>();
+        doAnswer(_ -> {
+            saved.putAll(worldFlags);
+            return null;
+        }).when(gm).saveWorldSettings();
+
+        assertTrue(f.isSetForWorld(world));
+        assertTrue(f.isSetForWorld(world));
+
+        assertEquals(Map.of("flagID", true), saved);
+        verify(gm).saveWorldSettings();
     }
 
     /**
