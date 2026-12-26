@@ -125,7 +125,7 @@ commands:
         BentoBox.  
 
         <aqua>Depois execute uma purgação.</aqua>
-      purge-in-progress: '<red>Exclusão em progresso. Use </red><aqua>/[label] purge stop </aqua><red>para cancelar.</red>'
+      purge-in-progress: '<red>Exclusão em progresso. Aguarde até terminar.</red>'
       scanning: >-
         <green>Escaneando ilhas no banco de dados. Isso pode levar um tempo,</green>
         dependendo de quantas você tem...
@@ -678,14 +678,14 @@ commands:
       locales:
         description: recarrega localidades
     version:
-      plugin-version: '<dark_green>Versão do BentoBox: </dark_green><dark_aqua>[versão]</dark_aqua>'
+      plugin-version: '<dark_green>Versão do BentoBox: </dark_green><dark_aqua>[version]</dark_aqua>'
       description: exibe versões do BentoBox e addons
       loaded-addons: 'Complementos carregados:'
       loaded-game-worlds: 'Mundos de jogo carregados:'
-      addon-syntax: '<dark_green>[name] </dark_green><dark_aqua>[versão] </dark_aqua><gray>(</gray><dark_aqua>[estado]</dark_aqua><gray>)</gray>'
-      game-world: '<dark_green>[name] </dark_green><gray>(</gray><dark_aqua>[complemento]</dark_aqua><gray>): </gray><dark_aqua>[mundos]</dark_aqua>'
-      server: '<dark_green>Executando </dark_green><dark_aqua>[name] [versão]</dark_aqua><dark_green>.</dark_green>'
-      database: '<dark_green>Banco de dados: </dark_green><dark_aqua>[banco de dados]</dark_aqua>'
+      addon-syntax: '<dark_green>[name] </dark_green><dark_aqua>[version] </dark_aqua><gray>(</gray><dark_aqua>[state]</dark_aqua><gray>)</gray>'
+      game-world: '<dark_green>[name] </dark_green><gray>(</gray><dark_aqua>[addon]</dark_aqua><gray>): </gray><dark_aqua>[worlds]</dark_aqua>'
+      server: '<dark_green>Executando </dark_green><dark_aqua>[name] [version]</dark_aqua><dark_green>.</dark_green>'
+      database: '<dark_green>Banco de dados: </dark_green><dark_aqua>[database]</dark_aqua>'
     manage:
       description: exibe o Painel de Gerenciamento
     catalog:
@@ -702,7 +702,7 @@ commands:
       players: '[prefix_bentobox]<gold>Migrando jogadores</gold>'
       names: '[prefix_bentobox]<gold>Migrando nomes</gold>'
       addons: '[prefix_bentobox]<gold>Migrando complementos</gold>'
-      class: '[prefix_bentobox]<gold>Migrando [descrição]</gold>'
+      class: '[prefix_bentobox]<gold>Migrando [description]</gold>'
       migrated: '[prefix_bentobox]<green>Migrado</green>'
       completed: '[prefix_bentobox]<green>Concluído</green>'
     rank:
@@ -718,7 +718,7 @@ commands:
         failure: '<red>Falha ao remover [rank]. Rank desconhecido.</red>'
       list: '<green>Os ranks registrados são os seguintes:</green>'
   confirmation:
-    confirm: '<red>Digite o comando novamente dentro de </red><aqua>[segundos]s</aqua><red>para confirmar.</red>'
+    confirm: '<red>Digite o comando novamente dentro de </red><aqua>[seconds]s</aqua><red>para confirmar.</red>'
     previous-request-cancelled: '<gold>Solicitação de confirmação anterior cancelada.</gold>'
     request-cancelled: '<red>Tempo limite de confirmação - solicitação </red><aqua>cancelada.</aqua>'
     title: '<red>Tens a certeza?</red>'
@@ -728,7 +728,7 @@ commands:
       cancel: '<red>Cancelar</red>'
   delay:
     previous-command-cancelled: '<red>Comando anterior cancelado</red>'
-    stand-still: '<gold>Não se mova! Teletransportando em [segundos] segundos</gold>'
+    stand-still: '<gold>Não se mova! Teletransportando em [seconds] segundos</gold>'
     moved-so-command-cancelled: '<red>Você se mudou. Teletransporte cancelado!</red>'
   island:
     about:
@@ -776,7 +776,7 @@ commands:
         estimated-time: '<green>Tempo estimado: </green><aqua>[number] </aqua><green>segundos.</green>'
         blocks: '<green>Construindo bloco por bloco: </green><aqua>[number] </aqua><green>blocos no total...</green>'
         entities: '<green>Preenchendo com entidades: </green><aqua>[number] </aqua><green>entidades em todas...</green>'
-        dimension-done: '<green>Ilha em [mundo] é construída.</green>'
+        dimension-done: '<green>Ilha em [world] é construída.</green>'
         done: '<green>Concluído! Sua ilha está pronta e esperando por você!</green>'
       pick: '<dark_green>Escolha uma estilo:</dark_green>'
       cannot-afford: '<red>Você não pode pagar isso! Custo: [cost]</red>'
@@ -863,7 +863,7 @@ commands:
             description: '<green>Clique para alternar ranks</green>'
           invitation: Convite
           invite:
-            name: Convide o jogador [player]
+            name: 'Convide o jogador'
             description: |-
               <green>Os jogadores devem estar no</green>
               <green>mesmo mundo que você para</green>
@@ -928,6 +928,7 @@ commands:
         name-has-invited-you: >-
           <green>[name] convidou você para ingressar como membro cooperativo de sua</green>
           ilha.
+        is-full: '<red>Você não pode cooperar com mais ninguém.</red>'
       uncoop:
         description: remover uma classificação cooperativa do jogador
         parameters: <jogador>
@@ -939,7 +940,6 @@ commands:
           <red>Todos os membros da ilha se desconectaram, então você não é mais um</red>
           membro cooperativo da ilha de [name].
         success: '<aqua>[name] </aqua><green>não é mais membro da cooperativa da sua ilha.</green>'
-        is-full: '<red>Você não pode cooperar com mais ninguém.</red>'
       trust:
         description: dê a um jogador uma classificação confiável em sua ilha
         parameters: <jogador>
@@ -1047,7 +1047,7 @@ commands:
       kick:
         description: remover um membro da sua ilha
         parameters: <jogador>
-        player-kicked: '<red>O [name] expulsou você da ilha no [modo de jogo]!</red>'
+        player-kicked: '<red>O [name] expulsou você da ilha no [gamemode]!</red>'
         cannot-kick: '<red>Você não pode se chutar!</red>'
         cannot-kick-rank: '<red>Sua classificação não permite chutar [name]!</red>'
         success: '<aqua>[name] </aqua><green>foi expulso da sua ilha.</green>'
@@ -1687,12 +1687,10 @@ protection:
         <green>Transformando obsidiana de volta em lava. Seja cuidadoso da próxima</green>
         vez!
       cooldown: '<red>Deve esperar antes de recolher outro bloco de obsidiana.</red>'
-      obsidian-nearby: >-
+      obsidian-nearby: '<red>Existem blocos de obsidiana num raio de [radius] blocos desta obsidiana. Não pode recolhê-la como lava.</red>'
       lavaTip: |-
         <gold>Recolhe isso com um balde</gold>
         <gold>como lava novamente se precisar!</gold>
-        <red>Existem blocos de obsidiana próximos, você não pode transformar este</red>
-        bloco em lava. ([radius])
     OFFLINE_GROWTH:
       description: |-
         <green>Quando desativados, as plantas</green>
@@ -1936,9 +1934,9 @@ protection:
   locked: '<red>Esta ilha está trancada!</red>'
   locked-island-bypass: '<gold>Esta [prefix_island] está trancada, mas tem permissão para aceder.</gold>'
   deletable-island-admin: '<red>[Admin] Esta [prefix_island] está marcada para eliminação e aguarda a purga de região.</red>'
-  protected: '<red>Ilha protegida: [descrição].</red>'
-  world-protected: '<red>Protegido mundialmente: [descrição].</red>'
-  spawn-protected: '<red>Spawn protegido: [descrição].</red>'
+  protected: '<red>Ilha protegida: [description].</red>'
+  world-protected: '<red>Protegido mundialmente: [description].</red>'
+  spawn-protected: '<red>Spawn protegido: [description].</red>'
   panel:
     next: '<white>Próxima página</white>'
     previous: '<white>Página anterior</white>'
@@ -1952,7 +1950,7 @@ protection:
       expert:
         name: '<red>Configurações especializadas</red>'
         description: '<green>Exibe todas as configurações disponíveis.</green>'
-      click-to-switch: '<yellow>Clique em </yellow><gray>para mudar para </gray>[próximo]<gray>.</gray>'
+      click-to-switch: '<yellow>Clique em </yellow><gray>para mudar para </gray>[next]<gray>.</gray>'
     reset-to-default:
       name: '<red>Redefinir para o padrão</red>'
       description: |
@@ -1971,10 +1969,10 @@ protection:
         <green>Configurações gerais</green>
         <green>para esta ilha</green>
     WORLD_SETTING:
-      title: '<aqua>[nome_do_mundo] </aqua><gold>Configurações</gold>'
+      title: '<aqua>[world_name] </aqua><gold>Configurações</gold>'
       description: '<green>Configurações para este mundo de jogo</green>'
     WORLD_DEFAULTS:
-      title: '<aqua>[nome_do_mundo] </aqua><gold>Proteções mundiais</gold>'
+      title: '<aqua>[world_name] </aqua><gold>Proteções mundiais</gold>'
       description: |
         <green>Configurações de proteção quando</green>
         <green>jogador está fora de sua [prefix_island]</green>
@@ -2057,7 +2055,7 @@ protection:
 
         <yellow>Clique em </yellow><gray>para alternar.</gray>
 
-        <gray>Configuração atual: [configuração]</gray>
+        <gray>Configuração atual: [setting]</gray>
       setting-active: '<green>Ativo</green>'
       setting-disabled: '<red>Desativado</red>'
 management:
@@ -2073,7 +2071,7 @@ management:
         gamemode:
           name: '<white>[name]</white>'
           description: |
-            <green>Ilhas: </green><aqua>[ilhas]</aqua>
+            <green>Ilhas: </green><aqua>[islands]</aqua>
       addons:
         name: '<gold>complementos</gold>'
         description: '<yellow>Clique em </yellow><green>para exibir complementos carregados atualmente</green>'
@@ -2154,10 +2152,10 @@ catalog:
           <green>Addons oficiais disponíveis.</green>
     icon:
       description-template: |
-        <dark_gray>[tópico]</dark_gray>
-        <green>[instalar]</green>
+        <dark_gray>[topic]</dark_gray>
+        <green>[install]</green>
 
-        <gray><italic>[descrição]</italic></gray>
+        <gray><italic>[description]</italic></gray>
 
         <yellow>Clique em </yellow><green>para obter o link para o</green>
         <green>lançamento mais recente.</green>
@@ -2231,8 +2229,8 @@ panels:
     buttons:
       bundle:
         name: '<bold>[name]</bold>'
-        description: '[descrição]'
-        uses: '<green>Usado [número]/[máx]</green>'
+        description: '[description]'
+        uses: '<green>Usado [number]/[max]</green>'
         unlimited: '<green>Usos ilimitados permitidos</green>'
         cost: '<yellow>Custo: [cost]</yellow>'
   language:
@@ -2341,7 +2339,7 @@ successfully-loaded: >
 
   <gold>| _ < / _ \ '_ \| __/ _\| _ < / _ \ \/ /</gold>
 
-  <gold>| |_) | __/ | | | || (_) | |_) | (_) > < </gold><aqua>v</aqua><yellow>[versão]</yellow>
+  <gold>| |_) | __/ | | | || (_) | |_) | (_) > < </gold><aqua>v</aqua><yellow>[version]</yellow>
 
-  <gold>|____/ \___|_| |_|\__\___/|____/ \___/_/\_\ </gold><dark_gray>Carregado em </dark_gray><yellow>[tempo]</yellow><dark_gray></dark_gray>
+  <gold>|____/ \___|_| |_|\__\___/|____/ \___/_/\_\ </gold><dark_gray>Carregado em </dark_gray><yellow>[time]</yellow><dark_gray></dark_gray>
   ms.

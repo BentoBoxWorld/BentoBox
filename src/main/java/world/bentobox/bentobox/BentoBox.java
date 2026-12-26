@@ -25,7 +25,6 @@ import world.bentobox.bentobox.api.user.Notifier;
 import world.bentobox.bentobox.api.user.User;
 import world.bentobox.bentobox.blueprints.BlueprintPreview;
 import world.bentobox.bentobox.database.AbstractDatabaseHandler;
-import world.bentobox.bentobox.database.DatabaseSetup;
 import world.bentobox.bentobox.hooks.BentoBoxHookRegistrar;
 import world.bentobox.bentobox.hooks.VaultHook;
 import world.bentobox.bentobox.listeners.BentoBoxListenerRegistrar;
@@ -304,14 +303,6 @@ public class BentoBox extends JavaPlugin implements Listener {
                 instance.log("All blueprints loaded.");
             }
         }, 0L, 1L);
-
-        if (getSettings().getDatabaseType().equals(DatabaseSetup.DatabaseType.YAML)) {
-            logWarning("*** You're still using YAML database ! ***");
-            logWarning("This database type is being deprecated from BentoBox as some official addons encountered difficulties supporting it correctly.");
-            logWarning("You should switch ASAP to an alternative database type. Please refer to the comments in BentoBox's config.yml.");
-            logWarning("There is NO guarantee YAML database will remain properly supported in the following updates, and its usage should as such be considered a non-viable situation.");
-            logWarning("*** *** *** *** *** *** *** *** *** *** ***");
-        }
     }
 
     private void fireCriticalError(String message, String error) {
@@ -495,6 +486,16 @@ public class BentoBox extends JavaPlugin implements Listener {
         if (settings == null) {
             // Settings did not load correctly. Disable plugin.
             logError("Settings did not load correctly - disabling plugin - please check config.yml");
+            this.setEnabled(false);
+            return false;
+        }
+        if (settings.getDatabaseType().isDiscontinued()) {
+            // Stop here. Falling back to another database would look as if every island had been lost.
+            logError("The database type in config.yml is " + settings.getDatabaseType()
+                    + ", but YAML databases are no longer supported - disabling plugin.");
+            logError("Your data has not been changed. To keep it, install BentoBox 3.26.0, set the database type to YAML2JSON,");
+            logError("run /bbox migrate, then set the type to JSON and update BentoBox again.");
+            logError("If you have no YAML data to keep, just set the database type to JSON.");
             this.setEnabled(false);
             return false;
         }

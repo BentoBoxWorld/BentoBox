@@ -236,6 +236,17 @@ public abstract class FlagListener implements Listener {
         return false;
     }
 
+    /**
+     * Gets the game mode's own flag for breaking the block at this location, if it has one.
+     * It applies instead of the flags that normally guard breaking a block.
+     * @param loc location of the block
+     * @return the flag, or empty if the usual flags apply
+     * @since 3.27.0
+     */
+    protected Optional<Flag> getBreakFlag(@NonNull Location loc) {
+        return getIWM().getAddon(loc.getWorld()).flatMap(gm -> gm.getBreakFlag(loc));
+    }
+
     private boolean isDeletedIsland(Optional<Island> island) {
         return island.isPresent() && (island.get().isDeleted() || island.get().isDeletable());
     }

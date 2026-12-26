@@ -105,7 +105,7 @@ commands:
         <aqua>世界のチャンクを削除するために、リージレーター</aqua><aqua>プラグインを使用することを検討してください</aqua>
         keep-previous-island-on-resetの設定：Bentoboxのconfig.ymlでtrue。
         <aqua>次に、パージを実行します。</aqua>
-      purge-in-progress: '<red>パージ中です。キャンセルするにはパージ停止を使用します</red>'
+      purge-in-progress: '<red>パージ中です。完了するまでお待ちください。</red>'
       scanning: '<green>データベース内の島をスキャンします。これはあなたが持っている数に応じてしばらく時間がかかるかもしれません...</green>'
       scanning-in-progress: '<red>進行中のスキャン、待ってください</red>'
       none-found: '<red>パージする島はありません。</red>'
@@ -183,7 +183,7 @@ commands:
         specify-island: '<red>[prefix_island]の上に立ってゲーム内で実行するか、島の現在の所有者を指定してください: </red><yellow>setowner <player> <island owner></yellow>'
         parameters: <プレーヤー>
         description: プレーヤーをチームのリーダーにする％
-        already-owner: '<red>プレイヤーはすでにリーダーです!</red>'
+        already-owner: '<red>[name] はすでにこの島のリーダーです!</red>'
         must-be-on-island: '<red>所有者を設定するには、[prefix_island]にいる必要があります</red>'
         confirmation: '<green>[prefix_island]の所有者に[xyz]の所有者になるように[name]を設定したいですか？</green>'
         success: '<aqua>[name]</aqua><green>がこの島の所有者になりました。</green>'
@@ -246,8 +246,8 @@ commands:
     register:
       parameters: <プレーヤー>
       description: あなたがいる未所有の島にプレーヤーを登録する。
-      registered-island: '[xyz] で島に登録されたプレーヤー。'
-      reserved-island: '<green>プレイヤー用に[xyz]に島を予約しました。</green>'
+      registered-island: '<green>[name] を [xyz] の島に登録しました。</green>'
+      reserved-island: '<green>[xyz] の島を [name] 用に予約しました。</green>'
       already-owned: '<red>島はすでに他のプレイヤーが所有している!</red>'
       no-island-here: '<red>ここには島はない1つを確認します。</red>'
       in-deletion: '<gold>この島は削除待ちです。登録すると削除が取り消されます。確認するにはコマンドをもう一度入力してください。</gold>'
@@ -260,7 +260,7 @@ commands:
     unregister:
       parameters: <所有者> [x,y,z]
       description: 島から所有者を登録解除するが、島のブロックを維持する
-      unregistered-island: '[xyz]で島から未登録のプレーヤー。'
+      unregistered-island: '<green>[name] の [xyz] の島への登録を解除しました。</green>'
       errors:
         unknown-island-location: '<red>不明な[prefix_island]</red>'
         specify-island-location: '<red>x、y、z形式の[prefix_island]を指定します</red>'
@@ -350,7 +350,7 @@ commands:
     getrank:
       parameters: <プレーヤー>
       description: プレイヤーの島でのランクを見る。
-      rank-is: プレーヤーのランクは [rank]である。
+      rank-is: '<green>[name] の島でのランクは [rank] です。</green>'
     setrank:
       parameters: <プレイヤー> <ランク> [[prefix_island]の所有者 | x,y,z]
       description: 'プレイヤーをチームの[prefix_island]、または所有者名か中心座標 x,y,z で指定した[prefix_island]で、指定のランクに昇格または降格します'
@@ -358,7 +358,7 @@ commands:
       not-possible: '<red>ランクは訪問者より高くなければなりません</red>'
       cannot-set-owner: '<red>所有者のランクは設定・変更できません。所有権を移すには </red><yellow>setowner</yellow><red> を使用してください。</red>'
       already-rank: '<red>[name] はこの[prefix_island]ですでに [rank] です。</red>'
-      rank-set: '<dark_green>[from] から [to] に設定されたランク。</dark_green>'
+      rank-set: '<dark_green>[name] の島でのランクを [from] から [to] に変更しました。</dark_green>'
       admin-changed-rank: '<gold>管理者が </gold><aqua>[name]</aqua><gold> の[prefix_island]でのあなたのランクを </gold><aqua>[rank]</aqua><gold> に設定しました。</gold>'
     setprotectionlocation:
       parameters: '[x y z coords]'
@@ -442,7 +442,7 @@ commands:
       rename:
         parameters: <設計図名> <新しい名前>
         description: ブループリントの名前を変更する
-        success: '<green>ブループリント</green><aqua>[old]</aqua><green>は</green><aqua>[name]</aqua><green>に正常に名前変更されました。</green>'
+        success: '<green>ブループリント </green><aqua>[old] </aqua><green>の名前を </green><aqua>[display] </aqua><green>に変更しました。ファイル名は </green><aqua>[name] </aqua><green>です。</green>'
         pick-different-name: '<red>ブループリントの現在の名前とは異なる名前を指定してください。</red>'
       management:
         back: バック
@@ -610,7 +610,7 @@ commands:
       loaded-addons: 読み込まれたアドオン
       loaded-game-worlds: ロードされたゲームの世界
       addon-syntax: '<dark_green>[name] </dark_green><dark_aqua>[version] </dark_aqua><gray>(</gray><dark_aqua>[state]</dark_aqua><gray>)</gray>'
-      game-world: '<dark_green>[name] </dark_green><gray>(</gray><dark_aqua>[addon]</dark_aqua><gray>): </gray><green>Overworld</green><gray>, </gray>Nether<gray>, </gray>End'
+      game-world: '<dark_green>[name] </dark_green><gray>(</gray><dark_aqua>[addon]</dark_aqua><gray>): </gray><dark_aqua>[worlds]</dark_aqua>'
       server: '<dark_green>Running </dark_green><dark_aqua>[name] [version]</dark_aqua><dark_green>.</dark_green>'
       database: '<dark_green>データベース：</dark_green><dark_aqua>[database]</dark_aqua>'
     manage:
@@ -841,6 +841,7 @@ commands:
         you-are-a-coop-member: あなたは[name]の島の協力メンバーになりました
         success: '<aqua>[name]</aqua><green>を協力メンバーにしました</green>'
         name-has-invited-you: '<green>[name] はあなたを彼らの島の協力メンバーとして招待しています。</green>'
+        is-full: '<red>これ以上協力メンバーを追加することはできません</red>'
       uncoop:
         description: プレイヤーから生協のランクを削除する
         parameters: <プレイヤー>
@@ -850,7 +851,6 @@ commands:
         you-are-no-longer-a-coop-member: あなたはもう[name]の島の協力メンバーではありません
         all-members-logged-off: '<red>すべての島のメンバーがログオフしたため、あなたはもう[name]の島の協力メンバーではありません</red>'
         success: '<aqua>[name]</aqua><green>はもうあなたの島の協力メンバーではありません。</green>'
-        is-full: '<red>これ以上協力メンバーを追加することはできません</red>'
       trust:
         description: 島でプレイヤーに信頼できるランクを与える
         parameters: <プレイヤー>
@@ -2181,5 +2181,5 @@ successfully-loaded: |
   <gold>| _ \ | | | _ \ </gold><gray>by </gray><green>tastybento </green><gray>と </gray><green>Poslovitch</green>
   <gold>| |_) | ＿＿＿＿ | |_ ___ | |_) | ______ __ </gold><gray>2017 - 2023</gray>
   <gold>| _ < / _ \ '_ \| __/ _ \| _ < / _ \ \/ /</gold>
-  <gold>| |_) | __/ | | | || (_) | |_) | (_) > < </gold><aqua>v</aqua><yellow>[バージョン]</yellow>
+  <gold>| |_) | __/ | | | || (_) | |_) | (_) > < </gold><aqua>v</aqua><yellow>[version]</yellow>
   <gold>|___/ \___|_| |_|\__\___/|____/ \___/_/\_\ </gold><dark_gray></dark_gray><yellow>[time]</yellow><dark_gray>ミリ秒でロードされました。</dark_gray>

@@ -12,6 +12,8 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import java.util.Optional;
+
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
@@ -45,6 +47,8 @@ import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 
 import world.bentobox.bentobox.CommonTestSetup;
+import world.bentobox.bentobox.api.addons.GameModeAddon;
+import world.bentobox.bentobox.api.flags.Flag;
 import world.bentobox.bentobox.lists.Flags;
 import world.bentobox.bentobox.TestEvents;
 
@@ -90,6 +94,61 @@ class BreakBlocksListenerTest extends CommonTestSetup {
         BlockBreakEvent e = new BlockBreakEvent(block, mockPlayer);
         bbl.onBlockBreak(e);
         assertFalse(e.isCancelled());
+    }
+
+    /**
+     * Makes the game mode guard the block at the test location with a flag of its own.
+     * @return that flag
+     */
+    private Flag gameModeBreakFlag() {
+        Flag own = new Flag.Builder("OWN_BLOCK", Material.GRASS_BLOCK).build();
+        GameModeAddon gameMode = mock(GameModeAddon.class);
+        when(gameMode.getBreakFlag(location)).thenReturn(Optional.of(own));
+        when(iwm.getAddon(any())).thenReturn(Optional.of(gameMode));
+        return own;
+    }
+
+    /**
+     * The game mode's own flag allows the break although BREAK_BLOCKS, HARVEST and the rest do not.
+     */
+    @Test
+    void testOnBlockBreakGameModeFlagAllows() {
+        Flag own = gameModeBreakFlag();
+        when(island.isAllowed(any(), any())).thenReturn(false);
+        when(island.isAllowed(any(), eq(own))).thenReturn(true);
+        for (Material material : new Material[] { Material.DIRT, Material.MELON, Material.CHEST }) {
+            Block block = mock(Block.class);
+            when(block.getLocation()).thenReturn(location);
+            when(block.getType()).thenReturn(material);
+            BlockBreakEvent e = new BlockBreakEvent(block, mockPlayer);
+            bbl.onBlockBreak(e);
+            new BlockInteractionListener().onBlockBreak(e);
+            assertFalse(e.isCancelled(), material.name());
+        }
+        // Hitting a block that has a flag for being hit
+        when(mockBlock.getLocation()).thenReturn(location);
+        for (Material material : new Material[] { Material.CAKE, Material.SPAWNER, Material.TRIAL_SPAWNER,
+                Material.DRAGON_EGG, Material.HOPPER }) {
+            when(mockBlock.getType()).thenReturn(material);
+            PlayerInteractEvent e = new PlayerInteractEvent(mockPlayer, Action.LEFT_CLICK_BLOCK, mockItem, mockBlock, BlockFace.EAST);
+            bbl.onPlayerInteract(e);
+            assertSame(Result.ALLOW, e.useInteractedBlock(), material.name());
+        }
+    }
+
+    /**
+     * The game mode's own flag refuses the break although BREAK_BLOCKS allows it.
+     */
+    @Test
+    void testOnBlockBreakGameModeFlagRefuses() {
+        Flag own = gameModeBreakFlag();
+        when(island.isAllowed(any(), eq(own))).thenReturn(false);
+        Block block = mock(Block.class);
+        when(block.getLocation()).thenReturn(location);
+        when(block.getType()).thenReturn(Material.DIRT);
+        BlockBreakEvent e = new BlockBreakEvent(block, mockPlayer);
+        bbl.onBlockBreak(e);
+        assertTrue(e.isCancelled());
     }
 
     /**

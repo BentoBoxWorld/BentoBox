@@ -1,6 +1,7 @@
 package world.bentobox.bentobox.listeners.flags.protection;
 
 import java.lang.reflect.Method;
+import java.util.Optional;
 
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -23,6 +24,7 @@ import org.bukkit.event.vehicle.VehicleDamageEvent;
 
 import com.google.common.base.Enums;
 
+import world.bentobox.bentobox.api.flags.Flag;
 import world.bentobox.bentobox.api.flags.FlagListener;
 import world.bentobox.bentobox.lists.Flags;
 
@@ -38,6 +40,12 @@ public class BreakBlocksListener extends FlagListener {
         Player p = e.getPlayer();
         Location l = e.getBlock().getLocation();
         Material m = e.getBlock().getType();
+        // The game mode may have a flag of its own for this block
+        Optional<Flag> own = getBreakFlag(l);
+        if (own.isPresent()) {
+            checkIsland(e, p, l, own.get());
+            return;
+        }
         if (m.equals(Material.MELON) || m.equals(Material.PUMPKIN)) {
             this.checkIsland(e, p, l, Flags.HARVEST);
         } else {
@@ -135,15 +143,15 @@ public class BreakBlocksListener extends FlagListener {
             return;
         }
         if (Enums.getIfPresent(Material.class, "TRIAL_SPAWNER").isPresent() && m.equals(Material.TRIAL_SPAWNER)) {
-            this.checkIsland(e, p, l, Flags.BREAK_SPAWNERS);
+            this.checkIsland(e, p, l, getBreakFlag(l).orElse(Flags.BREAK_SPAWNERS));
             return;
         }
         switch (m)
         {
-        case CAKE -> this.checkIsland(e, p, l, Flags.BREAK_BLOCKS);
-        case SPAWNER -> this.checkIsland(e, p, l, Flags.BREAK_SPAWNERS);
-        case DRAGON_EGG -> this.checkIsland(e, p, l, Flags.DRAGON_EGG);
-        case HOPPER -> this.checkIsland(e, p, l, Flags.BREAK_HOPPERS);
+        case CAKE -> this.checkIsland(e, p, l, getBreakFlag(l).orElse(Flags.BREAK_BLOCKS));
+        case SPAWNER -> this.checkIsland(e, p, l, getBreakFlag(l).orElse(Flags.BREAK_SPAWNERS));
+        case DRAGON_EGG -> this.checkIsland(e, p, l, getBreakFlag(l).orElse(Flags.DRAGON_EGG));
+        case HOPPER -> this.checkIsland(e, p, l, getBreakFlag(l).orElse(Flags.BREAK_HOPPERS));
         default -> {
             // Do nothing
         }

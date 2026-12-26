@@ -445,8 +445,8 @@ public enum GameModePlaceholder {
     VISITED_ISLAND_MAX_HOMES("visited_island_max_homes",
             "Maximum number of homes on the island the player is standing on",
             (addon, user, island) -> getVisitedIsland(addon, user).map(value -> String.valueOf(
-                            island.getMaxHomes() == null ? addon.getPlugin().getIWM().getMaxHomes(island.getWorld())
-                                    : island.getMaxHomes()))
+                            value.getMaxHomes() == null ? addon.getPlugin().getIWM().getMaxHomes(value.getWorld())
+                                    : value.getMaxHomes()))
                             .orElse("")),
     /**
      * Returns the amount of players that are at least MEMBER on the island the player is standing on.

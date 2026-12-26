@@ -94,7 +94,7 @@ commands:
         description: resetează de câte ori acest jucător își resetează insula la 0
         parameters: <player>
         success-everyone: '<green>Resetați cu succes </green><aqua>resetați toți </aqua><green>la </green><aqua>0  </aqua><green>.</green>'
-        success: '<green>Resetați cu succes </green><aqua>[number] </aqua><green>se resetează la </green><aqua>0 </aqua><green>.</green>'
+        success: '<green>Resetați cu succes </green><aqua>[name] </aqua><green>se resetează la </green><aqua>0 </aqua><green>.</green>'
       add:
         description: adaugă de câte ori acest jucător își resetează insula
         parameters: <player> <resets>
@@ -123,9 +123,7 @@ commands:
         BentoBox.
 
         <aqua>Apoi executați o purjare.</aqua>
-      purge-in-progress: >-
-        <red>Purjare în curs. Utilizați </red><aqua>/[label] oprire de purjare </aqua><red>pentru a</red>
-        anula.
+      purge-in-progress: '<red>Ștergerea este în curs. Așteptați să se termine.</red>'
       scanning: >-
         <green>Scanarea insulelor din baza de date. Acest lucru poate dura ceva</green>
         timp, în funcție de câți ai...
@@ -507,7 +505,7 @@ commands:
       rename:
         parameters: <nume plan> <nume nou>
         description: redenumiți un plan
-        success: '<green>Blueprint </green><aqua>[old] </aqua><green>a fost redenumit cu succes în </green><aqua>[name] </aqua><green>.</green>'
+        success: '<green>Blueprint </green><aqua>[old] </aqua><green>a fost redenumit cu succes în </green><aqua>[display]</aqua><green>. Numele fișierului este acum </green><aqua>[name]</aqua><green>.</green>'
         pick-different-name: >-
           <red>Vă rugăm să specificați un nume diferit de numele actual al</red>
           planului.
@@ -807,7 +805,7 @@ commands:
       description: arată numele insulelor vecine din jurul tău
       parameters: ''
       the-following-islands: '<green>Următoarele insule sunt în apropiere:</green>'
-      syntax: '<gold>[direcție]: </gold><green>[name]</green>'
+      syntax: '<gold>[direction]: </gold><green>[name]</green>'
       north: Nord
       south: Sud
       east: Est
@@ -941,6 +939,7 @@ commands:
           <green>[name] v-a invitat</green>
           <green>să se alăture ca membru coop</green>
           <green>insulei lor.</green>
+        is-full: '<red>Nu poți coopta pe nimeni altcineva.</red>'
       uncoop:
         description: eliminați un rang coop de la jucător
         parameters: <player>
@@ -952,7 +951,6 @@ commands:
           <red>Toți membrii insulei s-au deconectat, astfel încât să nu mai fiți</red>
           membru coop al insulei [name].
         success: '<aqua>[name] </aqua><green>nu mai este membru coop al insulei dvs.</green>'
-        is-full: '<red>Nu poți coopta pe nimeni altcineva.</red>'
       trust:
         description: acordă unui jucător rang de încredere pe insula ta
         parameters: <player>
@@ -1037,7 +1035,7 @@ commands:
           invalid-invite: '<red>Această invitație nu mai este valabilă, îmi pare rău.</red>'
           you-have-already-invited: '<red>Ai invitat deja acel jucător!</red>'
         parameters: <player>
-        you-can-invite: '<green>Puteți invita [mai] jucători în plus.</green>'
+        you-can-invite: '<green>Puteți invita [number] jucători în plus.</green>'
         accept:
           description: acceptați o invitație
           you-joined-island: >-
@@ -1707,12 +1705,10 @@ protection:
         <green>pe o rază de 2 blocuri.</green>
       scooping: '<green>Obsidian în schimbare în lavă. Fii atent data viitoare!</green>'
       cooldown: '<red>Trebuie să așteptați înainte de a colecta un alt bloc de obsidian.</red>'
-      obsidian-nearby: >-
+      obsidian-nearby: '<red>Există blocuri de obsidian pe o rază de [radius] blocuri în jurul acestui obsidian. Nu îl puteți lua ca lavă.</red>'
       lavaTip: |-
         <gold>Ia-l cu o găleată</gold>
         <gold>din nou ca lavă dacă ai nevoie!</gold>
-        <red>Există blocuri de obsidian în apropiere, nu puteți scoate acest bloc</red>
-        în lavă. ([radius])
     OFFLINE_GROWTH:
       description: |-
         <green>Când este dezactivat, plantele</green>

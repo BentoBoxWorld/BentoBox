@@ -122,7 +122,7 @@ commands:
         config.yml.  
 
         <aqua>Voer daarna een purge uit.</aqua>
-      purge-in-progress: '<red>Bezig met spoelen. Gebruik </red><aqua>/[label] purge stop </aqua><red>om te annuleren.</red>'
+      purge-in-progress: '<red>Bezig met opschonen. Wacht tot dit klaar is.</red>'
       scanning: >-
         <green>Eilanden aan het scannen in de database. Dit kan even duren,</green>
         afhankelijk van hoeveel je er hebt...
@@ -522,7 +522,7 @@ commands:
       rename:
         parameters: <blauwdruknaam> <nieuwe naam>
         description: hernoem een blauwdruk
-        success: '<green>Blauwdruk </green><aqua>[old] </aqua><green>is met succes hernoemd naar </green><aqua>[name] </aqua><green>.</green>'
+        success: '<green>Blauwdruk </green><aqua>[old] </aqua><green>is met succes hernoemd naar </green><aqua>[display]</aqua><green>. De bestandsnaam is nu </green><aqua>[name]</aqua><green>.</green>'
         pick-different-name: >-
           <red>Geef een naam op die verschilt van de huidige naam van de</red>
           blueprint.
@@ -955,6 +955,7 @@ commands:
         name-has-invited-you: >-
           <green>[name] heeft je uitgenodigd om lid te worden van een coop-lid van</green>
           hun eiland.
+        is-full: '<red>Je kunt niemand anders opsluiten.</red>'
       uncoop:
         description: een coop-rang van de speler verwijderen
         parameters: <speler>
@@ -966,7 +967,6 @@ commands:
           <red>Alle leden van het eiland hebben zich afgemeld, zodat u niet langer</red>
           een coöperatief lid bent van het eiland van [name].
         success: '<aqua>[name] </aqua><green>is niet langer coop-lid van uw eiland.</green>'
-        is-full: '<red>Je kunt niemand anders opsluiten.</red>'
       trust:
         description: geef een speler een vertrouwde rang op je eiland
         parameters: <speler>
@@ -1666,7 +1666,7 @@ protection:
       name: Monster natuurlijke spawn
     MONSTER_SPAWNERS_SPAWN:
       description: Schakel het spawnen van monsters met spawners
-      name: Monster spawner[s]
+      name: 'Monster spawners'
     MOUNT_INVENTORY:
       description: |-
         <green>Toggle-toegang</green>
@@ -1715,12 +1715,10 @@ protection:
         <green>veranderende obsidiaan terug in lava. Wees voorzichtig de volgende</green>
         keer!
       cooldown: '<red>Je moet wachten voordat je nog een obsidiaanblok kunt scheppen.</red>'
-      obsidian-nearby: >-
+      obsidian-nearby: '<red>Er zijn obsidiaanblokken binnen een straal van [radius] blokken van dit obsidiaan. Je kunt het niet als lava opscheppen.</red>'
       lavaTip: |-
         <gold>Schep dit op met een emmer</gold>
         <gold>als lava weer als je het nodig hebt!</gold>
-        <red>Er zijn obsidiaanblokken in de buurt, je kunt dit blok niet in lava</red>
-        scheppen. ([radius])
     OFFLINE_GROWTH:
       description: |-
         <green>Wanneer uitgeschakeld, planten</green>

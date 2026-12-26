@@ -112,7 +112,7 @@ public class IslandTeamInviteAcceptCommand extends ConfirmableCommand {
         User inviter = User.getInstance(invite.getInviter());
         Island island = getIslands().getIslandById(invite.getIslandID()).orElse(null);
         if (island != null) {
-            if (island.getMemberSet(RanksManager.TRUSTED_RANK, false).size() > getIslands().getMaxMembers(island,
+            if (island.getMemberSet(RanksManager.TRUSTED_RANK, false).size() >= getIslands().getMaxMembers(island,
                     RanksManager.TRUSTED_RANK)) {
                 user.sendMessage("commands.island.team.trust.is-full");
                 return;
@@ -142,7 +142,7 @@ public class IslandTeamInviteAcceptCommand extends ConfirmableCommand {
         User inviter = User.getInstance(invite.getInviter());
         Island island = getIslands().getIslandById(invite.getIslandID()).orElse(null);
         if (island != null) {
-            if (island.getMemberSet(RanksManager.COOP_RANK, false).size() > getIslands().getMaxMembers(island,
+            if (island.getMemberSet(RanksManager.COOP_RANK, false).size() >= getIslands().getMaxMembers(island,
                     RanksManager.COOP_RANK)) {
                 user.sendMessage("commands.island.team.coop.is-full");
                 return;

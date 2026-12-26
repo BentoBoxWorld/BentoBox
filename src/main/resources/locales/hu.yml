@@ -127,9 +127,7 @@ commands:
         BentoBox config.yml fájljában.  
 
         <aqua>Ezután futtass egy törlést.</aqua>
-      purge-in-progress: >-
-        <red>Törlés folyamatban. Használd a </red><aqua>/[label] parancsot a </aqua><red>törlés</red>
-        leállításához.
+      purge-in-progress: '<red>Törlés folyamatban. Kérjük, várd meg, amíg befejeződik.</red>'
       scanning: >-
         <green>Szigetek beolvasása az adatbázisban. Ez egy ideig eltarthat, attól</green>
         függően, hány darab van belőlük...
@@ -957,6 +955,7 @@ commands:
         name-has-invited-you: >-
           <green>[name] meghívott téged, hogy csatlakozz a szigetük együttműködési</green>
           tagjává.
+        is-full: '<red>Nem tud együttműködni senki mással.</red>'
       uncoop:
         description: távolítsa el a coop rangot a játékosból
         parameters: <játékos>
@@ -968,7 +967,6 @@ commands:
           <red>A [prefix_island] összes tagja kijelentkezett, így Ön többé nem tagja [name]</red>
           szigetének.
         success: '<aqua>[name] </aqua><green>már nem tagja a szigetednek.</green>'
-        is-full: '<red>Nem tud együttműködni senki mással.</red>'
       trust:
         description: adj egy játékosnak megbízható rangot a szigeteden
         parameters: <játékos>
@@ -1726,12 +1724,10 @@ protection:
         <green>2 blokk sugarú körben.</green>
       scooping: '<green>Az obszidián visszaváltása lávává. Legyen óvatos legközelebb!</green>'
       cooldown: '<red>Várnia kell, mielőtt újabb obszidián blokkot meríthet.</red>'
-      obsidian-nearby: >-
+      obsidian-nearby: '<red>Ennek az obszidiánnak a [radius] blokkos körzetében további obszidián található. Nem szedheted fel lávaként.</red>'
       lavaTip: |-
         <gold>Vedd fel vödörrel</gold>
         <gold>lávává újra, ha szükséged van rá!</gold>
-        <red>Obszidián blokkok vannak a közelben, ezt a tömböt nem lehet lávába</red>
-        szedni. ([radius])
     OFFLINE_GROWTH:
       description: |-
         <green>Letiltott állapotban növények</green>
@@ -2086,7 +2082,7 @@ protection:
 
         <gray>Engedélyezett:</gray>
       allowed-rank: '<dark_aqua>- </dark_aqua><green>[rank]</green>'
-      blocked-rank: '<dark_aqua>- stb</dark_aqua>'
+      blocked-rank: '<dark_aqua>- </dark_aqua><red>[rank]</red>'
       minimal-rank: '<dark_aqua>- </dark_aqua><dark_green>[rank]</dark_green>'
       menu-layout: |
         [description]
@@ -2098,7 +2094,7 @@ protection:
 
         <yellow>Kattintson a </yellow><gray>gombra a váltáshoz.</gray>
 
-        <gray>Jelenlegi beállítás: [description]</gray>
+        <gray>Jelenlegi beállítás: [setting]</gray>
       setting-active: '<green>Aktív</green>'
       setting-disabled: '<red>Letiltva</red>'
 management:
@@ -2201,10 +2197,10 @@ catalog:
           <green>elérhető hivatalos kiegészítő.</green>
     icon:
       description-template: |
-        <dark_gray>[téma]</dark_gray>
-        <green>[telepítés]</green>
+        <dark_gray>[topic]</dark_gray>
+        <green>[install]</green>
 
-        <gray><italic>[leírás]</italic></gray>
+        <gray><italic>[description]</italic></gray>
 
         <yellow>Kattintson a </yellow><green>gombra a link eléréséhez</green>
         <green>legújabb kiadás.</green>

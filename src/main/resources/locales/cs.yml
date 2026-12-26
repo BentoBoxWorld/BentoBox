@@ -115,7 +115,7 @@ commands:
         Config.yml.
 
         <aqua>Pak spusťte očištění.</aqua>
-      purge-in-progress: '<red>Probíhá čištění. Použij </red><yellow>purge stop </yellow><red>k zastavení</red>'
+      purge-in-progress: '<red>Probíhá čištění. Počkejte, až skončí.</red>'
       scanning: >-
         <green>Skenování ostrovů v databázi. To může chvíli trvat v závislosti na</green>
         tom, kolik jich máte ...
@@ -272,8 +272,8 @@ commands:
     register:
       parameters: <Player>
       description: registrovat hráče na nevlastněný ostrov, na kterém se nacházíš
-      registered-island: '<green>Hráč registrován na ostrov [xyz].</green>'
-      reserved-island: '<green>Ostrov [xyz] rezervován pro hráče.</green>'
+      registered-island: '<green>Hráč [name] registrován na ostrov [xyz].</green>'
+      reserved-island: '<green>Ostrov [xyz] rezervován pro hráče [name].</green>'
       already-owned: '<red>Ostrov je již vlastněn jiným hráčem!</red>'
       no-island-here: '<red>Zde není žádný ostrov. Potvrď jeho vytvoření.</red>'
       in-deletion: '<gold>Tento ostrov čeká na smazání. Jeho registrace smazání zruší.
@@ -289,7 +289,7 @@ commands:
     unregister:
       parameters: <vlastník> [x,y,z]
       description: odregistrovat vlastníka z ostrova, ale zachovat bloky ostrova
-      unregistered-island: '<green>Hráč odregistrován z ostrova [xyz].</green>'
+      unregistered-island: '<green>Hráč [name] odregistrován z ostrova [xyz].</green>'
       errors:
         unknown-island-location: '<red>Neznámé [prefix_island] Umístění</red>'
         specify-island-location: '<red>Určete [prefix_island] Umístění ve formátu X, Y, Z</red>'
@@ -404,7 +404,7 @@ commands:
       confirmation: '<red>Opravdu chcete nastavit [xyz] jako centrum ochrany?</red>'
       success: '<green>Úspěšně nastaveno [xyz] jako centrum ochrany.</green>'
       fail: '<red>Nepodařilo se nastavit [xyz] jako centrum ochrany.</red>'
-      island-location-changed: '<green>[uživatel] změnil centrum ochrany ostrova na [xyz].</green>'
+      island-location-changed: '<green>[user] změnil centrum ochrany ostrova na [xyz].</green>'
       xyz-error: '<red>Zadejte tři celočíselné souřadnice: např. 100 120 100</red>'
     setspawn:
       description: nastavit ostrov jako spawn pro tento svět
@@ -421,7 +421,7 @@ commands:
         <red>Jste si jisti, že chcete nastavit toto místo jako spawn point pro</red>
         tento ostrov?
       success: '<green>Úspěšně nastavte toto místo jako spawn point pro tento ostrov.</green>'
-      island-spawnpoint-changed: '<green>[uživatel] změnil bod spawnování ostrova.</green>'
+      island-spawnpoint-changed: '<green>[user] změnil bod spawnování ostrova.</green>'
     settings:
       parameters: '[player]'
       description: otevřít systémová nastavení nebo nastavení ostrova hráče
@@ -485,7 +485,7 @@ commands:
       rename:
         parameters: <Název Blueprint> <Nové jméno>
         description: přejmenovat předlohu
-        success: '<green>Předloha </green><aqua>[old] </aqua><green>byla úspěšně přejmenována na </green><aqua>[name]</aqua><green>.</green>'
+        success: '<green>Předloha </green><aqua>[old] </aqua><green>byla úspěšně přejmenována na </green><aqua>[display]</aqua><green>. Název souboru je nyní </green><aqua>[name]</aqua><green>.</green>'
         pick-different-name: >-
           <red>Prosím, zvol jméno předlohy, které se liší od aktuálního jména</red>
           předlohy.
@@ -533,7 +533,7 @@ commands:
           pick-a-unique-name: Prosím, zvol více jedinečný název
           stripped-char-in-unique-name: >-
             <red>Některé znaky byly odstraněny, protože nejsou povoleny. </red><green>Nové</green>
-            ID bude <aqua>[jméno]</aqua><green>.</green>
+            ID bude <aqua>[name]</aqua><green>.</green>
           success: Povedlo se!
           conversation-prefix: '>'
         description:
@@ -798,7 +798,7 @@ commands:
       too-many-homes: '<red>Nelze nastavit – váš ostrov má maximálně [number] domů.</red>'
       home-set: '<gold>Domov tvého ostrova byl nastaven na tvou nynější pozici.</gold>'
       homes-are: 'Ostrovní domy <gold>jsou:</gold>'
-      home-list-syntax: '<gold>[jméno]</gold>'
+      home-list-syntax: '<gold>[name]</gold>'
       click-to-teleport: '<green>Klikněte pro teleportaci!</green>'
       nether:
         not-allowed: '<red>Nejsi oprávněn nastavit svůj domov v Netheru.</red>'
@@ -813,7 +813,7 @@ commands:
       name-too-long: '<red>Příliš dlouhé. Maximální délka je [number] znaků.</red>'
       name-already-exists: '<red>V tomto módu již existuje ostrov s tímto jménem.</red>'
       parameters: <name>
-      success: '<green>Úspěšně nastavte název svého ostrova na </green><aqua>[jméno]</aqua><green>.</green>'
+      success: '<green>Úspěšně nastavte název svého ostrova na </green><aqua>[name]</aqua><green>.</green>'
     renamehome:
       description: přejmenovat domovské místo
       parameters: '[domácí jméno]'
@@ -901,6 +901,7 @@ commands:
         you-are-a-coop-member: '<dark_green>Byl jsi učiněn pomocníkem hráčem [name]</dark_green>'
         success: '<green>Učinil jsi pomocníkem </green><aqua>[name].</aqua>'
         name-has-invited-you: '<green>[name] tě pozval jako pomocníka na svůj ostrov.</green>'
+        is-full: '<red>Nemůžete koopovat nikoho jiného.</red>'
       uncoop:
         description: odstranit pomocníka u hráče
         parameters: <Player>
@@ -912,7 +913,6 @@ commands:
           <red>Všichni členové ostrova se odhlásili, takže již nadále nejsi</red>
           pomocníkem na ostrově [name]
         success: '<aqua>[name] </aqua><green>již nadále není pomocníkem na tvém ostrově.</green>'
-        is-full: '<red>Nemůžete koopovat nikoho jiného.</red>'
       trust:
         description: dát hráči hodnost důvěryhodného na tvém ostrově
         parameters: <Player>

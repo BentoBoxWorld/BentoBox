@@ -1,5 +1,7 @@
 package world.bentobox.bentobox.listeners.flags.protection;
 
+import java.util.Optional;
+
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
@@ -16,6 +18,7 @@ import org.bukkit.event.player.PlayerInteractEntityEvent;
 
 import com.google.common.base.Enums;
 
+import world.bentobox.bentobox.api.flags.Flag;
 import world.bentobox.bentobox.api.flags.FlagListener;
 import world.bentobox.bentobox.lists.Flags;
 
@@ -57,6 +60,14 @@ public class BucketListener extends FlagListener {
         if (e.getItemStack() == null)
         {
             // Null-pointer check.
+            return;
+        }
+
+        // Scooping up a block that the game mode has a break flag for is breaking it
+        Optional<Flag> own = getBreakFlag(l);
+        if (own.isPresent())
+        {
+            this.checkIsland(e, p, l, own.get());
             return;
         }
 

@@ -20,6 +20,7 @@ import com.github.puregero.multilib.MultiLib;
 
 import world.bentobox.bentobox.api.commands.CompositeCommand;
 import world.bentobox.bentobox.api.configuration.WorldSettings;
+import world.bentobox.bentobox.api.flags.Flag;
 import world.bentobox.bentobox.util.Util;
 
 /**
@@ -91,6 +92,19 @@ public abstract class GameModeAddon extends Addon {
      */
     public List<String> getDefaultAllowedMobs() {
         return List.of("IRON_GOLEM");
+    }
+
+    /**
+     * Gets the protection flag that decides who may break the block at this location, if this
+     * game mode has one of its own for it. That flag is then the only one asked: it applies
+     * instead of BREAK_BLOCKS and the other flags that normally guard breaking a block.
+     * Override for blocks that are special to the game mode, e.g. OneBlock's magic block.
+     * @param location location of the block
+     * @return the flag, or empty if the usual flags apply
+     * @since 3.27.0
+     */
+    public Optional<Flag> getBreakFlag(@NonNull Location location) {
+        return Optional.empty();
     }
 
     /**

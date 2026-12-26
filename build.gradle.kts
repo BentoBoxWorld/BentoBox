@@ -48,7 +48,7 @@ paperweight.reobfArtifactConfiguration = io.papermc.paperweight.userdev.ReobfArt
 group = "world.bentobox" // From <groupId>
 
 // Base properties from <properties>
-val buildVersion = "3.26.0"
+val buildVersion = "3.27.0"
 val buildNumberDefault = "-LOCAL" // Local build identifier
 val snapshotSuffix = "-SNAPSHOT"  // Indicates development/snapshot version
 
@@ -103,7 +103,7 @@ val hikaricpVersion = "5.0.1"
 // because the plugin still runs on older lines.
 // Note 26.2 brought Adventure 5, which makes ClickEvent generic (payload() rather than value())
 // and seals Component so it cannot be mocked.
-val paperVersion = "26.4.build.61-alpha"
+val paperVersion = "26.4.1.build.74-alpha"
 // The paper-api line tests run against. It must be the MockBukkit artifact's MC line (its
 // registry validation hard-fails on an API/MockBukkit version mismatch); keep it equal to
 // paperVersion unless Paper gets ahead of MockBukkit. It has: there is no mockbukkit-v26.4 yet,

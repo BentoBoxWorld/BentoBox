@@ -114,7 +114,7 @@ commands:
         BentoBox.  
 
         <aqua>Depois, execute uma limpeza.</aqua>
-      purge-in-progress: '<red>Exclusão em progresso. Use </red><aqua>/[label] purge stop </aqua><red>para cancelar.</red>'
+      purge-in-progress: '<red>Exclusão em progresso. Aguarde a conclusão.</red>'
       scanning: >-
         <green>Escaneando ilhas na base de dados. Isso pode levar um tempo</green>
         dependendo de quantas você tem...
@@ -498,7 +498,7 @@ commands:
       rename:
         parameters: <nome do esquema> <novo nome>
         description: renomear um esquema
-        success: '<green>O esquema </green><aqua>[old] </aqua><green>foi renomeado para </green><aqua>[name]</aqua><green>com sucesso.</green>'
+        success: '<green>O esquema </green><aqua>[old] </aqua><green>foi renomeado com sucesso para </green><aqua>[display]</aqua><green>. O nome do arquivo agora é </green><aqua>[name]</aqua><green>.</green>'
         pick-different-name: '<red>Por favor especifique um nome diferente do nome atual do esquema.</red>'
       management:
         back: Voltar
@@ -917,6 +917,7 @@ commands:
         you-are-a-coop-member: '<dark_green></dark_green><aqua>[name]</aqua><green>te deu o cargo de contribuidor em sua ilha.</green>'
         success: '<green>Você deu a </green><aqua>[name]</aqua><green>o cargo de contribuidor.</green>'
         name-has-invited-you: '<green>Você foi convidado a ser um contribuidor na ilha de [name].</green>'
+        is-full: '<red>Você não pode dar o cargo de contribuidor a mais ninguém.</red>'
       uncoop:
         description: retirar o cargo de contribuidor de um jogador
         parameters: <jogador>
@@ -930,7 +931,6 @@ commands:
           <red>Todos os membros da ilha deslogaram, então você não é mais um</red>
           contribuidor na ilha de [name].
         success: '<aqua>[name] </aqua><green>não é mais um contribuidor de sua ilha.</green>'
-        is-full: '<red>Você não pode dar o cargo de contribuidor a mais ninguém.</red>'
       trust:
         description: dar o cargo de confiável a um jogador em sua ilha
         parameters: <jogador>
@@ -1096,7 +1096,7 @@ commands:
       description: listar jogadores banidos
       noone: '<green>Ninguém está banido nesta ilha.</green>'
       the-following: '<aqua>Os seguintes jogadores estão banidos:</aqua>'
-      names: '<red>[linha]</red>'
+      names: '<red>[line]</red>'
       you-can-ban: '<aqua>Você pode banir até </aqua><yellow>[number] </yellow><aqua>outros jogadores.</aqua>'
     settings:
       description: exibir configurações da ilha
@@ -1668,12 +1668,10 @@ protection:
         <green>dentro de um raio de 2-blocos.</green>
       scooping: '<green>Transformando sua obsidiana em lava. Tome cuidado da próxima vez!</green>'
       cooldown: '<red>Você deve esperar antes de recolher outro bloco de obsidiana.</red>'
-      obsidian-nearby: >-
+      obsidian-nearby: '<red>Há blocos de obsidiana em um raio de [radius] blocos desta obsidiana. Você não pode coletá-la como lava.</red>'
       lavaTip: |-
         <gold>Colete isso com um balde</gold>
         <gold>como lava novamente se precisar!</gold>
-        <red>Há blocos de obsidiana próximos, você não pode coletar esse bloco com</red>
-        balde. ([radius])
     OFFLINE_GROWTH:
       description: |-
         <green>Quando desabilitado, plantas</green>

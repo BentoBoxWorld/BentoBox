@@ -14,7 +14,9 @@ import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.atLeast;
 import static org.mockito.Mockito.clearInvocations;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.inOrder;
 import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -34,6 +36,8 @@ import org.bukkit.scheduler.BukkitTask;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
+import org.mockito.InOrder;
 import org.mockito.Mock;
 
 import com.google.gson.annotations.Expose;
@@ -431,6 +435,63 @@ class SQLDatabaseHandlerTest extends CommonTestSetup {
 
         assertFalse(future.get(5, TimeUnit.SECONDS));
         verify(plugin).logError(contains("Could not save object"));
+    }
+
+    /**
+     * An older save still in the queue must be written before the immediate one. If it ran afterwards
+     * it would replace the newer data.
+     */
+    @Test
+    void testSaveObjectNow_writesQueuedSavesFirst() throws Exception {
+        TestDataObject obj = new TestDataObject();
+        obj.setUniqueId("older");
+        CompletableFuture<Boolean> queued = handler.saveObject(obj);
+        obj.setUniqueId("newer");
+        clearInvocations(ps);
+
+        assertTrue(handler.saveObjectNow(obj).getNow(false));
+        handler.flush();
+
+        assertTrue(queued.getNow(false));
+        InOrder order = inOrder(ps);
+        order.verify(ps).setString(eq(1), contains("older"));
+        order.verify(ps).execute();
+        order.verify(ps).setString(eq(1), contains("newer"));
+        order.verify(ps).execute();
+        verify(ps, times(2)).execute();
+    }
+
+    /**
+     * The async task must leave writes queued once BentoBox is disabled, because they refuse to run
+     * outside a flush. Taking them off the queue would lose them.
+     */
+    @Test
+    void testAsyncTask_pluginDisabled_leavesWritesForFlush() {
+        ArgumentCaptor<Runnable> asyncTask = ArgumentCaptor.forClass(Runnable.class);
+        verify(sch, atLeast(1)).runTaskTimerAsynchronously(any(), asyncTask.capture(), anyLong(), anyLong());
+        CompletableFuture<Boolean> queued = handler.saveObject(new TestDataObject());
+
+        when(plugin.isEnabled()).thenReturn(false);
+        asyncTask.getValue().run();
+        assertFalse(queued.isDone());
+
+        handler.flush();
+        assertTrue(queued.getNow(false));
+    }
+
+    /**
+     * Handlers that use saveInstance (SQLite, PostgreSQL) must also write directly once BentoBox is
+     * disabled, because the final player and island saves happen after the last flush.
+     */
+    @Test
+    void testSaveInstance_pluginDisabled_storesSynchronously() {
+        when(plugin.isEnabled()).thenReturn(false);
+
+        CompletableFuture<Boolean> future = handler.saveInstance(new TestDataObject(), false, "Test",
+                (statement, json, _) -> statement.setString(1, json));
+
+        assertTrue(future.getNow(false));
+        assertTrue(handler.queue().isEmpty());
     }
 
     // ── flush ────────────────────────────────────────────────────────────────

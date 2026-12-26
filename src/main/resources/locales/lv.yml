@@ -120,7 +120,7 @@ commands:
         config.yml.  
 
         <aqua>Pēc tam veiciet iztīrīšanu.</aqua>
-      purge-in-progress: '<red>Notiek salu dzēšana. Izmanto ''</red><yellow>[label] purge stop</yellow><red>'', lai atceltu.</red>'
+      purge-in-progress: '<red>Notiek salu dzēšana. Lūdzu, uzgaidi, līdz tā beigsies.</red>'
       scanning: >-
         <green>Skenēšana salām datubāzē. Tas var aizņemt laiku atkarībā no tā, cik</green>
         daudz jums ir...
@@ -283,8 +283,8 @@ commands:
       description: >-
         piereģistrē spēlētāju pie salas, kurai nav īpašnieka un uz kuras tu
         stāvi
-      registered-island: '<green>Piereģistrē spēlētāju pie salas ar koordinātēm [xyz].</green>'
-      reserved-island: '<green>Sala ir rezērvēta [xyz] priekš spēlētāja.</green>'
+      registered-island: '<green>Spēlētājs [name] piereģistrēts pie salas ar koordinātēm [xyz].</green>'
+      reserved-island: '<green>Sala [xyz] ir rezervēta spēlētājam [name].</green>'
       already-owned: '<red>Sala jau pieder citam spēlētājam!</red>'
       no-island-here: '<red>Šeit neatrodas neviena sala! Apstiprini, lai izveidotu.</red>'
       in-deletion: '<gold>Šī sala gaida dzēšanu. Tās reģistrēšana atcels dzēšanu. Ievadi
@@ -302,7 +302,7 @@ commands:
     unregister:
       parameters: <īpašnieks> [x,y,z]
       description: atreģistrē īpašnieku no salas paturot salas blokus
-      unregistered-island: '<green>Spēlētājs atreģistrēts no salas ar koordinātēm [xyz].</green>'
+      unregistered-island: '<green>Spēlētājs [name] atreģistrēts no salas ar koordinātēm [xyz].</green>'
       errors:
         unknown-island-location: '<red>Nezināms [prefix_island] atrašanās vieta</red>'
         specify-island-location: '<red>Norādiet [prefix_island] atrašanās vietu x,y,z formātā</red>'
@@ -398,7 +398,7 @@ commands:
     getrank:
       parameters: <spēlētājs>
       description: atgriež spēlētāja rangu komandā
-      rank-is: '<green>Spēlētājam ir [rank] rangs uz viņa salas.</green>'
+      rank-is: '<green>Rangs uz spēlētāja [name] salas ir [rank].</green>'
     setrank:
       parameters: <spēlētājs> <rangs> [[prefix_island] īpašnieks | x,y,z]
       description: 'paaugstina vai pazemina spēlētāju uz rangu viņa komandas [prefix_island] vai [prefix_island], kas norādīta pēc īpašnieka vai centra x,y,z'
@@ -406,7 +406,7 @@ commands:
       not-possible: '<red>Rangam ir jābūt lielākam par apmeklētāju</red>'
       cannot-set-owner: '<red>Īpašnieka rangu nevar iestatīt vai mainīt. Izmanto </red><yellow>setowner</yellow><red>, lai nodotu īpašumtiesības.</red>'
       already-rank: '<red>[name] jau ir [rank] šajā [prefix_island].</red>'
-      rank-set: '<green>Spēlētājam nomainīts rangs no [from] uz [to].</green>'
+      rank-set: '<green>Rangs uz spēlētāja [name] salas nomainīts no [from] uz [to].</green>'
       admin-changed-rank: '<gold>Administrators iestatīja tavu rangu </gold><aqua>[name]</aqua><gold> [prefix_island] uz </gold><aqua>[rank]</aqua><gold>.</gold>'
     setprotectionlocation:
       parameters: '[x y z koordinātas]'
@@ -502,7 +502,7 @@ commands:
       rename:
         parameters: <shēmas plāna nosaukums> <jaunais nosaukums>
         description: pārsaukt shēmas plānu
-        success: '<green>Shēmas plāns </green><aqua>[old] </aqua><green>veiksmīgi pārsaukts par </green><aqua>[name]</aqua><green>.</green>'
+        success: '<green>Shēmas plāns </green><aqua>[old] </aqua><green>veiksmīgi pārsaukts par </green><aqua>[display]</aqua><green>. Faila nosaukums tagad ir </green><aqua>[name]</aqua><green>.</green>'
         pick-different-name: '<red>Lūdzu izvēlies citu shēmas plāna nosaukumu.</red>'
       management:
         back: Atpakaļ
@@ -680,7 +680,7 @@ commands:
       loaded-addons: 'Ielādētie Papildinājumi:'
       loaded-game-worlds: 'Ielādētās spēles pasaules:'
       addon-syntax: '<dark_green>[name] </dark_green><dark_aqua>[version] </dark_aqua><gray>(</gray><dark_aqua>[state]</dark_aqua><gray>)</gray>'
-      game-world: '<dark_green>[name] </dark_green><gray>(</gray><dark_aqua>[addon]</dark_aqua><gray>): </gray><green>Overworld</green><gray>, </gray>Nether<gray>, </gray>End'
+      game-world: '<dark_green>[name] </dark_green><gray>(</gray><dark_aqua>[addon]</dark_aqua><gray>): </gray><dark_aqua>[worlds]</dark_aqua>'
       server: '<dark_green>Darbojas uz </dark_green><dark_aqua>[name] [version]</dark_aqua><dark_green>.</dark_green>'
       database: '<dark_green>Databāze: </dark_green><dark_aqua>[database]</dark_aqua>'
     manage:
@@ -918,6 +918,7 @@ commands:
         you-are-a-coop-member: '<dark_green>Tu esi uzstādīts kā sabiedrotajs spēlētājam [name]</dark_green>'
         success: '<green>Sabiedrotā rangs uzstādīts spēlētājam </green><aqua>[name].</aqua>'
         name-has-invited-you: '<green>[name] ielūdza tevi pievienoties savai salai kā sabiedrotais.</green>'
+        is-full: '<red>Tu nevari pievienot nevienu citu.</red>'
       uncoop:
         description: noņemt spēlētājam sabiedrotā rangu
         parameters: <spēlētājs>
@@ -929,7 +930,6 @@ commands:
           <red>Visi salas spēlētāji ir izgājuši, tā ka tu vairs neesi sabiedrotais</red>
           [name] salā.
         success: '<aqua>[name] </aqua><green>vairs nav sabiedrotais uz tavas salas.</green>'
-        is-full: '<red>Tu nevari pievienot nevienu citu.</red>'
       trust:
         description: uzstādīt spēlētājam uzticams rangu
         parameters: <spēlētājs>
@@ -1620,7 +1620,7 @@ protection:
       description: Pārslēgt dabisko monstru spawnu
       name: Monstru dabiska parādīšanās
     MONSTER_SPAWNERS_SPAWN:
-      description: Pārslēdziet monstru radīšanu ar spawners [spawners]
+      description: 'Pārslēdziet monstru radīšanu ar spawners'
       name: Monstru radītāji
     MOUNT_INVENTORY:
       description: |-

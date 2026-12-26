@@ -278,7 +278,7 @@ public class BlockInteractionListener extends FlagListener
         
         if (block.getState() instanceof BrushableBlock && BlockInteractionListener.holds(player, Material.BRUSH)) {
             // Protect this using break blocks flag for now. Maybe in the future it can have its own flag.
-            this.checkIsland(e, player, loc, Flags.BREAK_BLOCKS);
+            this.checkIsland(e, player, loc, getBreakFlag(loc).orElse(Flags.BREAK_BLOCKS));
             return true;
         }
         return false;
@@ -295,7 +295,11 @@ public class BlockInteractionListener extends FlagListener
     @EventHandler(priority = EventPriority.NORMAL, ignoreCancelled = true)
     public void onBlockBreak(final BlockBreakEvent e)
     {
-        this.checkClickedBlock(e, e.getPlayer(), e.getBlock());
+        // A block with a break flag of its own has been checked against that one already
+        if (getBreakFlag(e.getBlock().getLocation()).isEmpty())
+        {
+            this.checkClickedBlock(e, e.getPlayer(), e.getBlock());
+        }
     }
 
 

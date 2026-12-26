@@ -5,10 +5,12 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
@@ -34,9 +36,13 @@ import org.bukkit.entity.EntityType;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 
+import io.papermc.paper.plugin.configuration.PluginMeta;
 import world.bentobox.bentobox.CommonTestSetup;
+import world.bentobox.bentobox.api.configuration.ConfigComment;
+import world.bentobox.bentobox.api.configuration.ConfigEntry;
 import world.bentobox.bentobox.database.objects.DataObject;
 import world.bentobox.bentobox.util.Util;
 
@@ -73,6 +79,40 @@ class YamlDatabaseHandlerTest extends CommonTestSetup {
         public void setItems(List<String> items) { this.items = items; }
         public Material getMaterial() { return material; }
         public void setMaterial(Material material) { this.material = material; }
+    }
+
+    /**
+     * DataObject carrying {@link ConfigComment} and {@link ConfigEntry} annotations, to check that
+     * comments are written into the saved YAML.
+     */
+    @ConfigComment("Header line one")
+    @ConfigComment("Header for version [version]")
+    public static class CommentedObject implements DataObject {
+        private String uniqueId = "commented";
+
+        @ConfigComment("The display name")
+        @ConfigComment("")
+        @ConfigEntry(path = "general.display.name", since = "1.5.0", needsRestart = true)
+        private String name = "Bento";
+
+        @ConfigComment("A list of things")
+        @ConfigEntry(path = "general.things")
+        private List<String> things = List.of("a", "b");
+
+        @ConfigComment("Never written")
+        @ConfigEntry(path = "general.secret", hidden = true)
+        private String secret = "shh";
+
+        @Override
+        public String getUniqueId() { return uniqueId; }
+        @Override
+        public void setUniqueId(String uniqueId) { this.uniqueId = uniqueId; }
+        public String getName() { return name; }
+        public void setName(String name) { this.name = name; }
+        public List<String> getThings() { return things; }
+        public void setThings(List<String> things) { this.things = things; }
+        public String getSecret() { return secret; }
+        public void setSecret(String secret) { this.secret = secret; }
     }
 
     @Mock
@@ -560,7 +600,7 @@ class YamlDatabaseHandlerTest extends CommonTestSetup {
         obj.setName("Test Save");
         obj.setCount(10);
 
-        when(connector.saveYamlFile(anyString(), anyString(), anyString(), any())).thenReturn(true);
+        when(connector.saveYamlFile(anyString(), anyString(), anyString())).thenReturn(true);
 
         CompletableFuture<Boolean> result = handler.saveObject(obj);
         // During shutdown, processFile runs sync
@@ -579,86 +619,121 @@ class YamlDatabaseHandlerTest extends CommonTestSetup {
         obj.setItems(List.of("item1", "item2"));
         obj.setMaterial(Material.DIAMOND);
 
-        when(connector.saveYamlFile(anyString(), anyString(), anyString(), any())).thenReturn(true);
+        when(connector.saveYamlFile(anyString(), anyString(), anyString())).thenReturn(true);
 
         CompletableFuture<Boolean> result = handler.saveObject(obj);
         assertTrue(result.join());
-        verify(connector).saveYamlFile(anyString(), anyString(), eq("coll-save"), any());
+        verify(connector).saveYamlFile(anyString(), anyString(), eq("coll-save"));
     }
 
-    // ---- deleteObject() ----
-
+    /**
+     * The object must be serialized before saveObject returns. If it is read later on another thread, changes
+     * made in the meantime can cause a ConcurrentModificationException and the save is lost.
+     */
     @Test
-    void testDeleteObjectNull() throws Exception {
-        handler.deleteObject(null);
-        verify(plugin).logError("YAML database request to delete a null.");
-    }
-
-    @Test
-    void testDeleteObject() throws Exception {
-        when(plugin.isEnabled()).thenReturn(false); // sync delete
-
+    void testSaveObjectSerializesOnCallingThread() throws Exception {
+        when(plugin.isEnabled()).thenReturn(true);
+        when(connector.saveYamlFile(anyString(), anyString(), anyString())).thenReturn(true);
+        YamlDatabaseHandler<TestDataObject> queued = new YamlDatabaseHandler<>(plugin, TestDataObject.class, connector);
         TestDataObject obj = new TestDataObject();
-        obj.setUniqueId("del-test");
+        obj.setUniqueId("snapshot");
+        obj.getScores().put("before", 1);
 
-        // Create the file so delete can find it
-        File tableFolder = new File(plugin.getDataFolder(), "database" + File.separator + "TestDataObject");
-        tableFolder.mkdirs();
-        File ymlFile = new File(tableFolder, "del-test.yml");
-        ymlFile.createNewFile();
-        assertTrue(ymlFile.exists());
+        CompletableFuture<Boolean> result = queued.saveObject(obj);
+        obj.getScores().put("after", 2);
 
-        handler.deleteObject(obj);
-
-        // File should be deleted
-        assertFalse(ymlFile.exists());
-    }
-
-    // ---- deleteID() ----
-
-    @Test
-    void testDeleteID() throws Exception {
-        when(plugin.isEnabled()).thenReturn(false); // sync delete
-
-        // Create the file
-        File tableFolder = new File(plugin.getDataFolder(), "database" + File.separator + "TestDataObject");
-        tableFolder.mkdirs();
-        File ymlFile = new File(tableFolder, "delete-me.yml");
-        ymlFile.createNewFile();
-        assertTrue(ymlFile.exists());
-
-        handler.deleteID("delete-me");
-
-        assertFalse(ymlFile.exists());
+        // The write itself is still queued
+        assertFalse(result.isDone());
+        verify(connector, never()).saveYamlFile(anyString(), anyString(), anyString());
+        queued.flush();
+        assertTrue(result.getNow(false));
+        ArgumentCaptor<String> data = ArgumentCaptor.forClass(String.class);
+        verify(connector).saveYamlFile(data.capture(), anyString(), eq("snapshot"));
+        assertTrue(data.getValue().contains("before: 1"));
+        assertFalse(data.getValue().contains("after"));
     }
 
     @Test
-    void testDeleteIDWithYmlSuffix() throws Exception {
-        when(plugin.isEnabled()).thenReturn(false); // sync delete
+    void testSaveObjectNowBypassesQueue() throws Exception {
+        when(plugin.isEnabled()).thenReturn(true);
+        when(connector.saveYamlFile(anyString(), anyString(), anyString())).thenReturn(true);
+        YamlDatabaseHandler<TestDataObject> queued = new YamlDatabaseHandler<>(plugin, TestDataObject.class, connector);
 
-        File tableFolder = new File(plugin.getDataFolder(), "database" + File.separator + "TestDataObject");
-        tableFolder.mkdirs();
-        File ymlFile = new File(tableFolder, "already-has.yml");
-        ymlFile.createNewFile();
-        assertTrue(ymlFile.exists());
+        assertTrue(queued.saveObjectNow(new TestDataObject()).getNow(false));
+        verify(connector).saveYamlFile(anyString(), anyString(), eq("test"));
+    }
 
-        handler.deleteID("already-has.yml");
+    /**
+     * A failure while serializing must complete the future rather than leave the caller waiting forever.
+     */
+    @Test
+    void testSaveObjectSerializationFailureCompletesFuture() throws Exception {
+        TestDataObject obj = new TestDataObject() {
+            @Override
+            public Map<String, Integer> getScores() { throw new IllegalStateException("broken"); }
+        };
+        assertFalse(handler.saveObject(obj).getNow(true));
+        verify(plugin).logStacktrace(any());
 
-        assertFalse(ymlFile.exists());
+        // No unique id available: thrown as a RuntimeException from the handler itself
+        TestDataObject noId = new TestDataObject();
+        noId.setUniqueId("");
+        when(connector.getUniqueId(anyString())).thenReturn("");
+        assertFalse(handler.saveObject(noId).getNow(true));
     }
 
     @Test
-    void testDeleteIDNull() {
-        when(plugin.isEnabled()).thenReturn(false);
-        // Should not throw
-        assertDoesNotThrow(() -> handler.deleteID(null));
+    void testSaveObjectWritesComments() throws Exception {
+        when(plugin.isShutdown()).thenReturn(true);
+        PluginMeta meta = org.mockito.Mockito.mock(PluginMeta.class);
+        when(meta.getVersion()).thenReturn("9.9.9");
+        when(plugin.getPluginMeta()).thenReturn(meta);
+        when(connector.saveYamlFile(anyString(), anyString(), anyString())).thenReturn(true);
+        YamlDatabaseHandler<CommentedObject> commentedHandler = new YamlDatabaseHandler<>(plugin, CommentedObject.class, connector);
+
+        assertTrue(commentedHandler.saveObject(new CommentedObject()).join());
+
+        ArgumentCaptor<String> data = ArgumentCaptor.forClass(String.class);
+        verify(connector).saveYamlFile(data.capture(), anyString(), eq("commented"));
+        String expected = """
+                # Header line one
+                # Header for version 9.9.9
+
+                uniqueId: commented
+                general:
+                  display:
+                    # The display name
+                    #
+                    # Added since 1.5.0.
+                    # /!\\ In order to apply the changes made to this option, you must restart your server. Reloading BentoBox or the server won't work.
+                    name: Bento
+                  # A list of things
+                  things:
+                  - a
+                  - b
+                """;
+        assertEquals(expected, data.getValue());
+
+        // The comments are not keys: the file reads back with only the real values
+        YamlConfiguration reloaded = new YamlConfiguration();
+        reloaded.loadFromString(data.getValue());
+        assertEquals(Set.of("uniqueId", "general", "general.display", "general.display.name", "general.things"),
+                reloaded.getKeys(true));
+    }
+
+    // ---- unsupported database operations ----
+
+    @Test
+    void testDeleteIsNotSupported() {
+        TestDataObject obj = new TestDataObject();
+        assertThrows(UnsupportedOperationException.class, () -> handler.deleteObject(obj));
+        assertThrows(UnsupportedOperationException.class, () -> handler.deleteID("test"));
     }
 
     @Test
-    void testDeleteIDNoFolder() {
-        when(plugin.isEnabled()).thenReturn(false);
-        // Folder doesn't exist - should not throw
-        assertDoesNotThrow(() -> handler.deleteID("nonexistent"));
+    void testYamlIsNotADatabase() {
+        YamlDatabase database = new YamlDatabase();
+        assertThrows(UnsupportedOperationException.class, () -> database.getHandler(TestDataObject.class));
     }
 
     // ---- close() ----
@@ -694,7 +769,7 @@ class YamlDatabaseHandlerTest extends CommonTestSetup {
     void testSaveObjectGeneratesUniqueId() throws Exception {
         when(plugin.isShutdown()).thenReturn(true);
         when(connector.getUniqueId("TestDataObject")).thenReturn("generated-id");
-        when(connector.saveYamlFile(anyString(), anyString(), anyString(), any())).thenReturn(true);
+        when(connector.saveYamlFile(anyString(), anyString(), anyString())).thenReturn(true);
 
         TestDataObject obj = new TestDataObject();
         obj.setUniqueId(""); // empty, should trigger generation
@@ -710,7 +785,7 @@ class YamlDatabaseHandlerTest extends CommonTestSetup {
     void testSaveObjectNullUniqueId() throws Exception {
         when(plugin.isShutdown()).thenReturn(true);
         when(connector.getUniqueId("TestDataObject")).thenReturn("auto-id");
-        when(connector.saveYamlFile(anyString(), anyString(), anyString(), any())).thenReturn(true);
+        when(connector.saveYamlFile(anyString(), anyString(), anyString())).thenReturn(true);
 
         TestDataObject obj = new TestDataObject();
         obj.setUniqueId(null);

@@ -247,6 +247,32 @@ class ObsidianScoopingListenerTest extends CommonTestSetup {
         assertFalse(listener.onPlayerInteract(event));
     }
 
+    @Test
+    void testOnPlayerInteractCooldownOpExempt() {
+        when(mockPlayer.isOp()).thenReturn(true);
+        assertCanScoopTwice();
+    }
+
+    @Test
+    void testOnPlayerInteractCooldownBypassPermission() {
+        when(iwm.getPermissionPrefix(any())).thenReturn("bskyblock.");
+        when(mockPlayer.hasPermission("bskyblock.mod.bypasscooldowns")).thenReturn(true);
+        assertCanScoopTwice();
+    }
+
+    private void assertCanScoopTwice() {
+        when(item.getType()).thenReturn(Material.BUCKET);
+        when(clickedBlock.getType()).thenReturn(Material.OBSIDIAN);
+        Block airBlock = mock(Block.class);
+        when(airBlock.getType()).thenReturn(Material.AIR);
+        when(world.getBlockAt(Mockito.anyInt(), Mockito.anyInt(), Mockito.anyInt())).thenReturn(airBlock);
+        PlayerInteractEvent event = new PlayerInteractEvent(mockPlayer, Action.RIGHT_CLICK_BLOCK, item, clickedBlock,
+                BlockFace.EAST);
+
+        assertTrue(listener.onPlayerInteract(event));
+        assertTrue(listener.onPlayerInteract(event));
+    }
+
     // --- Tests for BlockFormEvent (lava tip hologram) ---
 
     @Test

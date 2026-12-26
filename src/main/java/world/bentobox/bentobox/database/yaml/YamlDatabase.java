@@ -4,6 +4,10 @@ import world.bentobox.bentobox.BentoBox;
 import world.bentobox.bentobox.database.AbstractDatabaseHandler;
 import world.bentobox.bentobox.database.DatabaseSetup;
 
+/**
+ * Reads and writes YAML config files. YAML is no longer supported as a database, so only
+ * {@link #getConfig(Class)} can be used.
+ */
 public class YamlDatabase implements DatabaseSetup {
 
     private final YamlDatabaseConnector connector = new YamlDatabaseConnector(BentoBox.getInstance());
@@ -18,12 +22,13 @@ public class YamlDatabase implements DatabaseSetup {
         return new ConfigHandler<>(BentoBox.getInstance(), type, connector);
     }
 
-    /* (non-Javadoc)
-     * @see world.bentobox.bentobox.database.DatabaseSetup#getHandler(java.lang.Class)
+    /**
+     * YAML is no longer supported as a database.
+     * @throws UnsupportedOperationException always
      */
     @Override
     public <T> AbstractDatabaseHandler<T> getHandler(Class<T> type) {
-        return new YamlDatabaseHandler<>(BentoBox.getInstance(), type, connector);
+        throw new UnsupportedOperationException("YAML is no longer supported as a database");
     }
 
 }

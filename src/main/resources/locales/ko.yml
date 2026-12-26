@@ -114,7 +114,7 @@ commands:
         설정하세요.  
 
         <aqua>그런 다음 제거 작업을 실행하세요.</aqua>
-      purge-in-progress: '<red>청소가 진행중입니다.</red><aqua>/[label] purge stop </aqua><red>를 사용해 취소할수 있습니다.</red>'
+      purge-in-progress: '<red>청소가 진행 중입니다. 끝날 때까지 기다려 주세요.</red>'
       scanning: '<green>데이터베이스에서 섬을 스캔하는 중입니다. 보유한 섬의 수에 따라 시간이 걸릴 수 있습니다...</green>'
       scanning-in-progress: '<red>스캔 진행 중, 잠시 기다려 주십시오.</red>'
       none-found: '<red>정리할 섬이 없습니다.</red>'
@@ -459,7 +459,7 @@ commands:
       rename:
         parameters: <설계도 이름> <새 이름>
         description: 설계도이름을 다시 설정합니다
-        success: '<green>설계도의 이름을 </green><aqua>[old] </aqua><green> 에서 </green><aqua>[name]</aqua><green>로 바꿨습니다.</green>'
+        success: '<green>설계도의 이름을 </green><aqua>[old] </aqua><green>에서 </green><aqua>[display]</aqua><green>(으)로 바꿨습니다. 파일 이름: </green><aqua>[name]</aqua>'
         pick-different-name: '<red>현재 설계도의 이름과 다른 이름을 입력해주세요</red>'
       management:
         back: 돌아가기
@@ -514,7 +514,7 @@ commands:
           default-color: ''
           success: 완료!
           cancelling: 취소중
-        slot: '<white>선호 슬롯 [번호]</white>'
+        slot: '<white>선호 슬롯 [number]</white>'
         slot-instructions: |
           <green>좌클릭으로 증가</green>
           <green>우클릭으로 감소</green>
@@ -681,7 +681,7 @@ commands:
       description: 섬으로 이동하기
       teleport: '<green>섬으로 이동하는중입니다..</green>'
       in-progress: '<green>텔레포트 중입니다, 잠시만 기다려 주십시오...</green>'
-      teleported: '<green>집 </green><yellow># [번호] (으)로 이동했습니다.</yellow>'
+      teleported: '<green>집 </green><yellow># [number] (으)로 이동했습니다.</yellow>'
       failure: '<red>전송이 어떤 이유로 실패했습니다. 나중에 다시 시도해 주세요.</red>'
       unknown-home: '<red>알 수 없는 홈 이름입니다!</red>'
       picker:
@@ -857,6 +857,7 @@ commands:
         you-are-a-coop-member: '<dark_green>당신은 </dark_green><aqua>[name]</aqua><green>의 섬의 알바생으로 등록되었습니다.</green>'
         success: '<green>당신은 </green><aqua>[name]을 알바생으로 등록했습니다</aqua>'
         name-has-invited-you: '<green>[name] 이 당신을 자신의 섬에서 알바생으로 등록하고자 합니다.</green>'
+        is-full: '<red>당신은 더이상 알바생을 등록할수 없습니다</red>'
       uncoop:
         description: 플레이어를 알바생에서 짜릅니다
         parameters: <플레이어>
@@ -864,9 +865,8 @@ commands:
         cannot-uncoop-member: '<red>섬원을 알바생에서 짜를수 없습니다!</red>'
         player-not-cooped: '<red>그 플레이어는 알바생이 아닙니다!</red>'
         you-are-no-longer-a-coop-member: '<red>당신은 더이상 [name]의 섬의 알바생이 아닙니다</red>'
-        all-members-logged-off: '<red>당신이 알바생으로 등록된 섬의 섬원들이 모두 오프라인이 되어 당신은 더이상 알바생이 아닙니다</red>'
+        all-members-logged-off: '<red>[name]의 섬의 섬원들이 모두 오프라인이 되어 당신은 더이상 그 섬의 알바생이 아닙니다</red>'
         success: '<aqua>[name] </aqua><green>은 더이상 당신의 섬의 알바생이 아닙니다</green>'
-        is-full: '<red>당신은 더이상 알바생을 등록할수 없습니다</red>'
       trust:
         description: 플레이어를 당신의 섬에서 "신뢰되는 유저"등급으로 등록합니다
         parameters: <플레이어>
@@ -927,7 +927,7 @@ commands:
               coop: '<green>플레이어를 협동 모드로 전환하기</green>'
             SHIFT_LEFT:
               name: '<aqua>왼쪽 Shift 클릭</aqua>'
-              trust: '<green>플레이어를 신뢰하려면 [ ]를 입력하세요.</green>'
+              trust: '<green>플레이어 신뢰하기</green>'
           buttons:
             member:
               # Name shown on a prospect's head in the invite panel. Placeholders: [name], [display_name].

@@ -339,9 +339,10 @@ public class SQLDatabaseHandler<T> extends AbstractJSONDatabaseHandler<T>
             }
         };
 
-        if (forceSync)
+        if (forceSync || !this.plugin.isEnabled())
         {
-            write.run();
+            // Once BentoBox is disabled nothing drains the queue, so a queued write would be lost
+            this.writeNow(write);
         }
         else
         {
@@ -390,8 +391,9 @@ public class SQLDatabaseHandler<T> extends AbstractJSONDatabaseHandler<T>
         }
         else
         {
-            // Sync
-            this.store(completableFuture, instance.getClass().getName(), toStore, this.sqlConfig.getSaveObjectSQL(), false);
+            // Sync, after anything already queued
+            this.writeNow(() -> this.store(completableFuture, instance.getClass().getName(), toStore,
+                    this.sqlConfig.getSaveObjectSQL(), false));
         }
 
         return completableFuture;

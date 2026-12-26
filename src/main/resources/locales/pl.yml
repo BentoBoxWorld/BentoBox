@@ -27,7 +27,7 @@ general:
   beta: '<light_purple><bold>To polecenie jest w wersji beta. Upewnij się, że masz kopie zapasowe!</bold></light_purple>'
   errors:
     command-cancelled: '<red>Komenda anulowana</red>'
-    no-permission: '<red>Nie masz uprawnień do wykonywania tego polecenia.</red>'
+    no-permission: '<red>Nie masz uprawnień do wykonywania tego polecenia (</red><gray>[permission]</gray><red>).</red>'
     insufficient-rank: >-
       <red>Twoja ranga nie jest wystarczająco wysoka, aby to zrobić! (</red><gray>[rank]</gray><red></red>
       )
@@ -43,7 +43,7 @@ general:
     player-is-not-owner: '<aqua>[name] </aqua><red>nie jest właścicielem wyspy!</red>'
     not-in-team: '<red>Ten gracz nie jest w twojej drużynie.</red>'
     offline-player: '<red>Ten gracz jest offline lub nie istnieje.</red>'
-    unknown-player: '<red>Nieznany gracz!</red>'
+    unknown-player: '<red>Nieznany gracz: [name]!</red>'
     general: '<red>To polecenie nie jest jeszcze gotowe - skontaktuj się z administratorem</red>'
     unknown-command: '<red>Nieznane polecenie. Wpisz </red><aqua>/[label] help </aqua><red>aby wyświetlić pomoc.</red>'
     wrong-world: '<red>Nie jesteś we właściwym świecie, aby to zrobić!</red>'
@@ -121,7 +121,7 @@ commands:
         BentoBoxa.  
 
         <aqua>Następnie uruchom czyszczenie.</aqua>
-      purge-in-progress: '<red>Usuwanie wysp... Użyj </red><aqua>purge stop</aqua><red>, by przerwać</red>'
+      purge-in-progress: '<red>Usuwanie wysp w toku. Poczekaj na zakończenie.</red>'
       scanning: >-
         <green>Skanowanie wysp w bazie danych. Może to chwilę potrwać w zależności</green>
         od tego, ile ich masz...
@@ -195,7 +195,7 @@ commands:
         duplicate-member: >-
           <red>Gracz [name] jest członkiem więcej niż jednego [prefix_island] w</red>
           bazie danych
-        rank-on-island: '<red>[rangę] na [prefix_island] w [xyz]</red>'
+        rank-on-island: '<red>[rank] na [prefix_island] w [xyz]</red>'
         fixed: '<green>Naprawiono</green>'
         done: '<green>Gotowe</green>'
       kick:
@@ -209,7 +209,7 @@ commands:
         specify-island: '<red>Stań na [prefix_island] i uruchom to w grze, lub podaj obecnego właściciela wyspy: </red><yellow>setowner <player> <island owner></yellow>'
         parameters: <gracz>
         description: uczyń gracza liderem wyspy
-        already-owner: '<red>Gracz jest już liderem!</red>'
+        already-owner: '<red>Gracz [name] jest już liderem!</red>'
         must-be-on-island: '<red>Musisz być na [prefix_island], aby ustawić właściciela</red>'
         confirmation: >-
           <green>Czy na pewno chcesz ustawić [name] jako właściciela [prefix_island]</green>
@@ -283,8 +283,8 @@ commands:
     register:
       parameters: <gracz>
       description: zarejestruj gracza na niezamieszkanej wyspie, na której jesteś
-      registered-island: '<green>Zarejestrowano gracza na wyspie na [xyz].</green>'
-      reserved-island: '<green>Zarezerwowano wyspę na [xyz] dla gracza.</green>'
+      registered-island: '<green>Zarejestrowano gracza [name] na wyspie na [xyz].</green>'
+      reserved-island: '<green>Zarezerwowano wyspę na [xyz] dla gracza [name].</green>'
       already-owned: '<red>Wyspa jest już własnością innego gracza!</red>'
       no-island-here: '<red>Tu nie ma wyspy. Potwierdź, aby ją utworzyć.</red>'
       in-deletion: '<gold>Ta wyspa oczekuje na usunięcie. Zarejestrowanie jej anuluje
@@ -300,7 +300,7 @@ commands:
     unregister:
       parameters: <właściciel> [x,y,z]
       description: wyrejestruj właściciela z wyspy, ale zachowaj bloki wyspy
-      unregistered-island: '<green>Wyrejestrowano gracza z wyspy [xyz].</green>'
+      unregistered-island: '<green>Wyrejestrowano gracza [name] z wyspy [xyz].</green>'
       errors:
         unknown-island-location: '<red>Nieznana [prefix_island] lokalizacja</red>'
         specify-island-location: '<red>Określ lokalizację [prefix_island] w formacie x,y,z</red>'
@@ -400,7 +400,7 @@ commands:
     getrank:
       parameters: <gracz>
       description: zdobądź role gracza na jego wyspie
-      rank-is: '<green>Rola [rank] na jego wyspie.</green>'
+      rank-is: '<green>Rola na wyspie gracza [name]: [rank].</green>'
     setrank:
       parameters: <gracz> <ranga> [właściciel [prefix_island] | x,y,z]
       description: 'awansuje lub degraduje gracza do rangi na [prefix_island] jego drużyny, lub na [prefix_island] wskazanej przez właściciela lub środek x,y,z'
@@ -408,7 +408,7 @@ commands:
       not-possible: '<red>Ranga musi być wyższa niż ranga gościa.</red>'
       cannot-set-owner: '<red>Nie możesz ustawić ani zmienić rangi właściciela. Użyj </red><yellow>setowner</yellow><red>, aby przenieść własność.</red>'
       already-rank: '<red>[name] ma już rangę [rank] na tej [prefix_island].</red>'
-      rank-set: '<green>Rola ustawiona z [from] na [to].</green>'
+      rank-set: '<green>Zmieniono rolę z [from] na [to] na wyspie gracza [name].</green>'
       admin-changed-rank: '<gold>Administrator ustawił twoją rangę na [prefix_island] gracza </gold><aqua>[name]</aqua><gold> na </gold><aqua>[rank]</aqua><gold>.</gold>'
     setprotectionlocation:
       parameters: '[x y z współrzędne]'
@@ -420,7 +420,7 @@ commands:
       success: '<green>Pomyślnie ustawiono [xyz] jako centrum ochrony.</green>'
       fail: '<red>Nie udało się ustawić [xyz] jako centrum ochrony.</red>'
       island-location-changed: '<green>[user] zmienił centrum ochrony [prefix_island] na [xyz].</green>'
-      xyz-error: '<red>Określ trzy całkowite współrzędne: np. [100] [120] [100]</red>'
+      xyz-error: '<red>Określ trzy całkowite współrzędne: np. 100 120 100</red>'
     setspawn:
       description: ustaw wyspę jako spawn dla tego świata
       already-spawn: '<red>Ta wyspa jest już spawnem!</red>'
@@ -502,7 +502,7 @@ commands:
       rename:
         parameters: <nazwa blueprintu> <nowa nazwa>
         description: zmień nazwę blueprintu
-        success: '<green>Zmieniono nazwę blueprintu </green><aqua>[old] </aqua><green>na </green><aqua>[name]</aqua><green>.</green>'
+        success: '<green>Zmieniono nazwę blueprintu </green><aqua>[old] </aqua><green>na </green><aqua>[display]</aqua><green>. Nazwa pliku to teraz </green><aqua>[name]</aqua><green>.</green>'
         pick-different-name: '<red>Podaj nazwę inną niż bieżąca nazwa blueprintu.</red>'
       management:
         back: Wstecz
@@ -682,7 +682,7 @@ commands:
       loaded-addons: 'Wczytane dodatki:'
       loaded-game-worlds: 'Wczytane światy gry:'
       addon-syntax: '<dark_green>[name] </dark_green><dark_aqua>[version] </dark_aqua><gray>(</gray><dark_aqua>[state]</dark_aqua><gray>)</gray>'
-      game-world: '<dark_green>[name] </dark_green><gray>(</gray><dark_aqua>[addon]</dark_aqua><gray>): </gray><green>Świat wysp</green><gray>, </gray><dark_red>Nether</dark_red><gray>, </gray><yellow>End</yellow>'
+      game-world: '<dark_green>[name] </dark_green><gray>(</gray><dark_aqua>[addon]</dark_aqua><gray>): </gray><dark_aqua>[worlds]</dark_aqua>'
       server: '<dark_green>Serwer działa na </dark_green><dark_aqua>[name] [version]</dark_aqua><dark_green>.</dark_green>'
       database: '<dark_green>Baza danych: </dark_green><dark_aqua>[database]</dark_aqua>'
     manage:
@@ -927,6 +927,7 @@ commands:
         you-are-a-coop-member: '<dark_green>Gracz [name] nadał ci rangę Pomocnik na wyspie!</dark_green>'
         success: '<green>Nadałeś rangę Pomocnik graczowi </green><aqua>[name].</aqua>'
         name-has-invited-you: '<green>[name] zaprosił cię do wyspy jako Pomocnik</green>'
+        is-full: '<red>Nie możesz dodać nikogo innego do współpracy.</red>'
       uncoop:
         description: usuń rangę Pomocnik graczowi na wyspie
         parameters: <gracz>
@@ -938,7 +939,6 @@ commands:
           <red>Wszyscy członkowie wyspy wylogowali się, więc nie jesteś już</red>
           Pomocnikiem wyspy gracza [name]
         success: '<aqua>[name] </aqua><green>nie jest już Pomocnikiem na twojej wyspie.</green>'
-        is-full: '<red>Nie możesz dodać nikogo innego do współpracy.</red>'
       trust:
         description: nadaj rangę Zaufany graczowi na wyspie
         parameters: <gracz>
@@ -966,9 +966,7 @@ commands:
           decline: '<red>Odrzuć</red>'
         removing-invite: Usuwanie zaproszenia
         name-has-invited-you: '[name] zaprosił cię do przyłączenia się do jego wyspy.'
-        to-accept-or-reject: >-
-          Wpisz /island team accept, aby zaakceptować zaproszenie lub /island
-          team reject aby odmówić.
+        to-accept-or-reject: '<green>Wpisz /[label] team accept, aby zaakceptować zaproszenie lub /[label] team reject, aby odmówić.</green>'
         you-will-lose-your-island: '<red>UWAGA! Jeśli zaakceptujesz zaproszenie, stracisz swoją wyspę!</red>'
         gui:
           titles:
@@ -1302,7 +1300,7 @@ protection:
       hint: Dostęp do cięcia kamienia wyłączony
     TRAPPED_CHEST:
       name: Uwięzione skrzynie
-      description: Przełącz interakcję z pułapką skrzyni [trapped chest]
+      description: 'Przełącz interakcję ze skrzynią-pułapką'
       hint: Dostęp do pułapki na skrzynki wyłączony
     DISPENSER:
       name: Dozowniki
@@ -1613,7 +1611,7 @@ protection:
       description: Włącz lub wyłącz naturalne pojawianie się potworów
       name: Naturalne pojawienie się potworów
     MONSTER_SPAWNERS_SPAWN:
-      description: Włącz/wyłącz pojawianie się potworów z [spawnerami]
+      description: 'Włącz/wyłącz pojawianie się potworów ze spawnerów'
       name: Spawny potworów
     MOUNT_INVENTORY:
       description: |-
@@ -1655,12 +1653,10 @@ protection:
         <green>pustym wiaderkiem z powrotem na lawę.</green>
       scooping: '<green>Zmieniam obsydian z powrotem w lawę. Następnym razem uważaj!</green>'
       cooldown: '<red>Musisz poczekać, zanim będziesz mógł zebrać kolejny blok obsydianu.</red>'
-      obsidian-nearby: >-
+      obsidian-nearby: '<red>W promieniu [radius] bloków od tego obsydianu znajdują się inne bloki obsydianu. Nie możesz zebrać go jako lawy.</red>'
       lavaTip: |-
         <gold>Nabierz to wiadrem</gold>
         <gold>jako lawę ponownie, jeśli jej potrzebujesz!</gold>
-        <red>W pobliżu znajdują się obsydianowe bloki, nie można zebrać tego bloku</red>
-        w lawę. ([radius])
     OFFLINE_GROWTH:
       description: |-
         <green>Kiedy wyłączone, rośliny</green>

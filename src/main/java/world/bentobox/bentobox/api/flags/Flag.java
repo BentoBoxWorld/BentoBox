@@ -6,6 +6,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -218,11 +219,14 @@ public class Flag implements Comparable<Flag> {
         }
         WorldSettings ws = BentoBox.getInstance().getIWM().getWorldSettings(world);
         if (type.equals(Type.WORLD_SETTING) || type.equals(Type.PROTECTION)) {
-            return ws.getWorldFlags().computeIfAbsent(getID(), k -> {
-                // Save config file
-                BentoBox.getInstance().getIWM().getAddon(world).ifPresent(GameModeAddon::saveWorldSettings);
-                return setting;
-            });
+            Map<String, Boolean> worldFlags = ws.getWorldFlags();
+            Boolean worldSetting = worldFlags.get(getID());
+            if (worldSetting != null) {
+                return worldSetting;
+            }
+            // Store the default before saving, so that the saved config file includes it
+            worldFlags.put(getID(), setting);
+            BentoBox.getInstance().getIWM().getAddon(world).ifPresent(GameModeAddon::saveWorldSettings);
         }
         return setting;
     }

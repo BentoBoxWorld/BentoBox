@@ -109,7 +109,7 @@ commands:
         <aqua>考虑使用 Regionerator 插件来删除世界区块</aqua>
         <aqua>并在 BentoBox 的 config.yml 中设置 keep-previous-island-on-reset: true。</aqua>
         <aqua>然后运行一次清理。</aqua>
-      purge-in-progress: '<red>清理正在进行中. 使用</red><aqua>/[label] purge stop</aqua><red>取消清理.</red>'
+      purge-in-progress: '<red>清理正在进行中. 请等待清理完成.</red>'
       scanning: '<green>正在扫描数据库中的岛屿。这可能需要一些时间，具体取决于您有多少个...</green>'
       scanning-in-progress: '<red>扫描中，请稍候</red>'
       none-found: '<red>没有找到要清除的岛屿。</red>'
@@ -452,7 +452,7 @@ commands:
       rename:
         parameters: <蓝图名称> <新名称>
         description: 重命名蓝图文件
-        success: '<green>蓝图文件: </green><aqua>[old]</aqua><green>已被重命名为: </green><aqua>[name]</aqua><green>.</green>'
+        success: '<green>蓝图 </green><aqua>[old] </aqua><green>已被重命名为 </green><aqua>[display]</aqua><green>。文件名现在是 </green><aqua>[name]</aqua><green>。</green>'
         pick-different-name: '<red>该蓝图名称已存在, 请指定一个不同的名称.</red>'
       management:
         back: '<white>返回</white>'
@@ -852,6 +852,7 @@ commands:
         you-are-a-coop-member: '<dark_green>你成为了</dark_green><aqua>[name]</aqua><dark_green>的协作者.</dark_green>'
         success: '<aqua>[name]</aqua><green>成为了你的协作者.</green>'
         name-has-invited-you: '<aqua>[name]</aqua><green>邀请你以</green><aqua>协作者</aqua><green>的身份加入团队.</green>'
+        is-full: '<red>你的协作者数量已达上限.</red>'
       uncoop:
         description: 与一位玩家解除协作
         parameters: <玩家>
@@ -863,7 +864,6 @@ commands:
           <red>玩家</red><aqua>[name]</aqua><red>的所有岛屿成员已离线,</red>
           <red>因此你们自动解除了协作关系.</red>
         success: '<aqua>[name]</aqua><green>不再是你的协作者了.</green>'
-        is-full: '<red>你的协作者数量已达上限.</red>'
       trust:
         description: 将一位玩家以可信玩家身份加入团队
         parameters: <玩家>

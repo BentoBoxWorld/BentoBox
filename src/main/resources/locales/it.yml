@@ -123,7 +123,7 @@ commands:
         BentoBox.  
 
         <aqua>Poi esegui un purge.</aqua>
-      purge-in-progress: '<red>Purga in corso. Usa purge stop per fermarla</red>'
+      purge-in-progress: '<red>Purga in corso. Attendi che finisca.</red>'
       scanning: >-
         <green>Scansione delle isole nel database. Questo potrebbe richiedere del</green>
         tempo a seconda di quante ne hai...
@@ -287,8 +287,8 @@ commands:
     register:
       parameters: <giocatore>
       description: registra il giocatore nell'isola senza proprietario sulla quale sei
-      registered-island: '<green>Registrato il giocatore nell''isola a [xyz].</green>'
-      reserved-island: '<green>Riservata la isola in  [xyz] per un giocatore.</green>'
+      registered-island: '<green>[name] è stato registrato nell''isola a [xyz].</green>'
+      reserved-island: '<green>Isola a [xyz] riservata per [name].</green>'
       already-owned: '<red>L''isola è già posseduta da un''altro giocatore!</red>'
       no-island-here: '<red>Non ci sono isole qua. Conferma il comando per crearne una.</red>'
       in-deletion: '<gold>Quest''isola è in attesa di eliminazione. Registrarla annullerà
@@ -304,7 +304,7 @@ commands:
     unregister:
       parameters: <proprietario> [x,y,z]
       description: dissocia un proprietario dall'isola, ma mantenendo i blocchi dell'isola
-      unregistered-island: '<green>Disassociato il giocatore dall''isola a [xyz].</green>'
+      unregistered-island: '<green>[name] è stato rimosso dall''isola a [xyz].</green>'
       errors:
         unknown-island-location: '<red>Posizione [prefix_island] sconosciuta</red>'
         specify-island-location: '<red>Specifica la posizione di [prefix_island] nel formato x,y,z</red>'
@@ -408,7 +408,7 @@ commands:
     getrank:
       parameters: <player>
       description: ottieni il rango di un giocatore nella sua isola
-      rank-is: '<green>Il rango è [rank] nella sua isola.</green>'
+      rank-is: '<green>Il rango è [rank] nell''isola di [name].</green>'
     setrank:
       parameters: <giocatore> <grado> [proprietario dell’[prefix_island] | x,y,z]
       description: 'promuove o degrada un giocatore a un grado sull’[prefix_island] del suo team, o sull’[prefix_island] indicata dal proprietario o dal centro x,y,z'
@@ -416,7 +416,7 @@ commands:
       not-possible: '<red>Il rank deve essere maggiore di quello del visitatore</red>'
       cannot-set-owner: '<red>Non puoi impostare o cambiare il grado del proprietario. Usa </red><yellow>setowner</yellow><red> per trasferire la proprietà.</red>'
       already-rank: '<red>[name] è già [rank] su questa [prefix_island].</red>'
-      rank-set: '<green>Rango impostato da [from] a [to].</green>'
+      rank-set: '<green>Rango cambiato da [from] a [to] nell''isola di [name].</green>'
       admin-changed-rank: '<gold>Un admin ha impostato il tuo grado sull’[prefix_island] di </gold><aqua>[name]</aqua><gold> a </gold><aqua>[rank]</aqua><gold>.</gold>'
     setprotectionlocation:
       parameters: '[coordinate x y z]'
@@ -520,9 +520,7 @@ commands:
       rename:
         parameters: <blueprint name> <nuovo nome>
         description: rinomina un blueprint
-        success: >-
-          <green>Blueprint </green><aqua>[old] </aqua><green>è stato rinominato con successo in </green><aqua></aqua>
-          [name]<green>.</green>
+        success: '<green>Blueprint </green><aqua>[old] </aqua><green>è stato rinominato con successo in </green><aqua>[display]</aqua><green>. Il nome del file ora è </green><aqua>[name]</aqua><green>.</green>'
         pick-different-name: >-
           <red>Per favore specifica un nome diverso dal nome del blueprint di cui</red>
           stai cambiando nome.
@@ -700,7 +698,7 @@ commands:
       loaded-addons: 'Addons caricati:'
       loaded-game-worlds: 'Mondi di gioco caricati:'
       addon-syntax: '<dark_green>[name] </dark_green><dark_aqua>[version] </dark_aqua><gray>(</gray><dark_aqua>[state]</dark_aqua><gray>)</gray>'
-      game-world: '<dark_green>[name] </dark_green><gray>(</gray><dark_aqua>[addon]</dark_aqua><gray>): </gray><green>Overworld</green><gray>, </gray>Nether<gray>, </gray>End'
+      game-world: '<dark_green>[name] </dark_green><gray>(</gray><dark_aqua>[addon]</dark_aqua><gray>): </gray><dark_aqua>[worlds]</dark_aqua>'
       server: '<dark_green>In esecuzione su </dark_green><dark_aqua>[name] [version]</dark_aqua><dark_green>.</dark_green>'
       database: '<dark_green>Database: </dark_green><dark_aqua>[database]</dark_aqua>'
     manage:
@@ -951,6 +949,7 @@ commands:
         you-are-a-coop-member: '<dark_green>Sei stato reso coop da [name]</dark_green>'
         success: '<green>Sei in coop con </green><aqua>[name].</aqua>'
         name-has-invited-you: '<green>[name] ti ha invitato a giocare in coop nella sua isola.</green>'
+        is-full: '<red>Non puoi invitare nessun altro.</red>'
       uncoop:
         description: elimina il rango coop da un player
         parameters: <giocatore>
@@ -962,7 +961,6 @@ commands:
           <red>Tutti i membri dell'isola sono offline quindi non possiedi più il</red>
           rango coop nell'isola di [name]
         success: '<aqua>[name] </aqua><green>non è più un membro coop della tua isola.</green>'
-        is-full: '<red>Non puoi invitare nessun altro.</red>'
       trust:
         description: dai ad un player il rango trusted nella tua isola
         parameters: <giocatore>
@@ -1020,7 +1018,7 @@ commands:
                 <green>per unirti al tuo team</green>
             RIGHT:
               name: '<aqua>Fai clic destro</aqua>'
-              coop: '<green>per cooperare con il giocatore [player]</green>'
+              coop: '<green>per cooperare con il giocatore</green>'
             SHIFT_LEFT:
               name: '<aqua>Clicca sinistro mentre tieni premuto Shift</aqua>'
               trust: '<green>per fidarti di un giocatore</green>'
@@ -1687,12 +1685,10 @@ protection:
         <green>nel raggio di 2 blocchi.</green>
       scooping: '<green>Recuperando la ossidiana in lava. Stai attento la prossima volta!</green>'
       cooldown: '<red>Devi aspettare prima di raccogliere un altro blocco di ossidiana.</red>'
-      obsidian-nearby: >-
+      obsidian-nearby: '<red>Ci sono blocchi di ossidiana nel raggio di [radius] blocchi da questa ossidiana. Non puoi raccoglierla come lava.</red>'
       lavaTip: |-
         <gold>Raccoglilo con un secchio</gold>
         <gold>di nuovo come lava se ne hai bisogno!</gold>
-        <red>Ci sono blocchi di ossidiana vicini, non puoi riciclare questo blocco</red>
-        in lava. ([radius])
     OFFLINE_GROWTH:
       description: |-
         <green>Se disabilitato, le piante</green>

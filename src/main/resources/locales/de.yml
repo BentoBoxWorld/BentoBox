@@ -126,7 +126,7 @@ commands:
         config.yml.
 
         <aqua>Dann führen Sie eine Säuberung aus.</aqua>
-      purge-in-progress: '<red>Löschung läuft. Benutze /[label] purge stop zum Abbrechen</red>'
+      purge-in-progress: '<red>Löschung läuft. Bitte warte, bis sie abgeschlossen ist.</red>'
       scanning: >-
         <green>Scanning -Inseln in der Datenbank. Dies kann eine Weile dauern, je</green>
         nachdem, wie viele Sie haben ...
@@ -292,8 +292,8 @@ commands:
     register:
       parameters: <spieler>
       description: Spieler auf freier Insel registrieren, auf der du dich befindest
-      registered-island: '<green>Registrierter Spieler auf Insel bei [xyz].</green>'
-      reserved-island: '<green>Reservierte Insel bei [xyz] für Spieler.</green>'
+      registered-island: '<green>[name] wurde für die Insel bei [xyz] registriert.</green>'
+      reserved-island: '<green>Insel bei [xyz] für [name] reserviert.</green>'
       already-owned: '<red>Die Insel ist bereits im Besitz eines anderen Spielers!</red>'
       no-island-here: '<red>Es gibt hier keine Insel. Bestätige um eine zu erstellen.</red>'
       in-deletion: '<gold>Diese Insel wird gelöscht. Durch das Registrieren wird die
@@ -311,7 +311,7 @@ commands:
     unregister:
       parameters: <inhaber> [x,y,z]
       description: Besitzer von Insel entfernen, aber Inselblöcke behalten
-      unregistered-island: '<green>Unregistrierter Spieler von der Insel bei [xyz].</green>'
+      unregistered-island: '<green>Die Registrierung von [name] für die Insel bei [xyz] wurde aufgehoben.</green>'
       errors:
         unknown-island-location: '<red>Unbekannter Inselstandort</red>'
         specify-island-location: '<red>Gib den Inselstandort im x,y,z Format an</red>'
@@ -409,7 +409,7 @@ commands:
     getrank:
       parameters: <player>
       description: Den Rang eines Spielers auf seiner Insel erhalten
-      rank-is: '<green>Der Rang ist [rank] auf ihrer Insel.</green>'
+      rank-is: '<green>Der Rang ist [rank] auf der Insel von [name].</green>'
     setrank:
       parameters: <Spieler> <Rang> [[prefix_island]-Besitzer | x,y,z]
       description: 'befördert oder degradiert einen Spieler auf einen Rang auf seiner Team-[prefix_island] oder auf der [prefix_island], die über den Besitzer oder das x,y,z-Zentrum angegeben wird'
@@ -513,7 +513,7 @@ commands:
       rename:
         parameters: <Blueprint Name> <New Name>
         description: Eine Blaupause umbenennen
-        success: '<green>Blaupause</green><aqua>[old]</aqua><green>wurde erfolgreich in</green><aqua>[name]</aqua><green>umbenannt.</green>'
+        success: '<green>Blaupause </green><aqua>[old] </aqua><green>wurde erfolgreich umbenannt in </green><aqua>[display]</aqua><green>. Der Dateiname ist jetzt </green><aqua>[name]</aqua><green>.</green>'
         pick-different-name: >-
           <red>Bitte gib einen Namen an, der sich vom aktuellen Namen der</red>
           Blaupause unterscheidet.
@@ -699,7 +699,7 @@ commands:
       loaded-addons: 'Geladene Addons:'
       loaded-game-worlds: 'Geladene Spielewelten:'
       addon-syntax: '<dark_green>[name]</dark_green><dark_aqua>[version]</dark_aqua><gray>(</gray><dark_aqua>[state]</dark_aqua><gray>)</gray>'
-      game-world: '<dark_green>[name]</dark_green><gray>(</gray><dark_aqua>[addon]</dark_aqua><gray>): </gray><green>Oberwelt</green><gray>,</gray>Nether<gray>,</gray>End'
+      game-world: '<dark_green>[name] </dark_green><gray>(</gray><dark_aqua>[addon]</dark_aqua><gray>): </gray><dark_aqua>[worlds]</dark_aqua>'
       server: '<dark_green>Ausführen von</dark_green><dark_aqua>[name] [version]</dark_aqua><dark_green>.</dark_green>'
       database: '<dark_green>Datenbank:</dark_green><dark_aqua>[database]</dark_aqua>'
     manage:
@@ -955,6 +955,7 @@ commands:
           <green>[name] hat Sie eingeladen,</green>
           <green>als Coop-Mitglied</green>
           <green>ihrer Insel beizutreten.</green>
+        is-full: '<red>Sie können niemanden einbinden.</red>'
       uncoop:
         description: Einen Coop-Rang von einem Spieler entfernen
         parameters: <spieler>
@@ -966,7 +967,6 @@ commands:
           <red>Alle Inselmitglieder haben sich ausgeloggt, so dass du kein</red>
           Coop-Mitglied mehr auf der Insel von [name] bist
         success: '<aqua>[name]</aqua><green>ist nicht länger ein Coop-Mitglied deiner Insel.</green>'
-        is-full: '<red>Sie können niemanden einbinden.</red>'
       trust:
         description: Gib einem Spieler einen vertrauenswürdigen Rang auf deiner Insel
         parameters: <spieler>
@@ -1481,9 +1481,9 @@ protection:
       island: '[name]''s Insel'
       name: Kommens- und Gehensmeldungen
       now-entering: '<aqua>Du betrittst jetzt [name]s Insel</aqua>'
-      now-entering-your-island: '<green>Du betrittst jetzt deine Insel</green>'
+      now-entering-your-island: '<green>Du betrittst jetzt deine Insel: </green><aqua>[name]</aqua>'
       now-leaving: '<aqua>Du verlässt jetzt [name]</aqua>'
-      now-leaving-your-island: '<green>Du verlässt jetzt deine Insel</green>'
+      now-leaving-your-island: '<green>Du verlässt jetzt deine Insel: </green><aqua>[name]</aqua>'
     EXPERIENCE_BOTTLE_THROWING:
       name: Erfahrungsflasche werfen
       description: Umschalten des Werfens von Erfahrungsflaschen.
@@ -1702,12 +1702,10 @@ protection:
         <green>Hilft Neulingen und reduziert Resets.</green>
       scooping: '<green>Obsidian wieder in Lava verwandelt. Sei nächstes Mal vorsichtig!</green>'
       cooldown: '<red>Du musst warten, bevor du einen weiteren Obsidianblock schöpfen kannst.</red>'
-      obsidian-nearby: >-
+      obsidian-nearby: '<red>Im Umkreis von [radius] Blöcken um diesen Obsidian gibt es weitere Obsidianblöcke. Du kannst ihn nicht in Lava umwandeln.</red>'
       lavaTip: |-
         <gold>Schöpfe es mit einem Eimer</gold>
         <gold>wieder als Lava, falls du sie brauchst!</gold>
-        <red>Es gibt Obsidianblöcke in der Nähe, du kannst diesen Block nicht in</red>
-        Lava umwandeln. ([radius])
     OFFLINE_GROWTH:
       description: |-
         <green>Wenn deaktiviert, wachsen Pflanzen</green>
@@ -2114,7 +2112,7 @@ management:
         name: '<gold>Kompatibilität</gold>'
         description:
           COMPATIBLE: |-
-            <green>Ausführung </green><yellow>[name] [Version]</yellow><green>.</green>
+            <green>Ausführung </green><yellow>[name] [version]</yellow><green>.</green>
 
             <green>BentoBox läuft derzeit auf einer</green>
             <green><bold>KOMPATIBLEN</bold></green><green>Server-Software und</green>
@@ -2123,7 +2121,7 @@ management:
             <green>Seine Funktionen sind vollständig darauf ausgelegt,</green>
             <green>in dieser Umgebung zu laufen.</green>
           SUPPORTED: |-
-            <green>Ausführung </green><yellow>[name] [Version]</yellow><green>.</green>
+            <green>Ausführung </green><yellow>[name] [version]</yellow><green>.</green>
 
             <green>BentoBox läuft derzeit auf einer</green>
             <green><bold>UNTERSTÜTZTEN</bold></green><green>Server-Software und einer</green>
@@ -2132,7 +2130,7 @@ management:
             <green>Die meisten seiner Funktionen werden</green>
             <green>in dieser Umgebung problemlos laufen.</green>
           NOT_SUPPORTED: >-
-            <green>Ausführung </green><yellow>[name] [Version]</yellow><green>.</green>
+            <green>Ausführung </green><yellow>[name] [version]</yellow><green>.</green>
 
 
             <green>BentoBox läuft derzeit auf einer</green>
@@ -2149,7 +2147,7 @@ management:
 
             <gold>Problemen zu rechnen</gold><green>.</green>
           INCOMPATIBLE: |-
-            <green>Ausführung </green><yellow>[name] [Version]</yellow><green>.</green>
+            <green>Ausführung </green><yellow>[name] [version]</yellow><green>.</green>
 
             <green>BentoBox läuft derzeit auf einer</green>
             <red><bold>INKOMPATIBLEN</bold></red><green>Server-Software oder</green>
