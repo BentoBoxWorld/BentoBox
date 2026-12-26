@@ -548,7 +548,7 @@ public class AddonsManager {
         YamlConfiguration pluginYml = new YamlConfiguration();
         try (BufferedReader reader = new BufferedReader(new InputStreamReader(jar.getInputStream(entry)))) {
             pluginYml.load(reader);
-        } catch (InvalidConfigurationException e) {
+        } catch (InvalidConfigurationException _) {
             return false;
         }
         String name = pluginYml.getString("name");

@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -519,7 +520,7 @@ class BlueprintEntityTest extends CommonTestSetup {
 
     @Test
     void testBoatKeepsHeightWithinBlock() {
-        org.bukkit.entity.Boat boat = org.mockito.Mockito.mock(org.bukkit.entity.Boat.class);
+        org.bukkit.entity.Boat boat = mock(org.bukkit.entity.Boat.class);
         when(boat.getType()).thenReturn(EntityType.OAK_BOAT);
         when(boat.getLocation()).thenReturn(new Location(world, 16.3, 17.45, 14.8));
 
@@ -545,11 +546,11 @@ class BlueprintEntityTest extends CommonTestSetup {
 
     @Test
     void testDisplayEntityNotMovedBySpawnLocation() {
-        Display display = org.mockito.Mockito.mock(org.bukkit.entity.TextDisplay.class);
-        when(display.getType()).thenReturn(EntityType.TEXT_DISPLAY);
-        when(display.getLocation()).thenReturn(new Location(world, 1.25, 2.75, 3.5));
+        Display textDisplay = mock(org.bukkit.entity.TextDisplay.class);
+        when(textDisplay.getType()).thenReturn(EntityType.TEXT_DISPLAY);
+        when(textDisplay.getLocation()).thenReturn(new Location(world, 1.25, 2.75, 3.5));
 
-        BlueprintEntity bpe = new BlueprintEntity(display);
+        BlueprintEntity bpe = new BlueprintEntity(textDisplay);
         Location pasteAt = new Location(world, 100.5, 70, 200.5);
         // Displays place themselves using their stored offset in setDisplay
         assertEquals(pasteAt, bpe.getSpawnLocation(pasteAt));

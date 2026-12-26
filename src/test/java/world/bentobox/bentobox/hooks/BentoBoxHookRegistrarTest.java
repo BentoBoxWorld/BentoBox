@@ -45,7 +45,8 @@ class BentoBoxHookRegistrarTest extends CommonTestSetup {
     @SuppressWarnings("unchecked")
     private void registerEconomy() {
         RegisteredServiceProvider<Economy> rsp = mock(RegisteredServiceProvider.class);
-        when(rsp.getProvider()).thenReturn(mock(Economy.class));
+        Economy economy = mock(Economy.class);
+        when(rsp.getProvider()).thenReturn(economy);
         ServicesManager servicesManager = mock(ServicesManager.class);
         when(servicesManager.getRegistration(Economy.class)).thenReturn(rsp);
         Server mockServer = mock(Server.class);

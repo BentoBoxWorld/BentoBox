@@ -11,6 +11,7 @@ import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -466,7 +467,7 @@ class BlueprintPasterTest extends CommonTestSetup {
         Runnable task = startPaste(bp, true);
         task.run(); // CHUNK_LOAD → BLOCKS
         task.run(); // one batch of 64
-        verify(mockPaster, Mockito.times(1)).pasteBlocks(any(), any(), any());
+        verify(mockPaster, times(1)).pasteBlocks(any(), any(), any());
     }
 
     @Test
@@ -477,7 +478,7 @@ class BlueprintPasterTest extends CommonTestSetup {
         task.run(); // CHUNK_LOAD → BLOCKS
         task.run(); // all 200 blocks: 64 + 64 + 64 + 8, then on through the empty states
 
-        verify(mockPaster, Mockito.times(4)).pasteBlocks(any(), any(), any());
+        verify(mockPaster, times(4)).pasteBlocks(any(), any(), any());
         // Attachments and entities were empty, so the paste finished in the same tick
         checkSpigotMessage("commands.island.create.pasting.dimension-done", 1);
     }
@@ -493,7 +494,7 @@ class BlueprintPasterTest extends CommonTestSetup {
         task.run(); // one batch, then stop because it is not done
         task.run(); // still waiting: nothing happens
 
-        verify(mockPaster, Mockito.times(1)).pasteBlocks(any(), any(), any());
+        verify(mockPaster, times(1)).pasteBlocks(any(), any(), any());
     }
 
 }

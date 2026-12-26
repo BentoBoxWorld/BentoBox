@@ -357,10 +357,7 @@ public class BlueprintPaster {
         // Fill blocks that are already in place are skipped, but bound how many are checked in one tick
         int checked = 0;
         // Paste blocks
-        while (count < pasteSpeed && checked < pasteSpeed * MAX_FILL_CHECKS_PER_BLOCK) {
-            if (!it.hasNext()) {
-                break;
-            }
+        while (count < pasteSpeed && checked < pasteSpeed * MAX_FILL_CHECKS_PER_BLOCK && it.hasNext()) {
             Entry<Vector, BlueprintBlock> entry = it.next();
             done++;
             Location pasteTo = location.clone().add(entry.getKey());
