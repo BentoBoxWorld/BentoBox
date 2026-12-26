@@ -19,11 +19,6 @@ import world.bentobox.bentobox.database.transition.MongoDB2JsonDatabase;
 import world.bentobox.bentobox.database.transition.MySQL2JsonDatabase;
 import world.bentobox.bentobox.database.transition.PostgreSQL2JsonDatabase;
 import world.bentobox.bentobox.database.transition.SQLite2JsonDatabase;
-import world.bentobox.bentobox.database.transition.Yaml2JsonDatabase;
-import world.bentobox.bentobox.database.transition.Yaml2MariaDBDatabase;
-import world.bentobox.bentobox.database.transition.Yaml2MongoDBDatabase;
-import world.bentobox.bentobox.database.transition.Yaml2MySQLDatabase;
-import world.bentobox.bentobox.database.transition.Yaml2SQLiteDatabase;
 import world.bentobox.bentobox.database.yaml.YamlDatabase;
 
 /**
@@ -51,34 +46,42 @@ public interface DatabaseSetup {
      *
      */
     enum DatabaseType {
+        /**
+         * No longer supported. BentoBox does not start if this is configured.
+         * @deprecated kept only so that a config that still uses it can be recognized
+         */
+        @Deprecated(since = "3.26.1", forRemoval = true)
         YAML(new YamlDatabase()),
         /**
-         * Transition database, from YAML to JSON
-         * @since 1.5.0
+         * No longer supported. BentoBox does not start if this is configured.
+         * @deprecated kept only so that a config that still uses it can be recognized
          */
-        YAML2JSON(new Yaml2JsonDatabase()),
+        @Deprecated(since = "3.26.1", forRemoval = true)
+        YAML2JSON(new YamlDatabase()),
         /**
-         * Transition database, from YAML to MySQL
-         * @since 1.5.0
+         * No longer supported. BentoBox does not start if this is configured.
+         * @deprecated kept only so that a config that still uses it can be recognized
          */
-        YAML2MYSQL(new Yaml2MySQLDatabase()),
+        @Deprecated(since = "3.26.1", forRemoval = true)
+        YAML2MYSQL(new YamlDatabase()),
         /**
-         * Transition database, from YAML to MySQL (MariaDB)
-         * @since 1.5.0
+         * No longer supported. BentoBox does not start if this is configured.
+         * @deprecated kept only so that a config that still uses it can be recognized
          */
-        YAML2MARIADB(new Yaml2MariaDBDatabase()),
-
+        @Deprecated(since = "3.26.1", forRemoval = true)
+        YAML2MARIADB(new YamlDatabase()),
         /**
-         * Transition database, from YAML to MongoDB
-         * @since 1.6.0
+         * No longer supported. BentoBox does not start if this is configured.
+         * @deprecated kept only so that a config that still uses it can be recognized
          */
-        YAML2MONGODB(new Yaml2MongoDBDatabase()),
-
+        @Deprecated(since = "3.26.1", forRemoval = true)
+        YAML2MONGODB(new YamlDatabase()),
         /**
-         * Transition database, from YAML to SQLite
-         * @since 1.6.0
+         * No longer supported. BentoBox does not start if this is configured.
+         * @deprecated kept only so that a config that still uses it can be recognized
          */
-        YAML2SQLITE(new Yaml2SQLiteDatabase()),
+        @Deprecated(since = "3.26.1", forRemoval = true)
+        YAML2SQLITE(new YamlDatabase()),
 
         JSON(new JSONDatabase()),
         /**
@@ -162,6 +165,15 @@ public interface DatabaseSetup {
 
         DatabaseType(DatabaseSetup database){
             this.database = database;
+        }
+
+        /**
+         * Checks if this type stored data in YAML files, which is no longer supported.
+         * @return true if this type can no longer be used
+         * @since 3.26.1
+         */
+        public boolean isDiscontinued() {
+            return database instanceof YamlDatabase;
         }
     }
 

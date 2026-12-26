@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
@@ -720,79 +721,19 @@ class YamlDatabaseHandlerTest extends CommonTestSetup {
                 reloaded.getKeys(true));
     }
 
-    // ---- deleteObject() ----
+    // ---- unsupported database operations ----
 
     @Test
-    void testDeleteObjectNull() throws Exception {
-        handler.deleteObject(null);
-        verify(plugin).logError("YAML database request to delete a null.");
-    }
-
-    @Test
-    void testDeleteObject() throws Exception {
-        when(plugin.isEnabled()).thenReturn(false); // sync delete
-
+    void testDeleteIsNotSupported() {
         TestDataObject obj = new TestDataObject();
-        obj.setUniqueId("del-test");
-
-        // Create the file so delete can find it
-        File tableFolder = new File(plugin.getDataFolder(), "database" + File.separator + "TestDataObject");
-        tableFolder.mkdirs();
-        File ymlFile = new File(tableFolder, "del-test.yml");
-        ymlFile.createNewFile();
-        assertTrue(ymlFile.exists());
-
-        handler.deleteObject(obj);
-
-        // File should be deleted
-        assertFalse(ymlFile.exists());
-    }
-
-    // ---- deleteID() ----
-
-    @Test
-    void testDeleteID() throws Exception {
-        when(plugin.isEnabled()).thenReturn(false); // sync delete
-
-        // Create the file
-        File tableFolder = new File(plugin.getDataFolder(), "database" + File.separator + "TestDataObject");
-        tableFolder.mkdirs();
-        File ymlFile = new File(tableFolder, "delete-me.yml");
-        ymlFile.createNewFile();
-        assertTrue(ymlFile.exists());
-
-        handler.deleteID("delete-me");
-
-        assertFalse(ymlFile.exists());
+        assertThrows(UnsupportedOperationException.class, () -> handler.deleteObject(obj));
+        assertThrows(UnsupportedOperationException.class, () -> handler.deleteID("test"));
     }
 
     @Test
-    void testDeleteIDWithYmlSuffix() throws Exception {
-        when(plugin.isEnabled()).thenReturn(false); // sync delete
-
-        File tableFolder = new File(plugin.getDataFolder(), "database" + File.separator + "TestDataObject");
-        tableFolder.mkdirs();
-        File ymlFile = new File(tableFolder, "already-has.yml");
-        ymlFile.createNewFile();
-        assertTrue(ymlFile.exists());
-
-        handler.deleteID("already-has.yml");
-
-        assertFalse(ymlFile.exists());
-    }
-
-    @Test
-    void testDeleteIDNull() {
-        when(plugin.isEnabled()).thenReturn(false);
-        // Should not throw
-        assertDoesNotThrow(() -> handler.deleteID(null));
-    }
-
-    @Test
-    void testDeleteIDNoFolder() {
-        when(plugin.isEnabled()).thenReturn(false);
-        // Folder doesn't exist - should not throw
-        assertDoesNotThrow(() -> handler.deleteID("nonexistent"));
+    void testYamlIsNotADatabase() {
+        YamlDatabase database = new YamlDatabase();
+        assertThrows(UnsupportedOperationException.class, () -> database.getHandler(TestDataObject.class));
     }
 
     // ---- close() ----

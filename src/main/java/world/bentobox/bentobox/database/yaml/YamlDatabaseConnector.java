@@ -1,20 +1,13 @@
 package world.bentobox.bentobox.database.yaml;
 
-import java.io.BufferedReader;
 import java.io.File;
-import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
-import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
-import java.io.PrintWriter;
 import java.io.Writer;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.util.Objects;
 import java.util.UUID;
 
-import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.eclipse.jdt.annotation.NonNull;
 
@@ -51,20 +44,7 @@ public class YamlDatabaseConnector implements DatabaseConnector {
                 config = new YamlConfiguration();
                 config.load(yamlFile);
             } catch (Exception e) {
-                /*
-                 * Legacy fix: removes UUID tags left by old versions
-                 */
-                if (e.getMessage().contains("!!java.util.UUID")) {
-                    removeStringFromFile(yamlFile);
-                    // Try again
-                    try {
-                        Objects.requireNonNull(config).load(yamlFile);
-                    } catch (IOException | InvalidConfigurationException _) {
-                        plugin.logError("Could not load yml file from database " + tableName + " " + fileName + " " + e.getMessage());
-                    }
-                } else {
-                    plugin.logError("Could not load yml file from database " + tableName + " " + fileName + " " + e.getMessage());
-                }
+                plugin.logError("Could not load yml file " + tableName + " " + fileName + " " + e.getMessage());
             }
         } else {
             // Create the missing file
@@ -84,30 +64,6 @@ public class YamlDatabaseConnector implements DatabaseConnector {
             }
         }
         return config;
-    }
-
-    private void removeStringFromFile(File yamlFile) {
-        PrintWriter writer = null;
-        try (BufferedReader reader = new BufferedReader(new InputStreamReader(new FileInputStream(yamlFile), StandardCharsets.UTF_8))){
-            File temp = File.createTempFile("file", ".tmp", yamlFile.getParentFile());
-            writer = new PrintWriter(new OutputStreamWriter(new FileOutputStream(temp), StandardCharsets.UTF_8));
-            String line = reader.readLine();
-            while (line != null) {
-                line = line.replace("!!java.util.UUID", "");
-                writer.println(line);
-                line = reader.readLine();
-            }
-            Files.delete(yamlFile.toPath());
-            if (!temp.renameTo(yamlFile)) {
-                plugin.logError("Could not rename fixed Island object. Are the writing permissions correctly setup?");
-            }
-        } catch (Exception e) {
-            plugin.logError("Could not fix Island object - skipping - " + e.getMessage());
-        } finally {
-            if (writer != null) {
-                writer.close();
-            }
-        }
     }
 
     boolean saveYamlFile(String data, String tableName, String fileName) {
