@@ -189,7 +189,7 @@ public abstract class Pladdon extends JavaPlugin {
             return MoveResult.MOVED;
         } catch (IOException ex) {
             // Typically Windows, which locks a jar the server has open
-            getLogger().log(Level.WARNING, "Could not move " + jar.getName() + ": " + ex.getMessage());
+            getLogger().log(Level.WARNING, () -> "Could not move " + jar.getName() + ": " + ex.getMessage());
             return MoveResult.FAILED;
         }
     }
@@ -248,7 +248,7 @@ public abstract class Pladdon extends JavaPlugin {
         String name = sourceName();
         String bar = "*".repeat(70);
         getLogger().severe(bar);
-        getLogger().severe(name + " is a BentoBox addon, not a standalone plugin.");
+        getLogger().severe(() -> name + " is a BentoBox addon, not a standalone plugin.");
         getLogger().severe("Addons go in plugins" + File.separator + ADDONS_FOLDER + ", not in the plugins folder.");
         switch (moveResult == null ? MoveResult.FAILED : moveResult) {
         case MOVED -> getLogger().severe("It has been moved there for you. Restart the server to load it.");

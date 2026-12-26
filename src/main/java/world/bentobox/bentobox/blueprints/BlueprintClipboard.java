@@ -146,7 +146,6 @@ public class BlueprintClipboard {
         blueprint.setySize(blockCount(toCopy.getMinY(), toCopy.getMaxY()));
         blueprint.setzSize(blockCount(toCopy.getMinZ(), toCopy.getMaxZ()));
 
-        int speed = plugin.getSettings().getPasteSpeed();
         List<Vector> vectorsToCopy = getVectors(toCopy);
         // Entities are found in the box that holds every copied block
         BoundingBox entityBox = new BoundingBox(Math.floor(toCopy.getMinX()), Math.floor(toCopy.getMinY()),
@@ -154,12 +153,13 @@ public class BlueprintClipboard {
                 Math.floor(toCopy.getMaxZ()) + 1);
         copying = true;
         Bukkit.getScheduler().runTaskAsynchronously(plugin,
-                () -> copyAsync(world, user, vectorsToCopy, entityBox, speed, copyAir, copyBiome, noWater));
+                () -> copyAsync(world, user, vectorsToCopy, entityBox, copyAir, copyBiome, noWater));
         return true;
     }
 
-    private void copyAsync(World world, User user, List<Vector> vectorsToCopy, BoundingBox entityBox, int speed,
+    private void copyAsync(World world, User user, List<Vector> vectorsToCopy, BoundingBox entityBox,
             boolean copyAir, boolean copyBiome, boolean noWater) {
+        int speed = plugin.getSettings().getPasteSpeed();
         try {
             // FancyNpcs
             // Add all the citizens for the area in one go. This is pretty fast.

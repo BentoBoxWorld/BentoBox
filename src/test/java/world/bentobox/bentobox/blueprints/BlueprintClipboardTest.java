@@ -10,6 +10,7 @@ import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -351,7 +352,7 @@ class BlueprintClipboardTest extends CommonTestSetup {
         task.run(); // 7th tick: done
         verify(user).sendMessage("general.success");
         verify(user).sendMessage("commands.admin.blueprint.copied-blocks", "[number]", "27");
-        verify(world, Mockito.times(1)).getNearbyEntities(any(BoundingBox.class));
+        verify(world, times(1)).getNearbyEntities(any(BoundingBox.class));
         // Each tick shows how far it has got, in the action bar and not in chat
         for (String pct : List.of("14", "29", "44", "59", "74", "88", "100")) {
             verify(user).sendActionBar("commands.admin.blueprint.copied-percent", "[number]", pct);
@@ -400,8 +401,9 @@ class BlueprintClipboardTest extends CommonTestSetup {
             return mock(BukkitTask.class);
         });
         ArgumentCaptor<Runnable> copyTask = ArgumentCaptor.forClass(Runnable.class);
+        BukkitTask timerTask = mock(BukkitTask.class);
         when(sch.runTaskTimer(any(), copyTask.capture(), Mockito.anyLong(), Mockito.anyLong()))
-                .thenReturn(mock(BukkitTask.class));
+                .thenReturn(timerTask);
 
         assertTrue(bc.copy(user, true, false, false));
         return copyTask.getValue();

@@ -1,6 +1,7 @@
 package world.bentobox.bentobox;
 
 import java.time.Year;
+import java.time.ZoneId;
 
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -26,7 +27,7 @@ public final class StartupBanner {
      * @return the years, e.g. "2017 - 2027"
      */
     public static String getYears() {
-        return getYears(Year.now().getValue());
+        return getYears(Year.now(ZoneId.systemDefault()).getValue());
     }
 
     static String getYears(int currentYear) {
