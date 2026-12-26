@@ -4,14 +4,12 @@ import java.beans.IntrospectionException;
 import java.beans.PropertyDescriptor;
 import java.io.File;
 import java.io.FilenameFilter;
-import java.io.IOException;
 import java.lang.reflect.AnnotatedElement;
 import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Type;
-import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -56,8 +54,8 @@ import world.bentobox.bentobox.database.objects.adapters.AdapterInterface;
 import world.bentobox.bentobox.util.Util;
 
 /**
- * Class that creates a list of <T>s filled with values from the corresponding
- * database-table.
+ * Maps config objects to and from YAML files. YAML is no longer supported as a database, but every
+ * {@link world.bentobox.bentobox.api.configuration.Config} is loaded and saved by this class.
  *
  * @author tastybento
  *
@@ -806,57 +804,22 @@ public class YamlDatabaseHandler<T> extends AbstractDatabaseHandler<T> {
         }
     }
 
-    @Override
-    public void deleteID(String uniqueId) {
-        if (plugin.isEnabled()) {
-            processQueue.add(() -> delete(uniqueId));
-        } else {
-            delete(uniqueId);
-        }
-    }
-
-    private void delete(String uniqueId) {
-        if (uniqueId == null) {
-            return;
-        }
-        // The filename of the YAML file is the value of uniqueId field plus .yml. Sometimes the .yml is already appended.
-        if (!uniqueId.endsWith(YML)) {
-            uniqueId = uniqueId + YML;
-        }
-        // Get the database and table folders
-        File dataFolder = new File(plugin.getDataFolder(), DATABASE_FOLDER_NAME);
-        File tableFolder = new File(dataFolder, dataObject.getSimpleName());
-        if (tableFolder.exists()) {
-            // Obtain the file and delete it
-            File file = new File(tableFolder, uniqueId);
-            try {
-                Files.deleteIfExists(file.toPath());
-            } catch (IOException e) {
-                plugin.logError("Could not delete yml database object! " + file.getName() + " - " + e.getMessage());
-            }
-        }
-    }
-
-    /* (non-Javadoc)
-     * @see world.bentobox.bentobox.database.AbstractDatabaseHandler#deleteObject(java.lang.Object)
+    /**
+     * Config files are never deleted.
+     * @throws UnsupportedOperationException always
      */
     @Override
-    public void deleteObject(T instance) throws IllegalAccessException, InvocationTargetException, IntrospectionException {
-        // Null check
-        if (instance == null) {
-            plugin.logError("YAML database request to delete a null.");
-            return;
-        }
-        if (!(instance instanceof DataObject)) {
-            plugin.logError("This class is not a DataObject: " + instance.getClass().getName());
-            return;
-        }
+    public void deleteID(String uniqueId) {
+        throw new UnsupportedOperationException("Config files cannot be deleted");
+    }
 
-        // Obtain the value of uniqueId within the instance (which must be a DataObject)
-        PropertyDescriptor propertyDescriptor = new PropertyDescriptor("uniqueId", dataObject);
-        Method method = propertyDescriptor.getReadMethod();
-        deleteID((String) method.invoke(instance));
-
+    /**
+     * Config files are never deleted.
+     * @throws UnsupportedOperationException always
+     */
+    @Override
+    public void deleteObject(T instance) {
+        throw new UnsupportedOperationException("Config files cannot be deleted");
     }
 
     @Override
