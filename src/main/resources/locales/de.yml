@@ -2350,16 +2350,3 @@ prompts:
     too-long: '<red>Das ist zu lang. Erlaubt sind höchstens [number] Zeichen.</red>'
     not-a-number: '<red>Das ist keine gültige Zahl.</red>'
     out-of-range: '<red>Gib eine Zahl von [min] bis [max] ein.</red>'
-successfully-loaded: >-
-  <gold>  ____             _        ____</gold>
-
-  <gold> |  _ \           | |      |  _ \             </gold><gray>by </gray><green>tastybento </green><gray>and </gray><green></green>
-  Poslovitch
-
-  <gold> | |_) | ___ _ __ | |_ ___ | |_) | _____  __  </gold><gray>2017 - 2027</gray>
-
-  <gold> |  _ < / _ \ '_ \| __/ _ \|  _ < / _ \ \/ /</gold>
-
-  <gold> | |_) |  __/ | | | || (_) | |_) | (_) >  <   </gold><aqua>v</aqua><yellow>[version]</yellow>
-
-  <gold> |____/ \___|_| |_|\__\___/|____/ \___/_/\_\  </gold><dark_gray>Geladen in </dark_gray><yellow>[time]</yellow><dark_gray>ms.</dark_gray>

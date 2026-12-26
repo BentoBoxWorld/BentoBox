@@ -2288,17 +2288,3 @@ prompts:
     too-long: '<red>To jest za długie. Limit to [number] znaków.</red>'
     not-a-number: '<red>To nie jest prawidłowa liczba.</red>'
     out-of-range: '<red>Wpisz liczbę od [min] do [max].</red>'
-successfully-loaded: >
-
-  <gold>  ____             _        ____</gold>
-
-  <gold> |  _ \           | |      |  _ \             </gold><gray>by </gray><green>tastybento </green><gray>i </gray><green></green>
-  Poslovitch
-
-  <gold> | |_) | ___ _ __ | |_ ___ | |_) | _____  __  </gold><gray>2017 - 2027</gray>
-
-  <gold> |  _ < / _ \ '_ \| __/ _ \|  _ < / _ \ \/ /</gold>
-
-  <gold> | |_) |  __/ | | | || (_) | |_) | (_) >  <   </gold><aqua>v</aqua><yellow>[version]</yellow>
-
-  <gold> |____/ \___|_| |_|\__\___/|____/ \___/_/\_\  </gold><dark_gray>Wczytano w </dark_gray><yellow>[time]</yellow><dark_gray>ms.</dark_gray>

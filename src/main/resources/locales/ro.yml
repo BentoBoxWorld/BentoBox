@@ -2348,17 +2348,3 @@ prompts:
     too-long: '<red>Este prea lung. Limita este de [number] caractere.</red>'
     not-a-number: '<red>Acesta nu este un număr valid.</red>'
     out-of-range: '<red>Introduceți un număr de la [min] la [max].</red>'
-successfully-loaded: >
-
-  <gold>  ____             _        ____</gold>
-
-  <gold> |  _ \           | |      |  _ \             </gold><gray>by </gray><green>tastybento </green><gray>and </gray><green></green>
-  Poslovitch
-
-  <gold> | |_) | ___ _ __ | |_ ___ | |_) | _____  __  </gold><gray>2017 - 2027</gray>
-
-  <gold> |  _ < / _ \ '_ \| __/ _ \|  _ < / _ \ \/ /</gold>
-
-  <gold> | |_) |  __/ | | | || (_) | |_) | (_) >  <   </gold><aqua>v</aqua><yellow>[version]</yellow>
-
-  <gold> |____/ \___|_| |_|\__\___/|____/ \___/_/\_\  </gold><dark_gray>Loaded in </dark_gray><yellow>[time]</yellow><dark_gray>ms.</dark_gray>

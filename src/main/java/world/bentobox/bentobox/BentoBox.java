@@ -19,7 +19,6 @@ import org.eclipse.jdt.annotation.Nullable;
 
 import world.bentobox.bentobox.api.configuration.Config;
 import world.bentobox.bentobox.api.events.BentoBoxReadyEvent;
-import world.bentobox.bentobox.api.localization.TextVariables;
 import world.bentobox.bentobox.api.panels.Panel;
 import world.bentobox.bentobox.api.user.Notifier;
 import world.bentobox.bentobox.api.user.User;
@@ -285,9 +284,8 @@ public class BentoBox extends JavaPlugin implements Listener {
         final long enableTime = System.currentTimeMillis() - enableStart;
 
         // Show banner
-        User.getInstance(Bukkit.getConsoleSender()).sendMessage("successfully-loaded",
-                TextVariables.VERSION, instance.getPluginMeta().getVersion(),
-                "[time]", String.valueOf(loadTime + enableTime));
+        Bukkit.getConsoleSender().sendMessage(
+                StartupBanner.create(instance.getPluginMeta().getVersion(), loadTime + enableTime));
 
         // Poll for blueprints loading to be finished - async so could be a completely variable time
         blueprintLoadingTask = Bukkit.getScheduler().runTaskTimer(instance, () -> {

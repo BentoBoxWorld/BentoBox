@@ -2090,9 +2090,3 @@ prompts:
     too-long: '<red>太长了. 最多 [number] 个字符.</red>'
     not-a-number: '<red>这不是有效的数字.</red>'
     out-of-range: '<red>请输入 [min] 到 [max] 之间的数字.</red>'
-successfully-loaded: >-
-  <gold>  ____             _        ____ </gold><gold> |  _ \           | |      |  _</gold>
-  \             <gray>由</gray><green>tastybento</green><gray>和</gray><green>Poslovitch</green><gray>构建 </gray><gold> | |_) | ___ _ __ | |_ ___</gold>
-  | |_) | _____  __  <gray>2017 - 2027 </gray><gold> |  _ < / _ \ '_ \| __/ _ \|  _ < / _ \ \/</gold>
-  / <gold> | |_) |  __/ | | | || (_) | |_) | (_) >  <   </gold><aqua>v</aqua><yellow>[version] </yellow><gold> |____/</gold>
-  \___|_| |_|\__\___/|____/ \___/_/\_\  <dark_gray>加载用时 </dark_gray><yellow>[time]</yellow><dark_gray>毫秒.</dark_gray>
