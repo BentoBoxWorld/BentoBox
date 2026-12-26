@@ -176,7 +176,7 @@ public abstract class AbstractDatabaseHandler<T> {
      * queued write would run later and replace the newer data.
      *
      * @param write the write to run
-     * @since 3.26.1
+     * @since 3.27.0
      */
     protected void writeNow(Runnable write) {
         writeLock.lock();

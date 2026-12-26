@@ -191,7 +191,7 @@ public class ServerCompatibility {
          */
         V26_4(Compatibility.COMPATIBLE),
         /**
-         * @since 3.26.1
+         * @since 3.27.0
          */
         V26_4_1(Compatibility.COMPATIBLE);
 

@@ -101,7 +101,7 @@ public abstract class GameModeAddon extends Addon {
      * Override for blocks that are special to the game mode, e.g. OneBlock's magic block.
      * @param location location of the block
      * @return the flag, or empty if the usual flags apply
-     * @since 3.26.1
+     * @since 3.27.0
      */
     public Optional<Flag> getBreakFlag(@NonNull Location location) {
         return Optional.empty();

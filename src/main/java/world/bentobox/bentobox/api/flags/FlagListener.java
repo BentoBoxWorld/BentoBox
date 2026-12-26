@@ -241,7 +241,7 @@ public abstract class FlagListener implements Listener {
      * It applies instead of the flags that normally guard breaking a block.
      * @param loc location of the block
      * @return the flag, or empty if the usual flags apply
-     * @since 3.26.1
+     * @since 3.27.0
      */
     protected Optional<Flag> getBreakFlag(@NonNull Location loc) {
         return getIWM().getAddon(loc.getWorld()).flatMap(gm -> gm.getBreakFlag(loc));

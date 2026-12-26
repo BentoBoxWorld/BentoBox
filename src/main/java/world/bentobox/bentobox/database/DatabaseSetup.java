@@ -50,37 +50,37 @@ public interface DatabaseSetup {
          * No longer supported. BentoBox does not start if this is configured.
          * @deprecated kept only so that a config that still uses it can be recognized
          */
-        @Deprecated(since = "3.26.1", forRemoval = true)
+        @Deprecated(since = "3.27.0", forRemoval = true)
         YAML(new YamlDatabase()),
         /**
          * No longer supported. BentoBox does not start if this is configured.
          * @deprecated kept only so that a config that still uses it can be recognized
          */
-        @Deprecated(since = "3.26.1", forRemoval = true)
+        @Deprecated(since = "3.27.0", forRemoval = true)
         YAML2JSON(new YamlDatabase()),
         /**
          * No longer supported. BentoBox does not start if this is configured.
          * @deprecated kept only so that a config that still uses it can be recognized
          */
-        @Deprecated(since = "3.26.1", forRemoval = true)
+        @Deprecated(since = "3.27.0", forRemoval = true)
         YAML2MYSQL(new YamlDatabase()),
         /**
          * No longer supported. BentoBox does not start if this is configured.
          * @deprecated kept only so that a config that still uses it can be recognized
          */
-        @Deprecated(since = "3.26.1", forRemoval = true)
+        @Deprecated(since = "3.27.0", forRemoval = true)
         YAML2MARIADB(new YamlDatabase()),
         /**
          * No longer supported. BentoBox does not start if this is configured.
          * @deprecated kept only so that a config that still uses it can be recognized
          */
-        @Deprecated(since = "3.26.1", forRemoval = true)
+        @Deprecated(since = "3.27.0", forRemoval = true)
         YAML2MONGODB(new YamlDatabase()),
         /**
          * No longer supported. BentoBox does not start if this is configured.
          * @deprecated kept only so that a config that still uses it can be recognized
          */
-        @Deprecated(since = "3.26.1", forRemoval = true)
+        @Deprecated(since = "3.27.0", forRemoval = true)
         YAML2SQLITE(new YamlDatabase()),
 
         JSON(new JSONDatabase()),
@@ -170,7 +170,7 @@ public interface DatabaseSetup {
         /**
          * Checks if this type stored data in YAML files, which is no longer supported.
          * @return true if this type can no longer be used
-         * @since 3.26.1
+         * @since 3.27.0
          */
         public boolean isDiscontinued() {
             return database instanceof YamlDatabase;
