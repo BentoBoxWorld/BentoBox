@@ -10,6 +10,7 @@ import java.util.Set;
 import java.util.WeakHashMap;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentLinkedQueue;
+import java.util.concurrent.locks.ReentrantLock;
 
 import org.bukkit.Bukkit;
 import org.bukkit.scheduler.BukkitTask;
@@ -51,7 +52,12 @@ public abstract class AbstractDatabaseHandler<T> {
      * Async save task that runs repeatedly
      */
     private BukkitTask asyncSaveTask;
-    private boolean inSave;
+
+    /**
+     * Held while a write is taken from the queue and run, and while {@link #writeNow(Runnable)} runs,
+     * so that writes never overlap and always happen in the order they were requested.
+     */
+    private final ReentrantLock writeLock = new ReentrantLock();
 
     // Set on the main thread during disable, polled by the async save task every tick
     protected volatile boolean shutdown;
@@ -131,12 +137,8 @@ public abstract class AbstractDatabaseHandler<T> {
                 // Cancel - this will only get called if the plugin is shutdown separately to the server
                 databaseConnector.closeConnection(dataObject);
                 asyncSaveTask.cancel();
-            } else if (!inSave && !processQueue.isEmpty()) {
-                inSave = true;
-                while(!processQueue.isEmpty()) {
-                    processQueue.poll().run();
-                }
-                inSave = false;
+            } else {
+                drainQueue();
             }
         }, 0L, 1L);
         HANDLERS.add(this);
@@ -155,20 +157,58 @@ public abstract class AbstractDatabaseHandler<T> {
      * @since 3.22.0
      */
     public void flush() {
-        if (processQueue == null || processQueue.isEmpty()) {
+        if (processQueue == null) {
             return;
         }
-        draining = true;
+        // Taking the lock also waits for a write the async task has already started
+        writeLock.lock();
         try {
-            while (!processQueue.isEmpty()) {
-                try {
-                    processQueue.poll().run();
-                } catch (Exception e) {
-                    plugin.logError("Could not flush a queued database write: " + e.getMessage());
-                }
-            }
+            draining = true;
+            drainQueue();
         } finally {
             draining = false;
+            writeLock.unlock();
+        }
+    }
+
+    /**
+     * Runs a write on the calling thread, after every write already queued. Without this, an older
+     * queued write would run later and replace the newer data.
+     *
+     * @param write the write to run
+     * @since 3.26.1
+     */
+    protected void writeNow(Runnable write) {
+        writeLock.lock();
+        try {
+            flush();
+            write.run();
+        } finally {
+            writeLock.unlock();
+        }
+    }
+
+    /**
+     * Runs queued writes until the queue is empty. The lock is taken for each write rather than for the
+     * whole queue, so a thread in {@link #writeNow(Runnable)} waits for one write at most.
+     */
+    private void drainQueue() {
+        boolean more = true;
+        while (more) {
+            writeLock.lock();
+            try {
+                // Writes refuse to run once BentoBox is disabled, unless flushing. Leave them queued for the flush.
+                Runnable write = draining || plugin.isEnabled() ? processQueue.poll() : null;
+                if (write == null) {
+                    more = false;
+                } else {
+                    write.run();
+                }
+            } catch (Exception e) {
+                plugin.logError("Could not flush a queued database write: " + e.getMessage());
+            } finally {
+                writeLock.unlock();
+            }
         }
     }
 
