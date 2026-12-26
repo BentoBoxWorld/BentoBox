@@ -9,7 +9,7 @@ import net.kyori.adventure.text.format.NamedTextColor;
  * The logo shown in the console when BentoBox has loaded. It is not in the locale files because
  * those are never overwritten on existing servers, and reformatting them breaks the logo.
  * @author tastybento
- * @since 3.27.0
+ * @since 3.27.1
  */
 public final class StartupBanner {
 
