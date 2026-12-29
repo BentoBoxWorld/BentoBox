@@ -52,7 +52,7 @@ jobs:
       #                        under the three-dot menu ("Copy ID")
       #
       - name: Publish to Modrinth
-        uses: cloudnode-pro/modrinth-publish@150bec632db186f87c686435b29c55e7543107ea # v2
+        uses: cloudnode-pro/modrinth-publish@b9509165154967230d3a8f4fab4dd56fc533a30d # v2.5.3
         with:
           token: ${{ secrets.MODRINTH_TOKEN }}
           project: ${{ secrets.MODRINTH_PROJECT_ID }}
