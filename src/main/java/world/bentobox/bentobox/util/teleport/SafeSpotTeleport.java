@@ -87,10 +87,7 @@ public class SafeSpotTeleport {
                 bestSpot = location;
             } else {
                 // If this is not a portal teleport, then go to the safe location immediately
-                Util.teleportAsync(Objects.requireNonNull(entity), Objects.requireNonNull(location)).thenRun(() -> {
-                    if (runnable != null) Bukkit.getScheduler().runTask(plugin, runnable);
-                    result.complete(true);
-                });
+                teleportTo(location);
                 return;
             }
         }
@@ -162,17 +159,12 @@ public class SafeSpotTeleport {
                     } else {
                         makeAndTeleport(Material.COBBLESTONE);
                     }
+                    return;
                 }
-                if (failRunnable != null) {
-                    Bukkit.getScheduler().runTask(plugin, failRunnable);
-                }
-                result.complete(false);
+                complete(false);
             });
         } else {
-            if (failRunnable != null) {
-                Bukkit.getScheduler().runTask(plugin, failRunnable);
-            }
-            result.complete(false);
+            complete(false);
         }
     }
 
@@ -187,10 +179,7 @@ public class SafeSpotTeleport {
         centre.setX(location.getBlockX() + 0.5D);
         centre.setY(location.getBlockY());
         centre.setZ(location.getBlockZ() + 0.5D);
-        Util.teleportAsync(Objects.requireNonNull(entity), centre).thenRun(() -> {
-            if (runnable != null) Bukkit.getScheduler().runTask(plugin, runnable);
-            result.complete(true);
-        });
+        teleportTo(centre);
     }
 
     /**
@@ -358,11 +347,25 @@ public class SafeSpotTeleport {
                 // Set home if so marked
                 plugin.getIslands().setHomeLocation(User.getInstance(entity), loc, homeName);
             }
-            Util.teleportAsync(Objects.requireNonNull(entity), Objects.requireNonNull(loc)).thenRun(() -> {
-                if (runnable != null) Bukkit.getScheduler().runTask(plugin, runnable);
-                result.complete(true);
-            });
+            teleportTo(loc);
         });
+    }
+
+    private void teleportTo(@NonNull Location destination) {
+        Util.teleportAsync(entity, destination).whenComplete((success, error) -> {
+            if (error != null) {
+                plugin.logStacktrace(error);
+            }
+            complete(Boolean.TRUE.equals(success));
+        });
+    }
+
+    private void complete(boolean success) {
+        Runnable callback = success ? runnable : failRunnable;
+        if (callback != null) {
+            Bukkit.getScheduler().runTask(plugin, callback);
+        }
+        result.complete(success);
     }
 
     /**

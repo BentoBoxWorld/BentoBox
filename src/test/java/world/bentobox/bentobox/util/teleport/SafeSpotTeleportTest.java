@@ -9,6 +9,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -20,7 +21,10 @@ import org.bukkit.ChunkSnapshot;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
+import org.bukkit.block.Block;
+import org.bukkit.block.BlockFace;
 import org.bukkit.entity.Entity;
+import org.bukkit.event.player.PlayerTeleportEvent.TeleportCause;
 import org.bukkit.scheduler.BukkitTask;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -243,6 +247,77 @@ class SafeSpotTeleportTest extends CommonTestSetup {
                 .location(location)
                 .build();
         assertNotNull(sst);
+    }
+
+    @Test
+    void testCancelledTeleportRunsOnlyFailureCallback() {
+        when(im.isSafeLocation(location)).thenReturn(true);
+        Runnable success = mock(Runnable.class);
+        Runnable failure = mock(Runnable.class);
+        CompletableFuture<Boolean> teleport = new CompletableFuture<>();
+        mockedUtil.when(() -> Util.teleportAsync(any(Entity.class), any(Location.class))).thenReturn(teleport);
+
+        CompletableFuture<Boolean> result = new SafeSpotTeleport.Builder(plugin)
+                .entity(mockPlayer).location(location).thenRun(success).ifFail(failure).buildFuture();
+        assertFalse(result.isDone());
+        teleport.complete(false);
+
+        assertEquals(false, result.getNow(null));
+        verify(sch).runTask(plugin, failure);
+        verify(sch, never()).runTask(plugin, success);
+    }
+
+    @Test
+    void testFailedTeleportCompletesTheResult() {
+        when(im.isSafeLocation(location)).thenReturn(true);
+        IllegalStateException error = new IllegalStateException("Teleport failed");
+        mockedUtil.when(() -> Util.teleportAsync(any(Entity.class), any(Location.class)))
+                .thenReturn(CompletableFuture.failedFuture(error));
+
+        CompletableFuture<Boolean> result = new SafeSpotTeleport.Builder(plugin)
+                .entity(mockPlayer).location(location).buildFuture();
+
+        assertEquals(false, result.getNow(null));
+        verify(plugin).logStacktrace(error);
+    }
+
+    @Test
+    void testCancelledSynchronousFallbackIsNotASuccess() {
+        when(im.isSafeLocation(location)).thenReturn(true);
+        when(mockPlayer.teleportAsync(location, TeleportCause.PLUGIN)).thenThrow(new UnsupportedOperationException());
+        when(mockPlayer.teleport(location, TeleportCause.PLUGIN)).thenReturn(false);
+
+        CompletableFuture<Boolean> result = new SafeSpotTeleport.Builder(plugin)
+                .entity(mockPlayer).location(location).buildFuture();
+
+        verify(mockPlayer).teleport(location, TeleportCause.PLUGIN);
+        assertEquals(false, result.getNow(null));
+    }
+
+    @Test
+    void testCreatedPlatformWaitsForTeleportBeforeRunningCallbacks() {
+        Block block = mock(Block.class);
+        when(location.getBlock()).thenReturn(block);
+        when(block.getRelative(any(BlockFace.class))).thenReturn(block);
+        when(iwm.inWorld(location)).thenReturn(true);
+        when(sch.runTask(any(), any(Runnable.class))).thenAnswer(inv -> {
+            ((Runnable) inv.getArgument(1)).run();
+            return null;
+        });
+        CompletableFuture<Boolean> teleport = new CompletableFuture<>();
+        mockedUtil.when(() -> Util.teleportAsync(any(Entity.class), any(Location.class))).thenReturn(teleport);
+        Runnable success = mock(Runnable.class);
+        Runnable failure = mock(Runnable.class);
+        SafeSpotTeleport.Builder builder = new SafeSpotTeleport.Builder(plugin)
+                .entity(mockPlayer).location(location).thenRun(success).ifFail(failure);
+
+        builder.build().tidyUp(mockPlayer, "");
+        assertFalse(builder.getResult().isDone());
+        teleport.complete(true);
+
+        assertEquals(true, builder.getResult().getNow(null));
+        verify(success).run();
+        verify(failure, never()).run();
     }
 
     @Test
