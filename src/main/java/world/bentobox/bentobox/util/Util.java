@@ -563,8 +563,7 @@ public class Util {
             plugin.logStacktrace(e); // Report other exceptions
         }
         // Fallback for Spigot servers
-        entity.teleport(location, cause);
-        return CompletableFuture.completedFuture(true);
+        return CompletableFuture.completedFuture(entity.teleport(location, cause));
     }
     /**
      * Gets the chunk at the target location, loading it asynchronously if needed.
