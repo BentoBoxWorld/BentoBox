@@ -1639,6 +1639,47 @@ class IslandsManagerTest extends CommonTestSetup {
     }
 
     /**
+     * A teleport that throws must complete the future and not leave the player marked as going home,
+     * otherwise /island go is refused from then on.
+     */
+    @Test
+    void testHomeTeleportAsyncIslandUserTeleportThrows() {
+        Island island = mock(Island.class);
+        Location homeLoc = setupSafeHomeLoc();
+        when(island.getHome("")).thenReturn(homeLoc);
+        when(island.getWorld()).thenReturn(world);
+        mockedUtil.when(() -> Util.teleportAsync(player, homeLoc))
+                .thenReturn(CompletableFuture.failedFuture(new IllegalStateException("Teleport failed")));
+
+        IslandsManager localIM = new IslandsManager(plugin);
+        CompletableFuture<Void> result = localIM.homeTeleportAsync(island, user, false);
+
+        assertTrue(result.isDone());
+        assertFalse(result.isCompletedExceptionally());
+        assertFalse(localIM.isGoingHome(user));
+        verify(plugin).logStacktrace(any());
+    }
+
+    /**
+     * Same as above, for the world and player variant.
+     */
+    @Test
+    void testHomeTeleportAsyncWorldPlayerTeleportThrows() {
+        Location homeLoc = setupSafeHomeLoc();
+        when(island.getHome("")).thenReturn(homeLoc);
+        mockedUtil.when(() -> Util.teleportAsync(player, homeLoc))
+                .thenReturn(CompletableFuture.failedFuture(new IllegalStateException("Teleport failed")));
+
+        IslandsManager localIM = new IslandsManager(plugin);
+        localIM.setIslandCache(islandCache);
+        CompletableFuture<Boolean> result = localIM.homeTeleportAsync(world, player);
+
+        assertEquals(false, result.getNow(null));
+        assertFalse(localIM.isGoingHome(user));
+        verify(plugin).logStacktrace(any());
+    }
+
+    /**
      * Test method for
      * {@link world.bentobox.bentobox.managers.IslandsManager#homeTeleportAsync(Island, User, boolean)}.
      * Test with unsafe home location - should use SafeSpotTeleport fallback instead of direct teleport.

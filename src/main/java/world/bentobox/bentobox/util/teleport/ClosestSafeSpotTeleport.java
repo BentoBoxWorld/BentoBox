@@ -400,10 +400,12 @@ public class ClosestSafeSpotTeleport
             // Return to main thread and teleport the player
             Bukkit.getScheduler().runTask(this.plugin, () -> returnAndTeleport(player));
         }
-        // We do not teleport entities if position failed.
-        // Fail the completion
-        this.result.complete(false);
-
+        else
+        {
+            // We do not teleport entities if position failed.
+            // Fail the completion
+            this.result.complete(false);
+        }
     }
 
     void returnAndTeleport(Player player) {
@@ -423,6 +425,7 @@ public class ClosestSafeSpotTeleport
         {
             // Last resort
             player.performCommand("spawn");
+            this.result.complete(false);
         }
         else if (!this.cancelIfFail)
         {
@@ -432,6 +435,10 @@ public class ClosestSafeSpotTeleport
             case THE_END -> this.makeAndTeleport(Material.END_STONE);
             default -> this.makeAndTeleport(Material.COBBLESTONE);
             }
+        }
+        else
+        {
+            this.result.complete(false);
         }
     }
 
@@ -487,18 +494,27 @@ public class ClosestSafeSpotTeleport
 
     /**
      * This method performs async teleportation and runs end tasks for spot-finder.
+     * The success runnable is only run if the entity was actually moved. A cancelled or failed
+     * teleport completes the result with {@code false}.
      * @param location Location where player should be teleported.
      */
     void asyncTeleport(final Location location)
     {
-        Util.teleportAsync(Objects.requireNonNull(entity), Objects.requireNonNull(location)).thenRun(() ->
+        Util.teleportAsync(Objects.requireNonNull(entity), Objects.requireNonNull(location)).whenComplete((success, error) ->
         {
-            if (this.successRunnable != null)
+            if (error != null)
+            {
+                this.plugin.logStacktrace(error);
+            }
+
+            boolean teleported = Boolean.TRUE.equals(success);
+
+            if (teleported && this.successRunnable != null)
             {
                 Bukkit.getScheduler().runTask(this.plugin, this.successRunnable);
             }
 
-            this.result.complete(true);
+            this.result.complete(teleported);
         });
     }
 
