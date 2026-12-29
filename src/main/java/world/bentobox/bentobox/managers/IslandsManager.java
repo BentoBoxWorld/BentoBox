@@ -1193,7 +1193,7 @@ public class IslandsManager {
                 new SafeSpotTeleport.Builder(plugin).entity(player).island(island).homeName(name)
                         .thenRun(() -> teleported(world, user, name, newIsland, island))
                         .ifFail(() -> {
-                            plugin.logError(user.getName() + " could not be teleported to home because a safe spot could not be found on island " + island.getCenter());
+                            plugin.logError(user.getName() + " could not be teleported to home on island " + island.getCenter());
                             goingHome.remove(user.getUniqueId());
                             }).buildFuture().thenAccept(result::complete);
                 return;
@@ -1208,6 +1208,11 @@ public class IslandsManager {
                     goingHome.remove(user.getUniqueId());
                     result.complete(false);
                 }
+            }).exceptionally(e -> {
+                plugin.logStacktrace(e);
+                goingHome.remove(user.getUniqueId());
+                result.complete(false);
+                return null;
             });
         });
         return result;
@@ -1959,6 +1964,11 @@ public class IslandsManager {
                         goingHome.remove(user.getUniqueId());
                     }
                     result.complete(null);
+                }).exceptionally(e -> {
+                    plugin.logStacktrace(e);
+                    goingHome.remove(user.getUniqueId());
+                    result.complete(null);
+                    return null;
                 });
             } else {
                 // Location is not safe, use SafeSpotTeleport to find a safe spot
