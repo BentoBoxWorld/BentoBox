@@ -76,6 +76,21 @@ class UtilTest extends CommonTestSetup {
         assertFalse(Util.isHostileEntity(sulfurCube));
     }
 
+    @Test
+    void testClosestIslandUsesGridOriginBeforeRounding() {
+        when(iwm.getIslandDistance(world)).thenReturn(100);
+        when(iwm.getIslandHeight(world)).thenReturn(64);
+        when(iwm.getIslandStartX(world)).thenReturn(220);
+        when(iwm.getIslandStartZ(world)).thenReturn(-220);
+        when(iwm.getIslandXOffset(world)).thenReturn(10);
+        when(iwm.getIslandZOffset(world)).thenReturn(-10);
+
+        assertEquals(new Location(world, 230, 64, -230),
+                Util.getClosestIsland(new Location(world, 329, 80, -330)));
+        assertEquals(new Location(world, 430, 64, -430),
+                Util.getClosestIsland(new Location(world, 330, 80, -331)));
+    }
+
     // ---- blockFaceToFloat ----
 
     @Test

@@ -217,11 +217,13 @@ public class Util {
      * @return Location of closest island
      */
     public static Location getClosestIsland(Location location) {
-        int dist = plugin.getIWM().getIslandDistance(location.getWorld()) * 2;
-        long x = Math.round((double) location.getBlockX() / dist) * dist + plugin.getIWM().getIslandXOffset(location.getWorld());
-        long z = Math.round((double) location.getBlockZ() / dist) * dist + plugin.getIWM().getIslandZOffset(location.getWorld());
-        int y = plugin.getIWM().getIslandHeight(location.getWorld());
-        return new Location(location.getWorld(), (double) x, y, (double) z);
+        World world = location.getWorld();
+        int dist = plugin.getIWM().getIslandDistance(world) * 2;
+        long originX = (long) plugin.getIWM().getIslandStartX(world) + plugin.getIWM().getIslandXOffset(world);
+        long originZ = (long) plugin.getIWM().getIslandStartZ(world) + plugin.getIWM().getIslandZOffset(world);
+        long x = originX + Math.round((double) (location.getBlockX() - originX) / dist) * dist;
+        long z = originZ + Math.round((double) (location.getBlockZ() - originZ) / dist) * dist;
+        return new Location(world, x, plugin.getIWM().getIslandHeight(world), z);
     }
 
     /**
