@@ -3,6 +3,7 @@ package world.bentobox.bentobox.api.metadata;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
@@ -87,4 +88,15 @@ class MetaDataValueTest {
         assertEquals("a string", mdv.asString());
     }
 
+    /**
+     * Values are equal only if both the type and the value match.
+     */
+    @Test
+    void testEqualsAndHashCode() {
+        assertEquals(new MetaDataValue("a"), new MetaDataValue("a"));
+        assertEquals(new MetaDataValue("a").hashCode(), new MetaDataValue("a").hashCode());
+        assertNotEquals(new MetaDataValue("a"), new MetaDataValue("b"));
+        assertNotEquals(new MetaDataValue(1), new MetaDataValue(1L));
+        assertNotEquals(new MetaDataValue(true), new MetaDataValue(false));
+    }
 }

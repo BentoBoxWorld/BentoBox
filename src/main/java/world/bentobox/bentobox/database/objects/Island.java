@@ -1770,6 +1770,37 @@ public class Island implements DataObject, MetaDataAble {
     }
 
     /**
+     * {@inheritDoc}
+     * <p>
+     * Since 3.27.1 this saves the island if the value is different from the one already stored.
+     */
+    @Override
+    public Optional<MetaDataValue> putMetaData(String key, MetaDataValue value) {
+        if (value == null) {
+            return removeMetaData(key);
+        }
+        Optional<MetaDataValue> previous = MetaDataAble.super.putMetaData(key, value);
+        if (!previous.equals(Optional.of(value))) {
+            setChanged();
+        }
+        return previous;
+    }
+
+    /**
+     * {@inheritDoc}
+     * <p>
+     * Since 3.27.1 this saves the island if there was a value to remove.
+     */
+    @Override
+    public Optional<MetaDataValue> removeMetaData(String key) {
+        Optional<MetaDataValue> previous = MetaDataAble.super.removeMetaData(key);
+        if (previous.isPresent()) {
+            setChanged();
+        }
+        return previous;
+    }
+
+    /**
      * @return changed state
      */
     public boolean isChanged() {

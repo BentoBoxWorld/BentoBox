@@ -35,6 +35,9 @@ public interface MetaDataAble {
     /**
      * Put a key, value string pair into the metadata. A null value removes the key, because the
      * backing map does not store nulls.
+     * <p>
+     * Islands and users save themselves when this changes a value. Editing the map returned by
+     * {@link #getMetaData()} directly does not save anything.
      * @param key - key
      * @param value - value, or null to remove the key
      * @return the previous value associated with key, or empty if there was no mapping for key.

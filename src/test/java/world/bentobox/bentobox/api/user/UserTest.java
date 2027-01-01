@@ -11,6 +11,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.atLeastOnce;
+import static org.mockito.Mockito.clearInvocations;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
@@ -1038,4 +1039,27 @@ class UserTest extends CommonTestSetup {
                 "Expected §r reset before 'Welcome' to stop bold leakage: " + result);
     }
 
+    /**
+     * Metadata is kept in the player's database object, so changing it must save the player.
+     */
+    @Test
+    void testMetaDataIsSavedOnlyWhenItChanges() {
+        User u = User.getInstance(mockPlayer);
+        clearInvocations(pm);
+        u.putMetaData("key", new MetaDataValue(1));
+        verify(pm).savePlayer(uuid);
+        // Same value, no save
+        u.putMetaData("key", new MetaDataValue(1));
+        verify(pm).savePlayer(uuid);
+        u.putMetaData("key", new MetaDataValue(2));
+        verify(pm, times(2)).savePlayer(uuid);
+        // A null value removes the key
+        u.putMetaData("key", null);
+        verify(pm, times(3)).savePlayer(uuid);
+        // Nothing to remove, no save
+        u.removeMetaData("key");
+        verify(pm, times(3)).savePlayer(uuid);
+        u.setMetaData(new HashMap<>());
+        verify(pm, times(4)).savePlayer(uuid);
+    }
 }

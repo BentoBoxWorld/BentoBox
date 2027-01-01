@@ -24,7 +24,6 @@ import world.bentobox.bentobox.api.localization.TextVariables;
 import world.bentobox.bentobox.api.metadata.MetaDataValue;
 import world.bentobox.bentobox.api.user.User;
 import world.bentobox.bentobox.managers.CommandsManager;
-import world.bentobox.bentobox.managers.PlayersManager;
 import world.bentobox.bentobox.util.Util;
 
 /**
@@ -40,8 +39,6 @@ class AdminSwitchCommandTest extends CommonTestSetup {
     private User user;
     @Mock
     private Player p;
-    @Mock
-    private PlayersManager pm;
     private UUID notUUID;
 
     @Override
@@ -53,7 +50,6 @@ class AdminSwitchCommandTest extends CommonTestSetup {
         // Command manager
         CommandsManager cm = mock(CommandsManager.class);
         when(plugin.getCommandsManager()).thenReturn(cm);
-        when(plugin.getPlayers()).thenReturn(pm);
 
         // Player
         when(user.isOp()).thenReturn(false);
@@ -114,7 +110,6 @@ class AdminSwitchCommandTest extends CommonTestSetup {
         verify(user).getMetaData("AdminCommandSwitch");
         verify(user).sendMessage("commands.admin.switch.removing");
         verify(user).sendMessage("general.success");
-        verify(pm).savePlayer(user.getUniqueId());
     }
 
     /**
@@ -128,7 +123,6 @@ class AdminSwitchCommandTest extends CommonTestSetup {
         verify(user).getMetaData("AdminCommandSwitch");
         verify(user).sendMessage("commands.admin.switch.removing");
         verify(user).sendMessage("general.success");
-        verify(pm).savePlayer(user.getUniqueId());
     }
 
     /**
@@ -142,7 +136,6 @@ class AdminSwitchCommandTest extends CommonTestSetup {
         verify(user).getMetaData("AdminCommandSwitch");
         verify(user).sendMessage("commands.admin.switch.adding");
         verify(user).sendMessage("general.success");
-        verify(pm).savePlayer(user.getUniqueId());
     }
 
 }
