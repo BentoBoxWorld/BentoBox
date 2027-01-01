@@ -1359,4 +1359,20 @@ class IslandTest extends CommonTestSetup {
         }
         assertEquals(List.of(Map.of("/island team", RanksManager.MEMBER_RANK)), saved);
     }
+
+    @Test
+    void testMetaDataIsSavedOnlyWhenItChanges() {
+        List<Map<String, MetaDataValue>> saved = new ArrayList<>();
+        try (MockedStatic<IslandsManager> manager = mockStatic(IslandsManager.class)) {
+            manager.when(() -> IslandsManager.updateIsland(island))
+                    .then(i -> saved.add(Map.copyOf(island.getMetaData().orElseThrow())));
+            island.putMetaData("key", new MetaDataValue(1));
+            island.putMetaData("key", new MetaDataValue(1)); // Same value, no save
+            island.putMetaData("key", new MetaDataValue(2));
+            island.putMetaData("key", null); // Removes the key
+            island.removeMetaData("key"); // Nothing to remove, no save
+        }
+        assertEquals(List.of(Map.of("key", new MetaDataValue(1)), Map.of("key", new MetaDataValue(2)), Map.of()),
+                saved);
+    }
 }
