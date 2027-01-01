@@ -842,4 +842,104 @@ class ClosestSafeSpotTeleportTest extends CommonTestSetup {
 
         assertTrue(result.join());
     }
+
+    /**
+     * A cancelled teleport must not be reported as a success.
+     */
+    @Test
+    void testAsyncTeleport_cancelled_completesFalseWithoutSuccessRunnable() throws Exception {
+        mockedUtil.when(() -> Util.teleportAsync(any(), any(Location.class)))
+                .thenReturn(CompletableFuture.completedFuture(false));
+        Runnable success = mock(Runnable.class);
+        teleport = ClosestSafeSpotTeleport.builder(plugin).entity(mockPlayer).location(location)
+                .successRunnable(success).build();
+        CompletableFuture<Boolean> result = getField(teleport, "result");
+
+        teleport.asyncTeleport(location);
+
+        assertEquals(false, result.getNow(null));
+        verify(success, never()).run();
+    }
+
+    /**
+     * A teleport that throws must still complete the result, and the error must be logged.
+     */
+    @Test
+    void testAsyncTeleport_exception_completesFalseAndLogs() throws Exception {
+        IllegalStateException error = new IllegalStateException("Teleport failed");
+        mockedUtil.when(() -> Util.teleportAsync(any(), any(Location.class)))
+                .thenReturn(CompletableFuture.failedFuture(error));
+        Runnable success = mock(Runnable.class);
+        teleport = ClosestSafeSpotTeleport.builder(plugin).entity(mockPlayer).location(location)
+                .successRunnable(success).build();
+        CompletableFuture<Boolean> result = getField(teleport, "result");
+
+        teleport.asyncTeleport(location);
+
+        assertEquals(false, result.getNow(null));
+        verify(success, never()).run();
+        verify(plugin).logStacktrace(error);
+    }
+
+    /**
+     * When the entity falls back to the best non-portal position, the result must wait for that
+     * teleport instead of being failed up front.
+     */
+    @Test
+    void testFinishTask_portalFallback_resultWaitsForTeleport() throws Exception {
+        CompletableFuture<Boolean> pendingTeleport = new CompletableFuture<>();
+        mockedUtil.when(() -> Util.teleportAsync(any(), any(Location.class))).thenReturn(pendingTeleport);
+        when(im.isSafeLocation(location)).thenReturn(false);
+        teleport = buildTeleport(true);
+        teleport.checkLocation();
+        setField(teleport, "blockQueue", new PriorityQueue<>());
+        setField(teleport, "noPortalPosition", mock(Location.class));
+        CompletableFuture<Boolean> result = getField(teleport, "result");
+
+        teleport.finishTask();
+        assertFalse(result.isDone());
+        pendingTeleport.complete(true);
+
+        assertEquals(true, result.getNow(null));
+    }
+
+    /**
+     * When a platform is made for the player, the result must wait for the teleport onto it.
+     */
+    @Test
+    void testFinishTask_createdPlatform_resultWaitsForTeleport() throws Exception {
+        CompletableFuture<Boolean> pendingTeleport = new CompletableFuture<>();
+        mockedUtil.when(() -> Util.teleportAsync(any(), any(Location.class))).thenReturn(pendingTeleport);
+        when(im.isSafeLocation(location)).thenReturn(false);
+        when(iwm.inWorld(any(Location.class))).thenReturn(true);
+        teleport = buildTeleport(false);
+        teleport.checkLocation();
+        setField(teleport, "blockQueue", new PriorityQueue<>());
+        CompletableFuture<Boolean> result = getField(teleport, "result");
+
+        teleport.finishTask();
+        assertFalse(result.isDone());
+        pendingTeleport.complete(true);
+
+        assertEquals(true, result.getNow(null));
+    }
+
+    /**
+     * When the player is outside the game world the spawn command is the last resort, and the
+     * result is a failure.
+     */
+    @Test
+    void testFinishTask_outsideWorld_performsSpawnAndCompletesFalse() throws Exception {
+        when(im.isSafeLocation(location)).thenReturn(false);
+        when(iwm.inWorld(any(Location.class))).thenReturn(false);
+        teleport = buildTeleport(false);
+        teleport.checkLocation();
+        setField(teleport, "blockQueue", new PriorityQueue<>());
+        CompletableFuture<Boolean> result = getField(teleport, "result");
+
+        teleport.finishTask();
+
+        verify(mockPlayer).performCommand("spawn");
+        assertEquals(false, result.getNow(null));
+    }
 }

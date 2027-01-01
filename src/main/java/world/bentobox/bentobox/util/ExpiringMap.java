@@ -7,6 +7,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Function;
 
 import org.eclipse.jdt.annotation.NonNull;
@@ -26,6 +27,7 @@ import org.eclipse.jdt.annotation.NonNull;
  */
 public class ExpiringMap<K, V> implements Map<K, V> {
     private final Map<K, V> map;
+    private final Map<K, Object> expirations = new ConcurrentHashMap<>();
     private final ScheduledExecutorService scheduler;
     private final long expirationTime;
 
@@ -64,9 +66,13 @@ public class ExpiringMap<K, V> implements Map<K, V> {
         if (key == null || value == null) {
             throw new NullPointerException("Key and Value cannot be null.");
         }
-        V oldValue = map.put(key, value);
-        scheduleRemoval(key);
-        return oldValue;
+        AtomicReference<V> oldValue = new AtomicReference<>();
+        map.compute(key, (k, previous) -> {
+            oldValue.set(previous);
+            scheduleRemoval(k);
+            return value;
+        });
+        return oldValue.get();
     }
 
     /**
@@ -245,7 +251,9 @@ public class ExpiringMap<K, V> implements Map<K, V> {
         }
         return map.computeIfAbsent(key, k -> {
             V value = mappingFunction.apply(k);
-            scheduleRemoval(k);
+            if (value != null) {
+                scheduleRemoval(k);
+            }
             return value;
         });
     }
@@ -256,7 +264,11 @@ public class ExpiringMap<K, V> implements Map<K, V> {
      * @param key key whose mapping is to be removed from the map after the expiration time
      */
     private void scheduleRemoval(final K key) {
-        scheduler.schedule(() -> map.remove(key), expirationTime, TimeUnit.MILLISECONDS);
+        // Check the write under the same per-key lock as put, even if the value was reused.
+        Object marker = new Object();
+        scheduler.schedule(() -> map.compute(key, (k, value) -> expirations.remove(k, marker) ? null : value),
+                expirationTime, TimeUnit.MILLISECONDS);
+        expirations.put(key, marker);
     }
 
     /**

@@ -1711,13 +1711,11 @@ public class Island implements DataObject, MetaDataAble {
     public void setRankCommand(String command, int rank) {
         if (this.commandRanks == null)
             this.commandRanks = new HashMap<>();
-        commandRanks.compute(command, (key, value) -> {
-            if (value == null || !value.equals(rank)) {
-                setChanged(); // Call setChanged only if the value is updated.
-                return rank;
-            }
-            return value;
-        });
+        // Store the value before calling setChanged, because that saves the island immediately
+        Integer oldRank = commandRanks.put(command, rank);
+        if (oldRank == null || oldRank != rank) {
+            setChanged();
+        }
     }
 
     /**
@@ -1769,6 +1767,37 @@ public class Island implements DataObject, MetaDataAble {
     public void setMetaData(Map<String, MetaDataValue> metaData) {
         this.metaData = metaData == null ? null : MetaDataAble.toConcurrentMap(metaData);
         setChanged();
+    }
+
+    /**
+     * {@inheritDoc}
+     * <p>
+     * Since 3.27.1 this saves the island if the value is different from the one already stored.
+     */
+    @Override
+    public Optional<MetaDataValue> putMetaData(String key, MetaDataValue value) {
+        if (value == null) {
+            return removeMetaData(key);
+        }
+        Optional<MetaDataValue> previous = MetaDataAble.super.putMetaData(key, value);
+        if (!previous.equals(Optional.of(value))) {
+            setChanged();
+        }
+        return previous;
+    }
+
+    /**
+     * {@inheritDoc}
+     * <p>
+     * Since 3.27.1 this saves the island if there was a value to remove.
+     */
+    @Override
+    public Optional<MetaDataValue> removeMetaData(String key) {
+        Optional<MetaDataValue> previous = MetaDataAble.super.removeMetaData(key);
+        if (previous.isPresent()) {
+            setChanged();
+        }
+        return previous;
     }
 
     /**
@@ -2041,13 +2070,11 @@ public class Island implements DataObject, MetaDataAble {
      * @since 1.16.0
      */
     public void setMaxMembers(int rank, Integer maxMembers) {
-        getMaxMembers().compute(rank, (key, value) -> {
-            if (value == null || !value.equals(maxMembers)) {
-                setChanged(); // Call setChanged only if the value is updated.
-                return maxMembers;
-            }
-            return value;
-        });
+        // Store the value before calling setChanged, because that saves the island immediately
+        Integer oldMax = maxMembers == null ? getMaxMembers().remove(rank) : getMaxMembers().put(rank, maxMembers);
+        if (!Objects.equals(oldMax, maxMembers)) {
+            setChanged();
+        }
     }
 
     /**

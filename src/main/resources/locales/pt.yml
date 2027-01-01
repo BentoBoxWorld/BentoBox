@@ -2329,17 +2329,3 @@ prompts:
     too-long: '<red>É demasiado longo. O limite é de [number] caracteres.</red>'
     not-a-number: '<red>Isso não é um número válido.</red>'
     out-of-range: '<red>Insira um número de [min] a [max].</red>'
-successfully-loaded: >
-
-  <gold>____ _ ____</gold>
-
-  <gold>| _\ | | | _ \ </gold><gray>por </gray><green>tastybento </green><gray>e </gray><green>Poslovitch</green>
-
-  <gold>| |_) | ___ _ __ | |_ ___ | |_) | _____ __ </gold><gray>2017 - 2023</gray>
-
-  <gold>| _ < / _ \ '_ \| __/ _\| _ < / _ \ \/ /</gold>
-
-  <gold>| |_) | __/ | | | || (_) | |_) | (_) > < </gold><aqua>v</aqua><yellow>[version]</yellow>
-
-  <gold>|____/ \___|_| |_|\__\___/|____/ \___/_/\_\ </gold><dark_gray>Carregado em </dark_gray><yellow>[time]</yellow><dark_gray></dark_gray>
-  ms.

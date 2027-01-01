@@ -1297,6 +1297,7 @@ public class User implements MetaDataAble {
     }
 
     /**
+     * Sets all the metadata for this user. Since 3.27.1 this also saves the player.
      * @param metaData the metaData to set
      * @since 1.15.4
      */
@@ -1305,6 +1306,38 @@ public class User implements MetaDataAble {
         Players p = plugin.getPlayers().getPlayer(playerUUID);
 
         Objects.requireNonNull(p, "Unknown player for " + playerUUID).setMetaData(metaData);
+        plugin.getPlayers().savePlayer(playerUUID);
+    }
+
+    /**
+     * {@inheritDoc}
+     * <p>
+     * Since 3.27.1 this saves the player if the value is different from the one already stored.
+     */
+    @Override
+    public Optional<MetaDataValue> putMetaData(String key, MetaDataValue value) {
+        if (value == null) {
+            return removeMetaData(key);
+        }
+        Optional<MetaDataValue> previous = MetaDataAble.super.putMetaData(key, value);
+        if (!previous.equals(Optional.of(value))) {
+            plugin.getPlayers().savePlayer(playerUUID);
+        }
+        return previous;
+    }
+
+    /**
+     * {@inheritDoc}
+     * <p>
+     * Since 3.27.1 this saves the player if there was a value to remove.
+     */
+    @Override
+    public Optional<MetaDataValue> removeMetaData(String key) {
+        Optional<MetaDataValue> previous = MetaDataAble.super.removeMetaData(key);
+        if (previous.isPresent()) {
+            plugin.getPlayers().savePlayer(playerUUID);
+        }
+        return previous;
     }
 
     @Override

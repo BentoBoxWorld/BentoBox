@@ -58,7 +58,7 @@ class BlueprintFillTest {
         Iterator<Entry<Vector, BlueprintBlock>> it = BlueprintFill.fillIterator(bp);
         while (it.hasNext()) {
             Entry<Vector, BlueprintBlock> e = it.next();
-            assertTrue(result.put(e.getKey(), e.getValue().getBlockData()) == null, "Fill position repeated " + e.getKey());
+            assertNull(result.put(e.getKey(), e.getValue().getBlockData()), "Fill position repeated " + e.getKey());
         }
         bp.getBlocks().forEach((v, b) -> assertNull(result.put(v, b.getBlockData()), "Fill overlaps block " + v));
         return result;

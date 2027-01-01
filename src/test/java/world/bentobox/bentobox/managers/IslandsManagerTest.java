@@ -846,7 +846,7 @@ class IslandsManagerTest extends CommonTestSetup {
      * {@link world.bentobox.bentobox.managers.IslandsManager#shutdown()}.
      */
     @Test
-    void testShutdown() {
+    void testShutdown() throws Exception {
         // Mock island cache
         Island localIsland = mock(Island.class);
 
@@ -878,6 +878,8 @@ class IslandsManagerTest extends CommonTestSetup {
         islandsManager.shutdown();
 
         assertEquals(10, members.size());
+        // Nothing else marks the island as changed, so the coop removal must be saved here
+        verify(h).saveObject(localIsland);
         verify(islandCache).clear();
     }
 
@@ -920,8 +922,10 @@ class IslandsManagerTest extends CommonTestSetup {
         // Clear a random user
         islandsManager.clearRankSync(RanksManager.COOP_RANK, UUID.randomUUID());
         assertEquals(14, members.size());
+        verify(localIsland, never()).setChanged();
         islandsManager.clearRankSync(RanksManager.COOP_RANK, coopUUID);
         assertEquals(13, members.size());
+        verify(localIsland).setChanged();
     }
 
     /**
@@ -1636,6 +1640,47 @@ class IslandsManagerTest extends CommonTestSetup {
         assertFalse(localIM.isGoingHome(user));
         verify(user).sendMessage("commands.island.go.teleport");
         verify(island).getHome("");
+    }
+
+    /**
+     * A teleport that throws must complete the future and not leave the player marked as going home,
+     * otherwise /island go is refused from then on.
+     */
+    @Test
+    void testHomeTeleportAsyncIslandUserTeleportThrows() {
+        Island island = mock(Island.class);
+        Location homeLoc = setupSafeHomeLoc();
+        when(island.getHome("")).thenReturn(homeLoc);
+        when(island.getWorld()).thenReturn(world);
+        mockedUtil.when(() -> Util.teleportAsync(player, homeLoc))
+                .thenReturn(CompletableFuture.failedFuture(new IllegalStateException("Teleport failed")));
+
+        IslandsManager localIM = new IslandsManager(plugin);
+        CompletableFuture<Void> result = localIM.homeTeleportAsync(island, user, false);
+
+        assertTrue(result.isDone());
+        assertFalse(result.isCompletedExceptionally());
+        assertFalse(localIM.isGoingHome(user));
+        verify(plugin).logStacktrace(any());
+    }
+
+    /**
+     * Same as above, for the world and player variant.
+     */
+    @Test
+    void testHomeTeleportAsyncWorldPlayerTeleportThrows() {
+        Location homeLoc = setupSafeHomeLoc();
+        when(island.getHome("")).thenReturn(homeLoc);
+        mockedUtil.when(() -> Util.teleportAsync(player, homeLoc))
+                .thenReturn(CompletableFuture.failedFuture(new IllegalStateException("Teleport failed")));
+
+        IslandsManager localIM = new IslandsManager(plugin);
+        localIM.setIslandCache(islandCache);
+        CompletableFuture<Boolean> result = localIM.homeTeleportAsync(world, player);
+
+        assertEquals(false, result.getNow(null));
+        assertFalse(localIM.isGoingHome(user));
+        verify(plugin).logStacktrace(any());
     }
 
     /**

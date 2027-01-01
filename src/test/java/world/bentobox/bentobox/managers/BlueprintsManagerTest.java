@@ -25,6 +25,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CountDownLatch;
 import java.util.Map;
+import java.util.Set;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
@@ -744,6 +745,52 @@ class BlueprintsManagerTest extends CommonTestSetup {
         // Only one should be loaded, duplicate should be warned
         Map<String, BlueprintBundle> bundles = manager.getBlueprintBundles(addon);
         assertEquals(1, bundles.size());
+    }
+
+    // -----------------------------------------------------------------------
+    // loadBlueprintBundles - game mode that ships no bundles
+    // -----------------------------------------------------------------------
+
+    /**
+     * Async tasks run inline here, so the generated default.json is on disk before
+     * loading continues. It must not be read back and reported as a duplicate.
+     */
+    @Test
+    void testLoadBlueprintBundlesGeneratedDefaultIsNotADuplicate() {
+        assertTrue(blueprintsFolder.mkdirs());
+
+        manager.loadBlueprintBundles(addon);
+
+        verify(plugin, never()).logWarning(anyString());
+        assertEquals(Set.of(BlueprintsManager.DEFAULT_BUNDLE_NAME),
+                manager.getBlueprintBundles(addon).keySet());
+        assertTrue(manager.getBlueprints(addon).containsKey("bedrock"));
+        assertTrue(new File(blueprintsFolder,
+                BlueprintsManager.DEFAULT_BUNDLE_NAME + ".json").exists());
+        assertTrue(manager.isBlueprintsLoaded());
+    }
+
+    /**
+     * Generating defaults for one game mode must not rewrite another's bundle files,
+     * which may be being read by that game mode's own loader.
+     */
+    @Test
+    void testLoadBlueprintBundlesGeneratedDefaultLeavesOtherGameModesAlone() throws IOException {
+        assertTrue(blueprintsFolder.mkdirs());
+        File otherData = new File(dataFolder, "other");
+        GameModeAddon other = mock(GameModeAddon.class);
+        when(other.getDescription()).thenReturn(new AddonDescription.Builder("main", "Other", "1.0").build());
+        when(other.getDataFolder()).thenReturn(otherData);
+        BlueprintBundle bb = new BlueprintBundle();
+        bb.setUniqueId("custom");
+        manager.addBlueprintBundle(other, bb);
+        File otherFile = new File(new File(otherData, BlueprintsManager.FOLDER_NAME),
+                "custom.json");
+        Files.deleteIfExists(otherFile.toPath());
+
+        manager.loadBlueprintBundles(addon);
+
+        assertFalse(otherFile.exists());
     }
 
     // -----------------------------------------------------------------------

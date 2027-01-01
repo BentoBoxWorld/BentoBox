@@ -209,8 +209,9 @@ public class BlueprintsManager {
                 // Load bundles
                 blueprintBundles.put(addon, new ArrayList<>());
                 if (!loadBundles(addon)) {
+                    // Registers the default bundle itself. Do not load again: the file is saved
+                    // async, so if it is already there it would be reported as a duplicate
                     makeDefaults(addon);
-                    loadBundles(addon);
                 }
                 // Load blueprints
                 loadBlueprints(addon);
@@ -426,7 +427,8 @@ public class BlueprintsManager {
         bb.setBlueprint(World.Environment.THE_END, defaultBp);
         bb.setUniqueId(DEFAULT_BUNDLE_NAME);
         blueprintBundles.get(addon).add(bb);
-        this.saveBlueprintBundles();
+        // Only save this bundle. Other game modes may still be loading theirs on other threads
+        this.saveBlueprintBundle(addon, bb);
     }
 
     /**

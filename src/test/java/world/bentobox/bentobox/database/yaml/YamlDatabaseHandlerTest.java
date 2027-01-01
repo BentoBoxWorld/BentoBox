@@ -10,6 +10,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -385,7 +386,6 @@ class YamlDatabaseHandlerTest extends CommonTestSetup {
     @Override
     @AfterEach
     public void tearDown() throws Exception {
-        super.tearDown();
         // Clean up database folder
         File dbFolder = new File(plugin.getDataFolder(), "database");
         if (dbFolder.exists()) {
@@ -394,6 +394,8 @@ class YamlDatabaseHandlerTest extends CommonTestSetup {
                 .sorted((a, b) -> -a.compareTo(b))
                 .forEach(File::delete);
         }
+        // Last, because it clears the plugin mock used above
+        super.tearDown();
     }
 
     // ---- serialize() tests via reflection ----
@@ -685,7 +687,7 @@ class YamlDatabaseHandlerTest extends CommonTestSetup {
     @Test
     void testSaveObjectWritesComments() throws Exception {
         when(plugin.isShutdown()).thenReturn(true);
-        PluginMeta meta = org.mockito.Mockito.mock(PluginMeta.class);
+        PluginMeta meta = mock(PluginMeta.class);
         when(meta.getVersion()).thenReturn("9.9.9");
         when(plugin.getPluginMeta()).thenReturn(meta);
         when(connector.saveYamlFile(anyString(), anyString(), anyString())).thenReturn(true);

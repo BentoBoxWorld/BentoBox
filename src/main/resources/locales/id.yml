@@ -2329,11 +2329,3 @@ prompts:
     too-long: '<red>Terlalu panjang. Batasnya [number] karakter.</red>'
     not-a-number: '<red>Itu bukan angka yang valid.</red>'
     out-of-range: '<red>Masukkan angka dari [min] sampai [max].</red>'
-successfully-loaded: |
-
-  <gold>____ _ ____</gold>
-  <gold>| _ \ | | | _ \ </gold><gray>oleh </gray><green>tastybento </green><gray>dan </gray><green>Poslovitch</green>
-  <gold>| |_) | ___ _ __ | |_ ___ | |_) | _____ __ </gold><gray>2017 - 2023</gray>
-  <gold>| _ < / _ \ '_ \| __/ _ \| _ < / _ \ \/ /</gold>
-  <gold>| |_) | __/ | | | || (_) | |_) | (_) > < </gold><aqua>v</aqua><yellow>[version]</yellow>
-  <gold>|____/ \___|_| |_|\__\___/|____/ \___/_/\_\ </gold><dark_gray>Dimuat dalam </dark_gray><yellow>[time]</yellow><dark_gray>ms.</dark_gray>

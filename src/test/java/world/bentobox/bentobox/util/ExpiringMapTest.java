@@ -2,9 +2,13 @@ package world.bentobox.bentobox.util;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.mockito.Mockito.mockStatic;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 
 import org.junit.jupiter.api.AfterEach;
@@ -12,7 +16,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 /**
- * Tests for {@link ExpiringMap} equals and hashCode.
+ * Tests for {@link ExpiringMap}.
  */
 class ExpiringMapTest {
 
@@ -26,6 +30,26 @@ class ExpiringMapTest {
     @AfterEach
     void tearDown() {
         map.shutdown();
+    }
+
+    @Test
+    void replacingAValueStartsANewExpirationPeriod() {
+        ScheduledThreadPoolExecutor scheduler = new ScheduledThreadPoolExecutor(1);
+        try (var executors = mockStatic(Executors.class)) {
+            executors.when(Executors::newSingleThreadScheduledExecutor).thenReturn(scheduler);
+            ExpiringMap<String, Integer> cache = new ExpiringMap<>(1, TimeUnit.HOURS);
+            cache.computeIfAbsent("head", key -> 1);
+            Runnable firstExpiry = scheduler.getQueue().element();
+            scheduler.getQueue().remove(firstExpiry);
+
+            assertEquals(1, cache.put("head", 2));
+            firstExpiry.run();
+            assertEquals(2, cache.get("head"));
+            scheduler.getQueue().element().run();
+            assertNull(cache.get("head"));
+        } finally {
+            scheduler.shutdownNow();
+        }
     }
 
     @Test

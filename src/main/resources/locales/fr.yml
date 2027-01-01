@@ -2203,9 +2203,3 @@ prompts:
     too-long: '<red>C''est trop long. La limite est de [number] caractères.</red>'
     not-a-number: '<red>Ce n''est pas un nombre valide.</red>'
     out-of-range: '<red>Saisis un nombre entre [min] et [max].</red>'
-successfully-loaded: >-
-  <gold>  ____             _        ____ </gold><gold> |  _ \           | |      |  _</gold>
-  \             <gray>par </gray><green>tastybento </green><gray>et </gray><green>Poslovitch </green><gold> | |_) | ___ _ __ |</gold>
-  |_ ___ | |_) | _____  __  <gray>2017 - 2023 </gray><gold> |  _ < / _ \ '_ \| __/ _ \|  _ <</gold>
-  / _ \ \/ / <gold> | |_) |  __/ | | | || (_) | |_) | (_) >  <   </gold><aqua>v</aqua><yellow>[version]</yellow>
-  <gold> |____/ \___|_| |_|\__\___/|____/ \___/_/\_\  </gold><dark_gray>Chargé en </dark_gray><yellow>[time]</yellow><dark_gray>ms.</dark_gray>

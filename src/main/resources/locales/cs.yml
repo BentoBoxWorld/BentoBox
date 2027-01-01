@@ -2265,17 +2265,3 @@ prompts:
     too-long: '<red>To je příliš dlouhé. Limit je [number] znaků.</red>'
     not-a-number: '<red>To není platné číslo.</red>'
     out-of-range: '<red>Zadejte číslo od [min] do [max].</red>'
-successfully-loaded: >
-
-  <gold>  ____             _        ____</gold>
-
-  <gold> |  _ \           | |      |  _ \             </gold><gray>od </gray><green>tastybento </green><gray>a </gray><green></green>
-  Poslovitch
-
-  <gold> | |_) | ___ _ __ | |_ ___ | |_) | _____  __  </gold><gray>2017 - 2022</gray>
-
-  <gold> |  _ < / _ \ '_ \| __/ _ \|  _ < / _ \ \/ /</gold>
-
-  <gold> | |_) |  __/ | | | || (_) | |_) | (_) >  <   </gold><aqua>v</aqua><yellow>[version]</yellow>
-
-  <gold> |____/ \___|_| |_|\__\___/|____/ \___/_/\_\  </gold><dark_gray>Načteno v </dark_gray><yellow>[time]</yellow><dark_gray>ms.</dark_gray>

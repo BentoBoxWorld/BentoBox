@@ -2354,17 +2354,3 @@ prompts:
     too-long: '<red>Dat is te lang. De limiet is [number] tekens.</red>'
     not-a-number: '<red>Dat is geen geldig getal.</red>'
     out-of-range: '<red>Voer een getal in van [min] tot [max].</red>'
-successfully-loaded: >
-
-  <gold>____ _ ____</gold>
-
-  <gold>| _ \ | | | _ \ </gold><gray>door </gray><green>tastybento </green><gray>en </gray><green>Poslovitch</green>
-
-  <gold>| | _) | ___ _ __ | | _ ___ | | _) | _____ __ </gold><gray>2017-2022</gray>
-
-  <gold>| _ </ _ \ '_ \ | __ / _ \ | _ </ _ \ \ / /</gold>
-
-  <gold>| | _) | __ / | | | || (_) | | _) | (_)> <</gold><aqua>v </aqua><yellow>[version]</yellow>
-
-  <gold>| ____ / \ ___ | _ | | _ | \ __ \ ___ / | ____ / \ ___ / _ / \ _ \ </gold><dark_gray></dark_gray>
-  Geladen in <yellow>[time] </yellow><dark_gray>ms.</dark_gray>

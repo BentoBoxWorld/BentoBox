@@ -2091,17 +2091,3 @@ prompts:
     too-long: '<red>太長了. 最多 [number] 個字元.</red>'
     not-a-number: '<red>這不是有效的數字.</red>'
     out-of-range: '<red>請輸入 [min] 到 [max] 之間的數字.</red>'
-successfully-loaded: >
-
-  <gold> ____             _        ____</gold>
-
-  <gold>|  _ \           | |      |  _ \             </gold><gray>by </gray><green>tastybento </green><gray>and</gray>
-  <green>Poslovitch</green>
-
-  <gold>| |_) | ___ _ __ | |_ ___ | |_) | _____  __  </gold><gray>2017 - 2022</gray>
-
-  <gold>|  _ < / _ \ '_ \| __/ _ \|  _ < / _ \ \/ /</gold>
-
-  <gold>| |_) |  __/ | | | || (_) | |_) | (_) >  <   </gold><aqua>v</aqua><yellow>[version]</yellow>
-
-  <gold>|____/ \___|_| |_|\__\___/|____/ \___/_/\_\  </gold><dark_gray>使用了 </dark_gray><yellow>[time]</yellow><dark_gray>ms 來完成載入。</dark_gray>

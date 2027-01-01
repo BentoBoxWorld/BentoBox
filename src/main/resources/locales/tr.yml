@@ -2192,19 +2192,3 @@ prompts:
     too-long: '<red>Bu çok uzun. Sınır [number] karakter.</red>'
     not-a-number: '<red>Bu geçerli bir sayı değil.</red>'
     out-of-range: '<red>[min] ile [max] arasında bir sayı gir.</red>'
-successfully-loaded: >
-
-  <gold> ____             _        ____</gold>
-
-  <gold>|  _ \           | |      |  _ \             </gold><aqua>Yazım yanlışları varsa</aqua>
-  iletişim:
-
-  <gold>| |_) | ___ _ __ | |_ ___ | |_) | _____  __  </gold><red>Over_Brave#9324 </red><aqua>2017 -</aqua>
-  2022
-
-  <gold>|  _ < / _ \ '_ \| __/ _ \|  _ < / _ \ \/ /  </gold><aqua>Yapımcısı : </aqua><green>tastybento</green>
-  <aqua>and </aqua><yellow>Poslovitch</yellow>
-
-  <gold>| |_) |  __/ | | | || (_) | |_) | (_) >  <   </gold><aqua>Versiyon </aqua><yellow>[version]</yellow>
-
-  <gold>|____/ \___|_| |_|\__\___/|____/ \___/_/\_\  </gold><yellow>[time] </yellow><aqua>saniyede yüklendi!</aqua>

@@ -1193,7 +1193,7 @@ public class IslandsManager {
                 new SafeSpotTeleport.Builder(plugin).entity(player).island(island).homeName(name)
                         .thenRun(() -> teleported(world, user, name, newIsland, island))
                         .ifFail(() -> {
-                            plugin.logError(user.getName() + " could not be teleported to home because a safe spot could not be found on island " + island.getCenter());
+                            plugin.logError(user.getName() + " could not be teleported to home on island " + island.getCenter());
                             goingHome.remove(user.getUniqueId());
                             }).buildFuture().thenAccept(result::complete);
                 return;
@@ -1208,6 +1208,11 @@ public class IslandsManager {
                     goingHome.remove(user.getUniqueId());
                     result.complete(false);
                 }
+            }).exceptionally(e -> {
+                plugin.logStacktrace(e);
+                goingHome.remove(user.getUniqueId());
+                result.complete(false);
+                return null;
             });
         });
         return result;
@@ -1655,7 +1660,12 @@ public class IslandsManager {
     public void shutdown() {
         plugin.log("Removing coops from islands...");
         // Remove all coop associations
-        islandCache.getCachedIslands().forEach(i -> i.getMembers().values().removeIf(p -> p == RanksManager.COOP_RANK));
+        islandCache.getCachedIslands().forEach(i -> {
+            if (i.getMembers().values().removeIf(p -> p == RanksManager.COOP_RANK)) {
+                // The member map was edited directly, so saveAll() would skip this island
+                saveIsland(i);
+            }
+        });
         plugin.log("Saving islands - this has to be done sync so it may take a while with a lot of islands...");
         saveAll();
         plugin.log("Islands saved.");
@@ -1805,8 +1815,11 @@ public class IslandsManager {
     }
 
     void clearRankSync(int rank, UUID uniqueId) {
-        islandCache.getCachedIslands().forEach(
-                i -> i.getMembers().entrySet().removeIf(e -> e.getKey().equals(uniqueId) && e.getValue() == rank));
+        islandCache.getCachedIslands().forEach(i -> {
+            if (i.getMembers().entrySet().removeIf(e -> e.getKey().equals(uniqueId) && e.getValue() == rank)) {
+                i.setChanged();
+            }
+        });
     }
 
     /**
@@ -1959,6 +1972,11 @@ public class IslandsManager {
                         goingHome.remove(user.getUniqueId());
                     }
                     result.complete(null);
+                }).exceptionally(e -> {
+                    plugin.logStacktrace(e);
+                    goingHome.remove(user.getUniqueId());
+                    result.complete(null);
+                    return null;
                 });
             } else {
                 // Location is not safe, use SafeSpotTeleport to find a safe spot

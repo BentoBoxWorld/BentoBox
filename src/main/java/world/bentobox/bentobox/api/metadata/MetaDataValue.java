@@ -1,5 +1,7 @@
 package world.bentobox.bentobox.api.metadata;
 
+import java.util.Objects;
+
 import org.eclipse.jdt.annotation.NonNull;
 
 import com.google.gson.annotations.Expose;
@@ -82,5 +84,32 @@ public class MetaDataValue {
     @NonNull
     public String asString() {
         return stringValue == null ? "" : stringValue;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(intValue, floatValue, doubleValue, longValue,
+                shortValue, byteValue, booleanValue, stringValue);
+    }
+
+    /**
+     * Two values are equal if they hold the same type and the same value.
+     */
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof MetaDataValue other)) {
+            return false;
+        }
+        return Objects.equals(intValue, other.intValue)
+                && Objects.equals(floatValue, other.floatValue)
+                && Objects.equals(doubleValue, other.doubleValue)
+                && Objects.equals(longValue, other.longValue)
+                && Objects.equals(shortValue, other.shortValue)
+                && Objects.equals(byteValue, other.byteValue)
+                && Objects.equals(booleanValue, other.booleanValue)
+                && Objects.equals(stringValue, other.stringValue);
     }
 }
