@@ -259,7 +259,7 @@ public class JoinLeaveListener implements Listener {
             Set<String> kicks = playerData.getPendingKicks();
             kicks.remove(world.getName());
             playerData.setPendingKicks(kicks);
-
+            players.savePlayer(user.getUniqueId());
         }
     }
 

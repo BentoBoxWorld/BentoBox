@@ -108,7 +108,7 @@ public class AdminResetHomeCommand extends CompositeCommand
             return false;
         }
         islands.forEach((name, island) -> {
-            island.island().getHomes().keySet().removeIf(String::isEmpty); // Remove the default home
+            island.island().removeHome(""); // Remove the default home. This also saves the island
             user.sendMessage("commands.admin.resethome.cleared", TextVariables.NAME, name);
         });
 

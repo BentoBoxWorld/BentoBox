@@ -1660,7 +1660,12 @@ public class IslandsManager {
     public void shutdown() {
         plugin.log("Removing coops from islands...");
         // Remove all coop associations
-        islandCache.getCachedIslands().forEach(i -> i.getMembers().values().removeIf(p -> p == RanksManager.COOP_RANK));
+        islandCache.getCachedIslands().forEach(i -> {
+            if (i.getMembers().values().removeIf(p -> p == RanksManager.COOP_RANK)) {
+                // The member map was edited directly, so saveAll() would skip this island
+                saveIsland(i);
+            }
+        });
         plugin.log("Saving islands - this has to be done sync so it may take a while with a lot of islands...");
         saveAll();
         plugin.log("Islands saved.");
@@ -1810,8 +1815,11 @@ public class IslandsManager {
     }
 
     void clearRankSync(int rank, UUID uniqueId) {
-        islandCache.getCachedIslands().forEach(
-                i -> i.getMembers().entrySet().removeIf(e -> e.getKey().equals(uniqueId) && e.getValue() == rank));
+        islandCache.getCachedIslands().forEach(i -> {
+            if (i.getMembers().entrySet().removeIf(e -> e.getKey().equals(uniqueId) && e.getValue() == rank)) {
+                i.setChanged();
+            }
+        });
     }
 
     /**

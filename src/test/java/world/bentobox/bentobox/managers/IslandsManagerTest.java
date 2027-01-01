@@ -846,7 +846,7 @@ class IslandsManagerTest extends CommonTestSetup {
      * {@link world.bentobox.bentobox.managers.IslandsManager#shutdown()}.
      */
     @Test
-    void testShutdown() {
+    void testShutdown() throws Exception {
         // Mock island cache
         Island localIsland = mock(Island.class);
 
@@ -878,6 +878,8 @@ class IslandsManagerTest extends CommonTestSetup {
         islandsManager.shutdown();
 
         assertEquals(10, members.size());
+        // Nothing else marks the island as changed, so the coop removal must be saved here
+        verify(h).saveObject(localIsland);
         verify(islandCache).clear();
     }
 
@@ -920,8 +922,10 @@ class IslandsManagerTest extends CommonTestSetup {
         // Clear a random user
         islandsManager.clearRankSync(RanksManager.COOP_RANK, UUID.randomUUID());
         assertEquals(14, members.size());
+        verify(localIsland, never()).setChanged();
         islandsManager.clearRankSync(RanksManager.COOP_RANK, coopUUID);
         assertEquals(13, members.size());
+        verify(localIsland).setChanged();
     }
 
     /**
