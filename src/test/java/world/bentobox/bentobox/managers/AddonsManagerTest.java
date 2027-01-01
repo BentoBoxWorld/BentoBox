@@ -18,7 +18,6 @@ import static org.mockito.Mockito.when;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 
 import java.io.File;
-import java.nio.file.Files;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
@@ -78,10 +77,10 @@ class AddonsManagerTest extends CommonTestSetup {
     @Override
     @AfterEach
     public void tearDown() throws Exception {
-        super.tearDown();
         // Delete the addons folder
-        File f = new File(plugin.getDataFolder(), "addons");
-        Files.deleteIfExists(f.toPath());
+        deleteAll(new File(plugin.getDataFolder(), "addons"));
+        // Last, because it clears the plugin mock used above
+        super.tearDown();
     }
 
     /**

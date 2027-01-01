@@ -76,7 +76,6 @@ class LocalesManagerTest  extends CommonTestSetup {
     @Override
     @AfterEach
     public void tearDown() throws Exception {
-        super.tearDown();
         // Delete locale folder
         File localeDir = new File(plugin.getDataFolder(), LOCALE_FOLDER);
         if (localeDir.exists()) {
@@ -98,6 +97,8 @@ class LocalesManagerTest  extends CommonTestSetup {
             .forEach(File::delete);
 
         }
+        // Last, because it clears the plugin mock used above
+        super.tearDown();
     }
 
     /**

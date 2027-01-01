@@ -386,7 +386,6 @@ class YamlDatabaseHandlerTest extends CommonTestSetup {
     @Override
     @AfterEach
     public void tearDown() throws Exception {
-        super.tearDown();
         // Clean up database folder
         File dbFolder = new File(plugin.getDataFolder(), "database");
         if (dbFolder.exists()) {
@@ -395,6 +394,8 @@ class YamlDatabaseHandlerTest extends CommonTestSetup {
                 .sorted((a, b) -> -a.compareTo(b))
                 .forEach(File::delete);
         }
+        // Last, because it clears the plugin mock used above
+        super.tearDown();
     }
 
     // ---- serialize() tests via reflection ----
