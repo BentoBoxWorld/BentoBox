@@ -1711,13 +1711,11 @@ public class Island implements DataObject, MetaDataAble {
     public void setRankCommand(String command, int rank) {
         if (this.commandRanks == null)
             this.commandRanks = new HashMap<>();
-        commandRanks.compute(command, (key, value) -> {
-            if (value == null || !value.equals(rank)) {
-                setChanged(); // Call setChanged only if the value is updated.
-                return rank;
-            }
-            return value;
-        });
+        // Store the value before calling setChanged, because that saves the island immediately
+        Integer oldRank = commandRanks.put(command, rank);
+        if (oldRank == null || oldRank != rank) {
+            setChanged();
+        }
     }
 
     /**
@@ -2041,13 +2039,11 @@ public class Island implements DataObject, MetaDataAble {
      * @since 1.16.0
      */
     public void setMaxMembers(int rank, Integer maxMembers) {
-        getMaxMembers().compute(rank, (key, value) -> {
-            if (value == null || !value.equals(maxMembers)) {
-                setChanged(); // Call setChanged only if the value is updated.
-                return maxMembers;
-            }
-            return value;
-        });
+        // Store the value before calling setChanged, because that saves the island immediately
+        Integer oldMax = maxMembers == null ? getMaxMembers().remove(rank) : getMaxMembers().put(rank, maxMembers);
+        if (!Objects.equals(oldMax, maxMembers)) {
+            setChanged();
+        }
     }
 
     /**

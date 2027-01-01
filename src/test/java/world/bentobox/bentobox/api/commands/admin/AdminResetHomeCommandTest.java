@@ -297,7 +297,7 @@ class AdminResetHomeCommandTest extends CommonTestSetup {
 
         // Assert
         assertTrue(result);
-        verify(island).getHomes();
+        verify(island).removeHome("");
         verify(user).sendMessage("commands.admin.resethome.cleared", TextVariables.NAME, "TestIsland");
     }
 
@@ -320,8 +320,8 @@ class AdminResetHomeCommandTest extends CommonTestSetup {
 
         // Assert
         assertTrue(result);
-        verify(island1).getHomes();
-        verify(island2).getHomes();
+        verify(island1).removeHome("");
+        verify(island2).removeHome("");
         verify(user).sendMessage("commands.admin.resethome.cleared", TextVariables.NAME, "IslandOne");
         verify(user).sendMessage("commands.admin.resethome.cleared", TextVariables.NAME, "IslandTwo");
     }

@@ -11,11 +11,14 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.mockStatic;
 import static org.mockito.Mockito.when;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
@@ -29,6 +32,7 @@ import org.bukkit.util.BoundingBox;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.MockedStatic;
 
 import world.bentobox.bentobox.CommonTestSetup;
 import world.bentobox.bentobox.api.addons.GameModeAddon;
@@ -36,6 +40,7 @@ import world.bentobox.bentobox.api.flags.Flag;
 import world.bentobox.bentobox.api.logs.LogEntry;
 import world.bentobox.bentobox.api.metadata.MetaDataValue;
 import world.bentobox.bentobox.api.user.User;
+import world.bentobox.bentobox.managers.IslandsManager;
 import world.bentobox.bentobox.managers.RanksManager;
 import world.bentobox.bentobox.util.Pair;
 import world.bentobox.bentobox.util.Util;
@@ -1306,5 +1311,52 @@ class IslandTest extends CommonTestSetup {
         island.setRange(64);
 
         assertEquals(64, island.getRange());
+    }
+
+    // ======================== Saving ========================
+
+    /*
+     * setChanged() saves the island immediately, so the new value must already be in place when it
+     * is called or the old value is what gets written to the database.
+     */
+
+    @Test
+    void testRemoveDefaultHomeIsSavedAndKeepsNamedHomes() {
+        island.addHome("", center);
+        island.addHome("farm", center);
+        List<Set<String>> saved = new ArrayList<>();
+        try (MockedStatic<IslandsManager> manager = mockStatic(IslandsManager.class)) {
+            manager.when(() -> IslandsManager.updateIsland(island))
+                    .then(i -> saved.add(Set.copyOf(island.getHomes().keySet())));
+            assertTrue(island.removeHome(""));
+            // No default home to remove, so nothing to save
+            assertFalse(island.removeHome(""));
+        }
+        assertEquals(List.of(Set.of("farm")), saved);
+    }
+
+    @Test
+    void testSetMaxMembersSavesNewValue() {
+        List<Map<Integer, Integer>> saved = new ArrayList<>();
+        try (MockedStatic<IslandsManager> manager = mockStatic(IslandsManager.class)) {
+            manager.when(() -> IslandsManager.updateIsland(island))
+                    .then(i -> saved.add(Map.copyOf(island.getMaxMembers())));
+            island.setMaxMembers(RanksManager.MEMBER_RANK, 10);
+            island.setMaxMembers(RanksManager.MEMBER_RANK, 10); // No change, no save
+            island.setMaxMembers(RanksManager.MEMBER_RANK, null);
+        }
+        assertEquals(List.of(Map.of(RanksManager.MEMBER_RANK, 10), Map.of()), saved);
+    }
+
+    @Test
+    void testSetRankCommandSavesNewValue() {
+        List<Map<String, Integer>> saved = new ArrayList<>();
+        try (MockedStatic<IslandsManager> manager = mockStatic(IslandsManager.class)) {
+            manager.when(() -> IslandsManager.updateIsland(island))
+                    .then(i -> saved.add(Map.copyOf(island.getCommandRanks())));
+            island.setRankCommand("/island team", RanksManager.MEMBER_RANK);
+            island.setRankCommand("/island team", RanksManager.MEMBER_RANK); // No change, no save
+        }
+        assertEquals(List.of(Map.of("/island team", RanksManager.MEMBER_RANK)), saved);
     }
 }

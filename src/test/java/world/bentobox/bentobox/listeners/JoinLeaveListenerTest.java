@@ -330,6 +330,8 @@ class JoinLeaveListenerTest extends RanksManagerTestSetup {
         verify(chest).clear();
         verify(inv).clear();
         assertTrue(set.isEmpty());
+        // Saved, so the inventory is not cleared again later
+        verify(pm).savePlayer(any());
     }
 
     /**

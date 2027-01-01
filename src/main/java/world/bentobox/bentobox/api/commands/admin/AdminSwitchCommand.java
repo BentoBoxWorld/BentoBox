@@ -56,6 +56,8 @@ public class AdminSwitchCommand extends ConfirmableCommand {
             user.sendMessage("commands.admin.switch.removing"); // Removing protection bypass
             user.sendMessage("general.success");
         }
+        // Metadata is not saved when it is set
+        getPlayers().savePlayer(user.getUniqueId());
         return true;
     }
 

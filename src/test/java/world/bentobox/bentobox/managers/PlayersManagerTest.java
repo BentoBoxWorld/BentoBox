@@ -29,6 +29,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
@@ -964,6 +965,27 @@ class PlayersManagerTest extends CommonTestSetup {
         verify(p).setFoodLevel(20);
         // XP IS reset
         verify(p).setTotalExperience(0);
+    }
+
+    /**
+     * A pending kick is recorded for a player who is offline, so nothing else will save it.
+     */
+    @Test
+    void testCleanLeavingPlayerOfflineSavesPendingKick() throws Exception {
+        when(user.isOnline()).thenReturn(false);
+        Players player = pm.getPlayer(uuid);
+        // Record what would be written to the database at the time of each save
+        List<Set<String>> saved = new ArrayList<>();
+        when(playerHandler.saveObject(any())).thenAnswer(i -> {
+            saved.add(Set.copyOf(i.getArgument(0, Players.class).getPendingKicks()));
+            return CompletableFuture.completedFuture(true);
+        });
+
+        pm.cleanLeavingPlayer(world, user, true, island);
+
+        assertFalse(player.getPendingKicks().isEmpty());
+        assertFalse(saved.isEmpty());
+        assertEquals(player.getPendingKicks(), saved.getLast());
     }
 
 }

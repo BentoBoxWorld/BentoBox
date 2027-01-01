@@ -18,7 +18,7 @@ io-lumine-mythic-dist = "5.9.5"
 io-papermc-paper-paper-api = "1.21.10-R0.1-SNAPSHOT"
 io-th0rgal-oraxen = "1.193.1"
 javax-xml-bind-jaxb-api = "2.3.0"
-lol-pyr-znpcsplus-api = "2.0.0-SNAPSHOT"
+lol-pyr-znpcsplus-api = "4cb5c34929"
 me-clip-placeholderapi = "2.10.9"
 org-awaitility-awaitility = "4.2.2"
 org-bstats-bstats-bukkit = "3.0.0"
@@ -50,7 +50,7 @@ io-lumine-mythic-dist = { module = "io.lumine:Mythic-Dist", version.ref = "io-lu
 io-papermc-paper-paper-api = { module = "io.papermc.paper:paper-api", version.ref = "io-papermc-paper-paper-api" }
 io-th0rgal-oraxen = { module = "io.th0rgal:oraxen", version.ref = "io-th0rgal-oraxen" }
 javax-xml-bind-jaxb-api = { module = "javax.xml.bind:jaxb-api", version.ref = "javax-xml-bind-jaxb-api" }
-lol-pyr-znpcsplus-api = { module = "lol.pyr:znpcsplus-api", version.ref = "lol-pyr-znpcsplus-api" }
+lol-pyr-znpcsplus-api = { module = "com.github.Pyrbu:ZNPCsPlus", version.ref = "lol-pyr-znpcsplus-api" }
 me-clip-placeholderapi = { module = "me.clip:placeholderapi", version.ref = "me-clip-placeholderapi" }
 org-awaitility-awaitility = { module = "org.awaitility:awaitility", version.ref = "org-awaitility-awaitility" }
 org-bstats-bstats-bukkit = { module = "org.bstats:bstats-bukkit", version.ref = "org-bstats-bstats-bukkit" }

@@ -123,7 +123,7 @@ val langUtilsVersion = "3.2.2"
 val slimefun4Version = "RC-37"
 val itemsAdderVersion = "4.0.17"
 val fancyNpcsVersion = "2.4.4"
-val znpcsplusApiVersion = "2.0.0-SNAPSHOT"
+val znpcsplusApiVersion = "4cb5c34929" // Commit on the 2.X branch, built by JitPack
 val fancyHologramsVersion = "2.4.1"
 val commonsLangVersion = "2.6"
 val jaxbApiVersion = "2.3.0"
@@ -244,10 +244,6 @@ repositories {
         forRepository { maven("https://repo.fancyinnovations.com/releases") { name = "FancyInnovations-Releases" } }
         filter { includeGroup("de.oliver") }
     }
-    exclusiveContent {
-        forRepository { maven("https://repo.pyr.lol/snapshots") { name = "Pyr-Snapshots" } }
-        filter { includeGroup("lol.pyr") }
-    }
     // MultiLib (com.github.puregero:multilib) is published to Clojars per the
     // MultiLib docs (github.com/MultiPaper/MultiLib). Its com.github.* group is
     // claimed by jitpack, which 404s it, so scope the group exclusively to
@@ -308,7 +304,9 @@ dependencies {
     }
     compileOnly("beer.devs:itemsadder-api:$itemsAdderVersion") // Published to Maven Central
     compileOnly("de.oliver:FancyNpcs:$fancyNpcsVersion")
-    compileOnly("lol.pyr:znpcsplus-api:$znpcsplusApiVersion")
+    // From JitPack because repo.pyr.lol is offline. The 2.0.0 release lacks the NPC serializer API
+    // that ZNPCsPlusHook uses, so this is a later commit.
+    compileOnly("com.github.Pyrbu:ZNPCsPlus:$znpcsplusApiVersion")
     compileOnly("de.oliver:FancyHolograms:$fancyHologramsVersion")
     compileOnly("world.bentobox:level:$levelVersion-SNAPSHOT")
     compileOnly("commons-lang:commons-lang:$commonsLangVersion")

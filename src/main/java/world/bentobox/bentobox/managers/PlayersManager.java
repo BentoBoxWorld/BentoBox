@@ -493,6 +493,8 @@ public class PlayersManager {
                 Players p = getPlayer(target.getUniqueId());
                 if (p != null) {
                     p.addToPendingKick(world);
+                    // The player is offline, so there is no quit event to save this
+                    handler.saveObjectAsync(p);
                 }
             }
         }
@@ -509,6 +511,8 @@ public class PlayersManager {
                 Players p = getPlayer(target.getUniqueId());
                 if (p != null) {
                     p.addToPendingKick(world);
+                    // The player is offline, so there is no quit event to save this
+                    handler.saveObjectAsync(p);
                 }
             }
         }
